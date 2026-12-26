@@ -1,0 +1,148 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,booktabs}
+\usepackage[margin=25mm]{geometry}
+\usepackage[colorlinks=true,linkcolor=blue!50!black,citecolor=blue!50!black,urlcolor=blue!50!black]{hyperref}
+\usepackage{xcolor}
+\usepackage{microtype}
+\newcommand{\stepmarker}[1]{\hss\llap{#1}}
+\newcommand{\compactspacing}{%
+  \setlength{\labelwidth}{\dimexpr\leftmargin-\labelsep\relax}%
+  \let\makelabel\stepmarker
+  \setlength{\itemsep}{0pt}\setlength{\parsep}{0pt}%
+  \setlength{\topsep}{0pt}\setlength{\partopsep}{0pt}}
+\newenvironment{steps}[1]
+  {\begin{list}{\textup{(#1)}}{\usecounter{enumi}\compactspacing}}
+  {\end{list}}
+\newenvironment{points}
+  {\begin{list}{\labelitemi}{\compactspacing}}
+  {\end{list}}
+\newenvironment{overview}
+  {\begin{list}{\textup{(\alph{enumi})}}{\usecounter{enumi}%
+    \settowidth{\labelwidth}{\textup{(m)}}%
+    \setlength{\leftmargin}{\dimexpr\labelwidth+\labelsep\relax}%
+    \let\makelabel\stepmarker\setlength{\itemsep}{3pt}}}
+  {\end{list}}
+\numberwithin{equation}{section}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\abs}[1]{\lvert #1\rvert}
+\newcommand{\norm}[1]{\lVert #1\rVert}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\dd}{\,\mathrm d}
+\DeclareMathOperator{\supp}{supp}
+\DeclareMathOperator{\spn}{span}
+\DeclareMathOperator{\diag}{diag}
+\DeclareMathOperator{\adj}{adj}
+\DeclareMathOperator{\act}{act}
+\DeclareMathOperator{\Rot}{Rot}
+\newcommand{\fq}{\mathfrak q}
+\newcommand{\fc}{\mathfrak c}
+\newcommand{\Uu}{\mathcal U}
+\newcommand{\bZ}{\mathbf Z}
+\newcommand{\sF}{\mathsf F}
+\newcommand{\ww}{\mathsf w}
+\newcommand{\vr}{\varrho}
+\newcommand{\vs}{\varsigma}
+\newcommand{\ve}{\varepsilon}
+\newcommand{\iin}{\mathrm{in}}
+\newcommand{\oout}{\mathrm{out}}
+\newcommand{\inn}{\mathrm{int}}
+\newcommand{\ext}{\mathrm{ext}}
+\newcommand{\new}{\mathrm{new}}
+\setlength{\emergencystretch}{2em}
+\newcommand{\Up}{\Upsilon}
+\newcommand{\dm}{\varsigma}
+\newcommand{\vk}{\varkappa}
+\newcommand{\cT}{\mathfrak e}
+\DeclareMathOperator{\loss}{loss}
+\hypersetup{
+ pdftitle={Spectral weights and damping in the Kirchhoff equation},
+ pdfauthor={Jianuo Xu},
+ pdfsubject={Global solvability and finite-time blow-up for the Kirchhoff equation}
+}
+\title{Spectral weights and damping\\
+in the Kirchhoff equation}
+\author{Jianuo Xu}
+\date{26 December 2026}
+\pagestyle{myheadings}
+\markright{\normalfont\small Spectral weights and damping in the Kirchhoff equation}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We characterize the nondecreasing weights $\varphi\ge0$ for which
+all weighted initial data give global solutions on the Dirichlet
+string with Kirchhoff law $m(s)=1+s$ and damping $2\gamma(A^{1/2})u'$.
+Assume $\gamma\ge0$ is nondecreasing
+and $\lambda^\theta/(1+\gamma(\lambda))$ is nondecreasing for
+$\lambda\ge1$ and some $\theta<1$. The criterion is the divergence of
+\[
+ \int_1^\infty (1+\gamma(\lambda))(\varphi(\lambda)+\gamma(\lambda))
+              \lambda^{-2}\dd\lambda .
+\]
+Divergence gives a unique global spectral solution for every
+nonnegative self-adjoint operator $A$ and every locally Lipschitz
+Kirchhoff law bounded below by a positive constant. For some $r>0$ we require
+the squared initial displacement and velocity to be integrable at high
+frequencies $\lambda$ of $A^{1/2}$ with weights $\lambda^3\ee^{r\varphi(\lambda)}$ and
+$\lambda\ee^{r\varphi(\lambda)}$, respectively.
+When the integral is finite, we construct a smooth real string solution
+with squared wave speed $1+\int_0^\pi u_x^2\dd x$. Both initial
+Fourier sequences are square summable with weight
+$n^q\ee^{\Theta\varphi(n)}$ for every $\Theta,q>0$. All higher energy
+norms tend to infinity at the same finite time, and the solution has no
+strong energy trace. The construction tracks the dissipation during
+successive transfers to higher frequencies. Both the lifetime and the
+total dissipation can be arbitrarily small.
+
+At zero damping we obtain a converse to the known quasi-analytic
+existence theorem and a dichotomy for odd periodic Denjoy--Carleman
+classes. For each positive constant friction coefficient, there are
+smooth string data admitting no global strong solution. For $\gamma(\lambda)=\delta\lambda^{2\sigma}$,
+$\delta>0$, $0\le\sigma\le1/2$, the transition for spectrally smooth data occurs at $\sigma=1/4$.
+Below this threshold the critical Gevrey order $1/(1-2\sigma)$ gives
+global existence, while a single blow-up pair belongs to every
+larger Gevrey order.
+For the law $m(s)=1+s$ the counterexamples extend to real Hilbert spaces
+where the spectrum of $A^{1/2}$ is relatively dense at high frequencies,
+including purely continuous spectra. Applications cover nonempty open
+subsets of Euclidean space and smooth Riemannian manifolds without
+boundary in positive finite dimension.
+\end{abstract}
+
+\vfill
+\noindent\begin{minipage}{\linewidth}
+\footnotesize
+\textcopyright\ 2026 Jianuo Xu.
+Original material is licensed under
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}.
+Adaptations of the author's earlier work \cite{X,Xv2,X2} are
+identified in the text. Third-party material retains its attribution.
+\end{minipage}
+
+\clearpage
+\tableofcontents
+\clearpage
+\input{s1}
+\input{dg}
+\input{s2}
+\input{s3}
+\input{s4}
+\input{s5}
+\input{s6}
+\input{s7}
+\input{s8}
+\input{s9}
+\input{powers}
+\input{refs}
+\end{document}

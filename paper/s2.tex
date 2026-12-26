@@ -1,0 +1,345 @@
+\section{The finite-dimensional input}\label{sec:input}
+
+\subsection{Ideal systems}
+Let $I$ be a finite set of labels with positive frequencies $\Omega=(\Omega_i)_{i\in I}$ and let
+$\fq=(\beta',E')\in(0,\infty)^2$. Put $M_{\beta'}(r)=\beta' r+r^2/2$. The ideal system
+with parameter $\fq$ is
+\begin{equation}\label{eq:ideal}
+ \dot x_i=\Omega_iv_i,\qquad \dot v_i=-\Omega_i\,c\,x_i,\qquad
+ c=\beta'+\sum_{k\in I}x_k^2,\qquad
+ \sum_iv_i^2+M_{\beta'}\Bigl(\sum_ix_i^2\Bigr)=E' .
+\end{equation}
+The left side of the last relation is conserved. We write $Z_i=(x_i,v_i)$. The following simple properties will be used without comment. A pair which vanishes at one time vanishes at all times. A reflection
+$Z_i\mapsto-Z_i$ of one pair maps solutions to solutions and does not change $c$. Multiplication
+of all frequencies by the same number only changes the unit of time. A pair with $Z_i=0$ can be
+omitted or added freely. The \emph{support} of a solution is the set of its nonzero pairs.
+
+Let
+\[
+ \beta=\tfrac1{2000},\qquad E=\tfrac{1001}{2000},\qquad f=1,\qquad g=\tfrac{18}5,\qquad
+ \fq^0=(\beta,E),
+\]
+and consider four labels $F,G,F',G'$ with frequencies $f,g,af,ag$.
+
+\begin{proposition}[{\cite[Proposition 3 and Section 4]{X}}]\label{prop:chain}
+For every sufficiently small $\varepsilon>0$ the following holds with $a=1+\varepsilon^2$. There are periodic orbits $\gamma_0,\dots,\gamma_4$ of ideal systems with parameter
+$\fq^0$ and supports
+\[
+ \{F,G\},\quad\{F',G\},\quad\{F',G\},\quad\{F',G'\},\quad\{F',G'\}
+\]
+with the following properties.
+\begin{steps}{\roman{enumi}}
+\item As a set, $\gamma_4$ is the image of $\gamma_0$ under $F\to F'$, $G\to G'$ followed by a
+reflection $r=(r_F,r_G)\in\{\pm1\}^2$ of the two pairs.
+\item For $e=0,1,2,3$ let $I_e=\supp\gamma_e\cup\supp\gamma_{e+1}$. In the ideal system with labels
+$I_e$, on its energy surface, $\gamma_e$ and $\gamma_{e+1}$ are hyperbolic periodic orbits, and there is an orbit
+$\Gamma_e$ in the unstable manifold of $\gamma_e$ and in the stable manifold of $\gamma_{e+1}$ along which these two manifolds
+intersect transversally.
+\end{steps}
+\end{proposition}
+
+The edges $e=0$ and $e=2$ involve three labels. They replace $F$ by $F'$ and $G$ by $G'$ respectively, and we call them
+\emph{switches}. The edges $e=1,3$ are planar, with two labels.
+
+\subsection{Passive oscillators with nearly equal frequencies}\label{sec:near}
+Let $c(\tau)$ be the coefficient along a solution of an ideal system. The \emph{passive oscillator} with frequency $\rho>0$ along this solution is the linear equation
+\begin{equation}\label{eq:passive}
+ \dot x=\rho v,\qquad \dot v=-\rho\,c\,x .
+\end{equation}
+Its transfer matrices have determinant one. A pair of the solution itself solves \eqref{eq:passive} with its own frequency. Along a periodic orbit we call the passive oscillator \emph{hyperbolic} if its transfer over one period has real eigenvalues with moduli different from one, and
+\emph{elliptic} if the eigenvalues are not real. For $\rho$ equal to the frequency of a pair of the orbit one is an eigenvalue. The next lemma treats frequencies nearby.
+
+\begin{lemma}\label{lem:slow}
+If $\varepsilon$ in Proposition~\ref{prop:chain} is small enough, the chain can be taken such that also the following holds.
+\begin{steps}{\roman{enumi}}\setcounter{enumi}{2}
+\item The passive oscillator with frequency $ag$ is hyperbolic along $\gamma_0$ and along $\gamma_1$.
+\item No nonzero passive oscillator with frequency $ag$ along $\Gamma_0$ tends to zero for $\tau\to-\infty$ and for $\tau\to+\infty$.
+\item The passive oscillator with frequency $f$ is elliptic along $\gamma_2$.
+\end{steps}
+\end{lemma}
+\begin{proof}
+We use precisely the two switches and the two planar splices constructed in
+\cite[Sections~1 and~2, Appendix~A]{X}. These tests concern undamped ideal motions. The first switch has the
+unchanged pair $G$ of frequency $g$. At its incoming end the word is
+$\mathsf A$. At its outgoing end the code repeats a finite sequence of
+copies of $\mathsf B$ and $\mathsf A$. The incoming end of the second
+switch is the continuation of $\mathsf B$ with frequencies $af,g$.
+These choices follow from $K_f(\mathsf A)<K_f(\mathsf B)$ and
+$K_g(\mathsf B)<K_g(\mathsf A)$ in \cite[Proposition~2]{X}.
+
+\emph{Uniform signs on complete words.}
+For a nonzero active pair $q=(x,v)$ of frequency $h$ and an arc $I$ put
+\[
+ C(I)=\int_I h(1-c)\frac{x^2-v^2}{(x^2+v^2)^2}\dd\tau,\qquad
+ D(I)=\int_I h(v^2+cx^2)\dd\tau .
+\]
+For $G$ on the first switch, including both its periodic ends, and for
+$F'$ on the incoming end of the second switch, every complete word satisfies
+\begin{equation}\label{eq:signs}
+ C(I)\le -d,\qquad D(I)\ge d
+\end{equation}
+with one $d>0$ for all sufficiently small $\varepsilon$. Here and below
+a word consists of one elementary return for $\mathsf A$ and ninety for
+$\mathsf B$, in the sections used to construct the switches.
+
+To see this, take the planar itinerary at the original frequencies $f,g$
+used in the construction of the particular switch. At a visit to node $i$
+its section point lies in the certified rectangle of that node. The arc
+enclosures of \cite[Section~1.2 and Appendix~B]{X} apply throughout each
+input box. They bound both integrals up to the actual first return.
+Adding the row intervals over the node list of either word gives a strictly
+negative interval for $C$ and a strictly positive one for $D$, for either
+mode.\footnote{In the Lean sources accompanying \cite{X} these are
+\texttt{Certificate.Symbolic.AllRows.arc\_bounds} and the four tests
+\texttt{Certificate.Table.word\_A\_f},
+\texttt{word\_A\_g}, \texttt{word\_B\_f}, \texttt{word\_B\_g}
+in the namespace \texttt{Kirchhoff}.}
+This addition requires no periodicity of the input points.
+
+The split label is $F$ on the first switch and $G$ on the second.
+The unchanged pair on the second has frequency $af$.
+The lifted fast coordinates differ from the planar ones by
+$O(\varepsilon^2)$ at each hit, uniformly over the entire itinerary, and
+the slow coordinates stay in a fixed compact set
+\cite[Sections~2.1, 2.3, 2.4 and Appendix~A]{X}. In the limit of
+zero detuning, splitting a pair into its cosine and sine multiples
+leaves $c$ and the unchanged pair exactly as in the planar arc. This
+applies to $G$ in the first switch and to the low pair in the second.
+The initial pairs of interest are bounded away from zero on the
+closed rectangles, and so are the pairs during an elementary flight,
+by the bounded flight times and the linear equations. The first
+return time is smooth in these coordinates near the compact
+zero-detuning set. Thus the integrals differ by $o(1)$ on each
+elementary flight, uniformly, using local time on each flight.
+The prescribed reflections leave both integrands unchanged. As a word
+has at most ninety flights, this proves \eqref{eq:signs} after decreasing
+$d$. This argument also applies immediately on either side of every
+change of word.
+
+\emph{An exact transfer identity.}
+On a complete word keep the actual active orbit fixed and let the
+passive frequency be $(1+\delta)h$. Write a passive pair as
+\[
+ w=\theta q-\eta Jq/\abs q^2,\qquad J(x,v)=(-v,x),\qquad
+ \eta=-\det(q,w).
+\]
+Use the physical pair $q$ continuously across all hits, without resetting
+its signs. Its moving frame has determinant $-1$. Thus the transfer
+$M(\delta)=(m_{ij})$ in $(\theta,\eta)$ has determinant one.
+At $\delta=0$ the determinant $\det(q,w)$ is constant, and differentiating
+$\theta=q\cdot w/\abs q^2$ gives
+$\dot\theta=-\eta h(1-c)(x^2-v^2)/\abs q^4$. Hence
+\[
+ M(0)=\begin{pmatrix}1&-C(I)\\0&1\end{pmatrix}.
+\]
+For all $\delta$, direct differentiation gives
+\begin{equation}\label{eq:phase}
+ \dot\eta=\delta h(vw_v+cxw_x).
+\end{equation}
+Let $D_i(\delta)$ denote the integral of $h(vw_v+cxw_x)$ for the
+solution starting at the $i$-th coordinate vector of the moving frame.
+Then $D_1(0)=D(I)$, $m_{21}=\delta D_1(\delta)$ and
+$m_{22}=1+\delta D_2(\delta)$. The determinant gives
+\begin{equation}\label{eq:copy}
+ \operatorname{tr} M(\delta)-2
+ =\delta\big[m_{12}D_1(\delta)+(1-m_{11})D_2(\delta)\big].
+\end{equation}
+These entries and integrals are uniformly continuous in $\delta$
+near zero, uniformly over the words in question. Indeed the initial
+states, frequencies and word durations range in a compact set and the
+frame and its inverse are uniformly bounded. By \eqref{eq:signs}
+the bracket in \eqref{eq:copy} is bounded below by a positive constant
+for small $\abs\delta$.
+
+To compare with the slow phase convention, set
+$\delta=\varsigma\varepsilon^2$ and $\eta=-\varepsilon\ell$.
+For bounded $\varsigma$ and on a single complete word the integral
+equations give
+\[
+ \begin{pmatrix}\theta\\ \ell\end{pmatrix}_{\rm out}
+ =\left[I+\varepsilon
+ \begin{pmatrix}0&C(I)\\-\varsigma D(I)&0\end{pmatrix}
+ +O(\varepsilon^2)\right]
+ \begin{pmatrix}\theta\\ \ell\end{pmatrix}_{\rm in}.
+\]
+Indeed the first row of $M(\delta)$ differs from $(1,-C(I))$
+by $O(\delta)$, and $D_1(\delta)=D(I)+O(\delta)$ by variation of
+constants over the bounded word. For $\varsigma>0$ the expanding
+direction of the displayed generator has $\theta\ell<0$ and the
+contracting one has $\theta\ell>0$. We can check the actual signs
+without multiplying this approximation over long intervals.
+
+\emph{The first switch.}
+Here $h=g$ and $\delta=\varepsilon^2$. All four entries of
+$M(\delta)$ are strictly positive on every complete word. The period
+at either end is taken to be two copies of the corresponding signed
+code period as in \cite[Section~2.4]{X}. The frame returns to itself.
+The physical period transfer is therefore conjugate to a product of
+strictly positive matrices of determinant one. The product has trace
+greater than two, proving \textup{(iii)}.
+
+For each such matrix $\left(\begin{smallmatrix}a_0&b_0\\c_0&d_0
+\end{smallmatrix}\right)$ the increment of $Q(\theta,\eta)=\theta\eta$
+is
+\[
+ a_0c_0\theta^2+2b_0c_0\theta\eta+b_0d_0\eta^2 .
+\]
+This form is positive definite since its determinant is $b_0c_0>0$.
+Any nonzero passive solution therefore has strictly increasing $Q$ at
+the successive word boundaries. These times go to both infinities,
+since elementary durations are bounded below. Decay at both ends
+would force both limits of $Q$ to be zero, proving \textup{(iv)}.
+
+\emph{The incoming end of the second switch.}
+Here $h=af$ and $\delta=1/a-1<0$. By \eqref{eq:copy} the trace
+of the one-word transfer lies strictly between zero and two for small
+$\varepsilon$. After one word the active pairs return up to signs, so
+$c$ is repeated and the frame is repeated up to a common sign.
+The two successive moving-frame matrices coincide. Thus the physical
+period transfer is conjugate to $M(\delta)^2$, whose trace is
+$(\operatorname{tr} M(\delta))^2-2\in(-2,2)$. This proves \textup{(v)}.
+The period used here is a specified sign-restoring period. An arbitrary
+multiple of it would require a further check for resonance.
+\end{proof}
+
+From now on $\varepsilon$ and hence $a\in(1,2)$ are fixed such that Proposition~\ref{prop:chain} and Lemma~\ref{lem:slow} hold.
+
+\subsection{Marks, sections and reference orbits}
+The \emph{low label} of $\gamma_e$ is $F$ for $e=0$ and $F'$ for $e\ge1$. The \emph{high label} is
+$G$ for $e\le2$ and $G'$ for $e\ge3$. The first component of the low pair solves
+$\ddot x=-\Omega^2cx$ with $c\ge\beta'$. It therefore has zeros, and all of them are simple. On each of $\gamma_0,\dots,\gamma_3$ choose a point $P_e$ at which
+$x_{\rm low}=0$. Let $P_4\in\gamma_4$ be the point corresponding to $P_0$ in (i). We call $P_e$ the
+\emph{mark} on $\gamma_e$ and denote by $T_e$ a period of $\gamma_e$.
+We use the sign-restoring periods from the construction above, with
+$T_4=T_0/a$. A change of starting phase conjugates the period matrix.
+
+Near $P_e$ we use the section $x_{\rm low}=0$. There $v_{\rm low}\neq0$ is a smooth function
+of the other coordinates, by the energy relation and the sign of $v_{\rm low}$ at
+$P_e$. So the coordinates on the section are the pairs of all other labels. The pair $u\in\RR^2$ of the high label is called
+\emph{internal}. On a switch there is one more pair $z\in\RR^2$, called \emph{external}.
+Near $P_e$ it belongs to the label in $I_e\setminus\supp\gamma_e$, which is about to be introduced, and
+near $P_{e+1}$ to the label in $I_e\setminus\supp\gamma_{e+1}$, which has just been removed. The section coordinate
+is $y=u$ on a planar edge and $y=(u,z)$ on a switch.
+
+We vary the parameter $\fq$ near $\fq^0$, and we multiply the
+frequencies of $F,G,F',G'$ by independent factors $\chi=(\chi_F,\chi_G,\chi_{F'},\chi_{G'})$ near one.
+
+\begin{lemma}[Reference orbits]\label{lem:ref}
+There are a compact neighborhood $\mathcal Q$ of $\fq^0$, a compact interval $\mathcal X$
+containing $1$ in its interior and constants $\mu\in(0,1)$, $C$ such that the following holds for each edge $0\le e\le3$ and its incident marks,
+$\fq\in\mathcal Q$ and $\chi\in\mathcal X^4$. All objects are $C^2$ functions of
+$(\fq,\chi)$, although we often suppress $\chi$ in the notation.
+\begin{steps}{\roman{enumi}}
+\item There is a hyperbolic periodic orbit with the same support as $\gamma_e$, period $T_e(\fq)$ and
+mark $P_e(\fq)$, equal to $\gamma_e,T_e,P_e$ for $\fq=\fq^0$ and $\chi=1$.
+\item There are section points $P_{e,k}(\fq)$, $k\in\ZZ$, on an orbit of the ideal system with labels
+$I_e$, and maps $F_{e,k}(\cdot;\fq)$ defined in a fixed neighborhood of $P_{e,k}(\fq^0)$, with
+\[
+ F_{e,k}(P_{e,k}(\fq);\fq)=P_{e,k+1}(\fq).
+\]
+For $k\le-1$ the map $F_{e,k}$ is the return map near $P_e$ after a time close to $T_e$. For $k\ge1$ it is the
+return map near $P_{e+1}$ after a time close to $T_{e+1}$. The map $F_{e,0}$ is the flight from the
+section near $P_e$ to the section near $P_{e+1}$. The flow time $D_{e,k}(\fq)$ from $P_{e,k}$ to $P_{e,k+1}$ lies in a fixed
+compact subinterval of $(0,\infty)$. We call the orbit through these points the \emph{complete ideal connection} $e$.
+\item With $P_{e,\infty}:=P_{e+1}$ and $P_{e,-\infty}:=P_e$ (both with external pair zero),
+\begin{equation}\label{eq:refdecay}
+ \abs{P_{e,k}(\fq)-P_{e,\pm\infty}(\fq)}+\abs{\partial_\fq(P_{e,k}-P_{e,\pm\infty})(\fq)}
+ \le C\ee^{-\mu\abs k}\qquad(\pm k\ge0).
+\end{equation}
+\item The derivative of the return map at $P_e(\fq)$, in each incident system, is block
+diagonal in $(u,z)$. Each $2\times2$ block has determinant one and real eigenvalues with
+moduli outside $[\ee^{-2\mu},\ee^{2\mu}]$.
+\item If $\xi_{k+1}=DF_{e,k}(P_{e,k}(\fq^0);\fq^0)\,\xi_k$ for all $k\in\ZZ$ and
+$\sup_k\ee^{-\mu\abs k}\abs{\xi_k}<\infty$, then $\xi=0$.
+\item The passive oscillator with the frequency $ag\chi_{G'}$ along both periodic orbits with marks $P_0(\fq)$ and $P_1(\fq)$ has multipliers with moduli outside $[\ee^{-2\mu},\ee^{2\mu}]$. Along the complete ideal connection $e=0$ no nonzero passive oscillator with this frequency tends to zero at both infinities. The passive
+oscillator with the frequency $f\chi_F$ along the periodic orbit with mark $P_2(\fq)$ is elliptic.
+\end{steps}
+\end{lemma}
+
+\begin{proof}
+Consider first $\fq=\fq^0$ and $\chi=1$. The system \eqref{eq:ideal} is Hamiltonian with
+Hamiltonian $\frac12[\sum v_i^2+M_{\beta'}(\sum x_i^2)]$ and symplectic form
+$\sum_i\Omega_i^{-1}\dd x_i\wedge\dd v_i$. On the section $x_{\rm low}=0$ in an
+energy surface this form restricts to the sum over the other pairs, and return maps preserve
+it. In the two-mode system the return map at $P_e$ therefore has a derivative of determinant one.
+It is hyperbolic, so its eigenvalues are real with moduli different from one. In a three-mode
+system the external pair satisfies $\dot x=\Omega v$, $\dot v=-\Omega cx$, where $c$ depends on
+the external pair only through $x^2$. Hence the external output of a return is a matrix depending on
+$(u,z)$ applied to $z$, and the internal output is even in $z$. At $z=0$ both off-diagonal blocks of the
+derivative vanish. The external block is the transfer matrix of the linear equation along
+$\gamma_e$ over one period, which has determinant one. Its eigenvalues have moduli different from
+one because $\gamma_e$ is hyperbolic in the system $I_e$ or $I_{e-1}$. This is (iv).
+
+The orbit $\Gamma_e$ approaches $\gamma_e$ with an asymptotic phase as $\tau\to-\infty$ and
+$\gamma_{e+1}$ as $\tau\to+\infty$. It therefore crosses the section near $P_e$ along a sequence of
+points tending to $P_e$ backward in time, at time differences tending to $T_e$, and similarly near $P_{e+1}$ forward in
+time. Choose one such crossing on each side, far enough in the tails, call them $P_{e,0}$ and
+$P_{e,1}$, and number the others consecutively. Hyperbolicity gives the exponential
+convergence.
+
+For nearby $(\fq,\chi)$ the periodic orbits persist inside their own two-mode systems by the
+implicit function theorem, since $1$ is not an eigenvalue of the return derivative. They remain
+periodic orbits of the incident systems with zero external pair when present. The local stable and
+unstable manifolds at the marks are $C^2$ in $(\fq,\chi)$, by the usual theorem on invariant manifolds of maps depending on a parameter. By transversality the intersection
+along the flight persists and depends on $(\fq,\chi)$ in a $C^2$ way. To get \eqref{eq:refdecay} we use coordinates $w$ on the local stable manifolds in which the mark is $w=0$. The return map is $w\mapsto\phi_\fq(w)$ with $\phi_\fq(0)=0$, and $\abs{D\phi_\fq}\le\ee^{-\mu'}$ in a suitable norm. Hence
+$\abs{w_k}\le C\ee^{-\mu'k}$, and
+$\partial_\fq w_{k+1}=D\phi_\fq(w_k)\partial_\fq w_k+O(\abs{w_k})$ gives $\abs{\partial_\fq w_k}\le C(1+k)\ee^{-\mu'k}$. The same holds for the unstable manifolds. So \eqref{eq:refdecay} holds after decreasing $\mu$ and shrinking $\mathcal Q,\mathcal X$.
+
+To prove (v), put $A_k=DF_{e,k}(P_{e,k}(\fq);\fq)$.
+First fix the original parameters. A bounded solution of
+$\xi_{k+1}=A_k\xi_k$ is tangent to the stable manifold on the
+positive tail. Indeed, flatten this manifold to $\{s=0\}$ in local
+coordinates $(r,s)$ at the mark. Along it the normal component of
+the variational equation evolves independently of the tangential
+component. The limiting normal block is expanding. In an adapted
+norm its inverse, and hence the inverse of every sufficiently late
+normal block, has norm at most some $\lambda<1$. Iteration backwards
+from arbitrarily late indices forces the normal component to vanish.
+Apply the same argument to the inverse return on the negative tail.
+After transport to the same section, the two tangent spaces have
+trivial intersection by transversality and their complementary
+dimensions. Thus the bounded solution vanishes.
+
+There is consequently a constant $D$ such that every bounded
+sequence $z$ satisfies
+\[
+ \norm{z}_\infty\le D\sup_{k\in\ZZ}\abs{z_k-A_{k-1}z_{k-1}} .
+\]
+Otherwise take sequences of norm one with residuals tending uniformly
+to zero and choose an index in each where the norm exceeds $1/2$.
+For bounded indices, a diagonal subsequence would give a nonzero
+bounded solution of the original recursion. For indices tending
+to either infinity, translate each chosen index to zero before
+extracting. The limiting recursion then has a constant hyperbolic
+matrix, which also excludes a nonzero bounded two-sided solution.
+By \eqref{eq:refdecay} and continuity of the return derivatives,
+the matrices vary continuously in the supremum norm over $k$.
+Absorbing the perturbation gives the estimate with $2D$ throughout
+a smaller parameter neighborhood, for all four edges.
+
+Finally take $w_k=\ee^{-\mu\abs k}$ and $z_k=w_k\xi_k$. The residual
+is $(w_k-w_{k-1})\xi_k$, of norm at most
+$(\ee^\mu-1)\abs{z_k}$. Decrease $\mu$ so that
+$2D(\ee^\mu-1)<1$. The estimate forces $z=0$, proving (v).
+
+For $(\fq^0,1)$ the statements in (vi) are contained in Lemma~\ref{lem:slow}. The transfer over a period depends continuously on $(\fq,\chi)$, and hyperbolicity and ellipticity are open conditions. The passive oscillator with frequency $ag\chi_{G'}$ is hyperbolic also along the orbit with mark $P_1(\fq)$. So its solutions along the complete ideal connection $e=0$ that tend to zero at one end form a line, and by \eqref{eq:refdecay} the two lines at the node
+$P_{0,0}(\fq)$ depend continuously on $(\fq,\chi)$. They are different for $(\fq^0,1)$ and hence for nearby parameters. So (vi) holds after decreasing $\mu$ and shrinking $\mathcal Q,\mathcal X$ again.
+\end{proof}
+
+\subsection{Passive oscillators along reference orbits}
+Let $c_{e,k}(\tau;\fq)$, $0\le\tau\le D_{e,k}(\fq)$, be the coefficient $c$ along the ideal arc from $P_{e,k}(\fq)$ to
+$P_{e,k+1}(\fq)$. For $\rho>0$ let $\Uu_{e,k}(\rho;\fq)$ be the transfer matrix of the passive oscillator \eqref{eq:passive} over
+this arc. Let $U_e(\rho;\fq)$ be the
+transfer over one period of the periodic orbit with mark $P_e(\fq)$. By \eqref{eq:refdecay},
+for $\rho$ in a compact subset of $[0,\infty)$,
+\begin{equation}\label{eq:Udecay}
+ \abs{\Uu_{e,k}(\rho;\fq)-U_e(\rho;\fq)}\le C\rho\,\ee^{-\mu\abs k}\ (k\le-1),\qquad
+ \abs{\Uu_{e,k}(\rho;\fq)-U_{e+1}(\rho;\fq)}\le C\rho\,\ee^{-\mu k}\ (k\ge1),
+\end{equation}
+with $C$ depending on the compact set. Indeed the section times and the coefficients pulled back to $[0,1]$
+differ from their periodic limits by $O(\ee^{-\mu|k|})$ by smooth
+dependence and \eqref{eq:refdecay}. Subtract the integral equations for
+the two fundamental matrices on $[0,1]$. Their generators differ by
+$O(\rho\ee^{-\mu|k|})$, and Gronwall's inequality gives the same bound
+for the matrices. The same argument at fixed period index gives a
+Lipschitz bound $C\rho|\fq-\tilde\fq|$ for a change in the parameters. The external block of a switch at a mark is the matrix $U$ for the external label.

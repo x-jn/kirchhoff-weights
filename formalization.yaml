@@ -1,0 +1,473 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+
+project:
+  name: Spectral weights and damping in the Kirchhoff equation
+  description: >-
+    Consider the Kirchhoff equation with damping 2γ(√A)u′, where A is a
+    nonnegative self-adjoint operator. Let φ on [1, ∞) and γ on [0, ∞) be
+    nonnegative and nondecreasing. Assume λ^θ/(1+γ(λ)) is nondecreasing
+    on [1, ∞) for some θ < 1. The integral from one to infinity of
+    (1+γ(λ))(φ(λ)+γ(λ))/λ² decides global solvability for the entire
+    weighted data class on the real Dirichlet string with law m(s) = 1+s.
+    Divergence gives unique global spectral solutions on real or complex
+    Hilbert spaces for every locally Lipschitz law bounded below by a
+    positive constant. The squared displacement and velocity have respective
+    weights λ³ exp(rφ(λ)) and λ exp(rφ(λ)) at high frequencies, for some
+    r > 0. A Stieltjes criterion also covers nonnegative Borel damping of at most
+    linear growth with a suitable minorant. Finiteness gives one real smooth string solution whose data
+    satisfy all positive radii and polynomial moments. At one finite time
+    all energy norms of strictly higher order tend to infinity and the
+    energy pair has no strong limit. The lifetime and total energy loss
+    can be arbitrarily small. The results include the odd periodic
+    Denjoy–Carleman dichotomy, the threshold σ = 1/4 for damping δλ^(2σ)
+    with δ > 0 and 0 ≤ σ ≤ 1/2, the sharp Gevrey order below that threshold
+    and a counterexample to global strong solvability for each positive
+    mass in the constant-friction equation. For m(s) = 1+s the blow-up
+    construction extends to real spaces with relatively dense high
+    frequencies, including continuous spectra. Applications give smooth
+    solutions on nonempty open subsets of Euclidean space and on nonempty
+    smooth Riemannian manifolds without boundary, all of positive finite
+    dimension.
+  authors: ["Jianuo Xu"]
+  responsible_maintainers: ["Jianuo Xu"]
+  license: CC-BY-4.0
+
+sources:
+  - title: Spectral weights and damping in the Kirchhoff equation
+    authors: ["Jianuo Xu"]
+    type: paper
+    location: "paper/main.tex and the included sections at this revision"
+    relationship: formalizes
+    license: CC-BY-4.0
+    note: >-
+      The article and proof development were revised together. RESULTS.md
+      maps each compared statement to the corresponding theorem labels.
+  - title: Finite-time blow-up for the unforced classical Kirchhoff string
+    authors: ["Jianuo Xu"]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.07938v1
+    location: "Proposition 3 and Section 4"
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      The four connecting trajectories are reused with their joint
+      certificates. The waiting times and damping estimates are different.
+  - title: Finite-time blow-up for the unforced classical Kirchhoff equation on smooth bounded domains
+    authors: ["Jianuo Xu"]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.07938v2
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      The bounded-gap eigenfrequency setting motivates the extension to
+      spectral projections. The latter does not require eigenvectors.
+  - title: Gevrey data and finite-time blow-up for the unforced classical Kirchhoff string
+    authors: ["Jianuo Xu"]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.08078v1
+    relationship: adapts
+    license: CC-BY-4.0
+    note: >-
+      The known Gevrey examples are special cases. Arbitrary monotone
+      weights and the coupled damping test require new estimates.
+  - title: Optimal blow-up rates and spectral regularity for the classical Kirchhoff string
+    authors: ["Jianuo Xu"]
+    type: paper
+    id: https://hexagonmath.org/abs/2612.08138v1
+    location: "Theorems 5, 6, 12 and 22, Proposition 10, Corollary 8 and (2.9)"
+    relationship: background
+    license: CC-BY-4.0
+    note: >-
+      This related work treats positive finite radii, precise rates and
+      an earlier phase test. The integral criterion here covers sparse
+      jumps and gives existence also for the weight of Proposition 10.
+      We use the phase condition only for comparison.
+  - title: Kirchhoff equations from quasi-analytic to spectral-gap data
+    authors: ["Marina Ghisi", "Massimo Gobbino"]
+    type: paper
+    id: https://arxiv.org/abs/1003.5995v1
+    location: Theorem 2.1
+    relationship: adapts
+    note: >-
+      The undamped global direction is known. The Lean argument proves
+      the result for nondecreasing weights and extends it to damping.
+  - title: Hyperbolic-parabolic singular perturbation for Kirchhoff equations with weak dissipation
+    authors: ["Marina Ghisi", "Massimo Gobbino"]
+    type: paper
+    id: https://arxiv.org/abs/0912.3694v1
+    location: "Section 7, Open problem 1 and the solution class (4.3)"
+    relationship: other
+    note: We interpret the global existence question in the strong class (4.3) of Theorem 5.1. The open question itself specifies no separate solution class.
+  - title: Kirchhoff equations with strong damping
+    authors: ["Marina Ghisi", "Massimo Gobbino"]
+    type: paper
+    id: https://arxiv.org/abs/1408.3908v1
+    relationship: background
+    note: Earlier results include the half-power endpoint under the applicable assumptions.
+  - title: Real and Complex Analysis
+    authors: ["Walter Rudin"]
+    type: book
+    location: "Third edition, Theorems 19.10 and 19.11"
+    relationship: background
+    note: The quasi-analyticity criteria and their odd periodic versions are proved in Lean.
+
+related_formalizations:
+  - id: https://github.com/x-jn/kirchhoff-blowup/tree/4b330a2d82b80b1d2d35148af923ff28271aed96
+    relationship: builds-on
+    note: The certified finite chain is included through the Gevrey library.
+  - id: https://github.com/x-jn/kirchhoff-blowup/tree/78f1f4e147152ae08450b23452da69b071dfae82
+    relationship: other
+    note: The bounded-gap eigenvector result is a comparison for the spectral extension.
+  - id: https://github.com/x-jn/kirchhoff-gevrey/tree/ce2beb3e420baa4b9fc26f1520cacfe27ef0c743
+    relationship: builds-on
+    note: >-
+      The Kirchhoff library is included at source level. Five additional
+      SpatialGevrey modules by the same author supply Fourier and derivative
+      estimates. The new proofs are in Weights, Damping and Unified.
+  - id: https://github.com/x-jn/kirchhoff-sharp-rates/tree/975eb03a286ab8f9da112fa3f8f11676f4ff1ddd
+    relationship: other
+    note: >-
+      Both developments reuse the same earlier finite chain. The rates
+      library is not imported. The comparison with its phase condition is
+      proved here for an explicit staircase.
+
+classification:
+  arxiv: ["math.AP"]
+  msc2020: ["35L72", "35B44"]
+
+automation:
+  methods:
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: OpenAI Codex
+      tool_setup: Mathematical development and writing of the original drafts, with additional AI review.
+    - method: agent
+      models: ["GPT-6.3 Astra"]
+      framework: OpenAI Codex
+      tool_setup: >-
+        Mathematical analysis and repair, bibliography checks, combined
+        manuscript, Lean 4.37.1 proofs, statement tests and local audits.
+      prompting_notes: >-
+        The contributor specified the target results, supplied the drafts,
+        identified prior developments and required a single unified paper.
+  notes: OpenAI Codex (GPT-6.3 Astra) produced the original drafts, the combined paper and the Lean development.
+
+review:
+  status: agent-reviewed
+  reviewers: ["OpenAI Codex"]
+  notes: >-
+    Additional AI agents checked the earlier drafts, revised arguments,
+    dependencies and alignment of the statements. No human verification
+    of the mathematics or independent peer review is claimed.
+
+fidelity:
+  divergences: >-
+    The Lean statements express spectral powers via multiplication models
+    and graph continuity. The statement of the waiting-time construction
+    fixes a family before choosing the lower scale bound. The eigenfrequency
+    hypothesis in the earlier development is replaced by a spectral cover.
+    Nonextension concerns the specified graph or strong solution class.
+    The results leave weaker continuation open.
+
+status:
+  scope: >-
+    The 26 compared theorems cover the positive and singular directions,
+    the special cases and the geometric applications. The proof library
+    includes intermediate estimates and additional tests. Challenge.lean
+    is the separate specification and contains only deliberate theorem
+    placeholders. All definitions are supplied in both modules.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+  main_results:
+    - declaration: Kirchhoff.Registration.globalThreshold
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.spectralModels
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.globalStieltjes
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.shortStringBlowup
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.criterionZero
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.undampedStringBlowup
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.globalStringThreshold
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.carlemanCriteria
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.roumieuGlobalThreshold
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.roumieuGlobalSmooth
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.beurlingBlowup
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.dampedStringThreshold
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.boundedCarleman
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.globalPowerDamping
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.powerSmoothing
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.singularPowerDamping
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.stringModesUnique
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.powerStringThreshold
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.string_laplacian
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.constant_friction_counterexample
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.operator_threshold
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.undamped_operator_threshold
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.euclidean_threshold
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.euclidean_representatives
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.operator_power_domains
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+    - declaration: Kirchhoff.Registration.manifold_operators
+      file: Unified/Record.lean
+      sorry_count: 0
+      axioms: [propext, Classical.choice, Quot.sound]
+      comparator_config: comparator.json
+      literature_dependencies: []
+
+alignment:
+  namespace: Kirchhoff.Registration
+  statements:
+    - source: "thm:dich"
+      lean: Kirchhoff.Registration.globalThreshold
+      module: Unified.Record
+      status: proved
+      note: "For any nonnegative self-adjoint operator on a real or complex Hilbert space and any admissible Kirchhoff law, divergence gives a unique global spectral evolution. One positive data radius suffices."
+    - source: "thm:dich"
+      lean: Kirchhoff.Registration.spectralModels
+      module: Unified.Record
+      status: proved
+      note: "Every such operator admits a multiplication model. The two weighted moments can be checked in any one model, including for continuous spectrum."
+    - source: "thm:global"
+      lean: Kirchhoff.Registration.globalStieltjes
+      module: Unified.Record
+      status: proved
+      note: "For nonnegative Borel damping of at most linear growth, a continuous nondecreasing minorant and a continuous data weight give a sufficient Stieltjes test. With spectrum in [1, ∞) and a uniformly positive minorant, the bound on modal energy contains exp(−κγ(λ)t). The constant κ > 0 depends only on the positive lower bound for the law and the growth bound G for the damping. The prefactor may depend on the solution."
+    - source: "thm:dich"
+      lean: Kirchhoff.Registration.shortStringBlowup
+      module: Unified.Record
+      status: proved
+      note: "Finiteness yields a real smooth Dirichlet field and its exact sine evolution. Its lifetime and loss of doubled energy can both be smaller than prescribed positive bounds. The data meet every moment bound. No graph-continuous spectral solution with these data reaches the terminal time."
+    - source: "eq:dini"
+      lean: Kirchhoff.Registration.criterionZero
+      module: Unified.Record
+      status: proved
+      note: "At zero damping the criterion is exactly the extended integral of the weight divided by squared frequency."
+    - source: "thm:main"
+      lean: Kirchhoff.Registration.undampedStringBlowup
+      module: Unified.Record
+      status: proved
+      note: "Finiteness of the undamped integral is equivalent to existence of one energy-conserving classical string solution with all the weighted moments, full blow-up and no strong energy trace."
+    - source: "thm:main"
+      lean: Kirchhoff.Registration.globalStringThreshold
+      module: Unified.Record
+      status: proved
+      note: "Divergence of the undamped integral is equivalent to global strong solvability for every physical pair satisfying the single-radius condition with powers three and one."
+    - source: "cor:DC"
+      lean: Kirchhoff.Registration.carlemanCriteria
+      module: Unified.Record
+      status: proved
+      note: "Quasi-analyticity in the odd periodic class is equivalent to the full-line uniqueness test and to divergence of the sum of consecutive ratios Mₖ/Mₖ₊₁. For each B > 0, an equivalent test is ∫₁^∞ ψ(λ/B) λ⁻² dλ = ∞, where ψ(t) = supₖ log(tᵏ/Mₖ)."
+    - source: "cor:DC"
+      lean: Kirchhoff.Registration.roumieuGlobalThreshold
+      module: Unified.Record
+      status: proved
+      note: "Quasi-analyticity is equivalent to global strong solvability for every undamped Roumieu pair."
+    - source: "cor:DC"
+      lean: Kirchhoff.Registration.roumieuGlobalSmooth
+      module: Unified.Record
+      status: proved
+      note: "In the quasi-analytic case one undamped classical solution realizes the given pair on every finite strip. It conserves energy and belongs with its velocity to all real power domains."
+    - source: "cor:DC"
+      lean: Kirchhoff.Registration.beurlingBlowup
+      module: Unified.Record
+      status: proved
+      note: "Failure of quasi-analyticity is equivalent to a singular Beurling pair with no global strong evolution. One nondecreasing weight φ with ∫₁^∞ φ(λ)λ⁻² dλ < ∞ dominates all positive integer dilations of the associated logarithm up to one additive constant per dilation."
+    - source: "thm:dich"
+      lean: Kirchhoff.Registration.dampedStringThreshold
+      module: Unified.Record
+      status: proved
+      note: "For the damped string, divergence is equivalent to global modal solvability of every physical pair in the single-radius weighted class. This gives necessity for a universal data assertion."
+    - source: "cor:DC"
+      lean: Kirchhoff.Registration.boundedCarleman
+      module: Unified.Record
+      status: proved
+      note: "Bounded admissible damping preserves the dichotomy. Quasi-analytic classes give global Roumieu solutions. Otherwise a Beurling counterexample can have arbitrarily short lifetime."
+    - source: "cor:thr, cor:gevrey"
+      lean: Kirchhoff.Registration.globalPowerDamping
+      module: Unified.Record
+      status: proved
+      note: "For damping 2δA^σ with δ > 0 and σ between zero and one half, graph data suffice from one quarter onward. Below one quarter, all positive Gevrey orders through the critical order give global solutions for general operators and admissible laws."
+    - source: "cor:decay"
+      lean: Kirchhoff.Registration.powerSmoothing
+      module: Unified.Record
+      status: proved
+      note: "Assume an admissible law, graph data and spectrum in [1, ∞). Damping 2δA^σ with δ > 0 and σ from one quarter through one half puts both components in every real power domain at every positive time."
+    - source: "cor:gevrey"
+      lean: Kirchhoff.Registration.singularPowerDamping
+      module: Unified.Record
+      status: proved
+      note: "Below one quarter one real singular pair satisfies the Gevrey moment condition at a positive radius exactly for orders above the critical order. It works at every radius there, with arbitrarily small lifetime and loss budgets."
+    - source: "thm:dich"
+      lean: Kirchhoff.Registration.stringModesUnique
+      module: Unified.Record
+      status: proved
+      note: "For nonnegative damping on the frequency slots, two graph-continuous modal solutions with the same data agree on their common forward interval."
+    - source: "cor:thr, cor:gevrey"
+      lean: Kirchhoff.Registration.powerStringThreshold
+      module: Unified.Record
+      status: proved
+      note: "For positive damping the sharp threshold for spectrally smooth data on the string is one quarter. Both components must lie in every nonnegative power domain. Below one quarter the reduced integral tests every monotone weight and the largest order admitting global solvability for all Gevrey data is 1/(1−2σ)."
+    - source: "cor:open"
+      lean: Kirchhoff.Registration.string_laplacian
+      module: Unified.Record
+      status: proved
+      note: "The sine multiplier with eigenvalues n², n ≥ 1, gives a densely defined positive self-adjoint operator on the separable real string space with lower bound one."
+    - source: "cor:open"
+      lean: Kirchhoff.Registration.constant_friction_counterexample
+      module: Unified.Record
+      status: proved
+      note: "For each positive mass there are data in every Gevrey order above one at all radii, a unique local strong solution with a smooth pointwise representative and no strong solution through the terminal time. The pair may depend on the mass."
+    - source: "thm:ops, thm:opsd"
+      lean: Kirchhoff.Registration.operator_threshold
+      module: Unified.Record
+      status: proved
+      note: "Assume a real Hilbert space with relatively dense high frequencies. For each positive loss budget, finiteness is equivalent to existence of a smooth singular solution with all weighted moments within that budget. Its initial spectral support lies in [1, ∞). The same trajectory in the original space works in every spectral model."
+    - source: "thm:ops"
+      lean: Kirchhoff.Registration.undamped_operator_threshold
+      module: Unified.Record
+      status: proved
+      note: "For these operators, zero damping gives the exact undamped criterion with conserved energy, including when there are no eigenvectors."
+    - source: "cor:domains"
+      lean: Kirchhoff.Registration.euclidean_threshold
+      module: Unified.Record
+      status: proved
+      note: "Every nonempty open subset of a positive-dimensional Euclidean space admits the two variational Laplacians. Both have relatively dense high frequencies and satisfy the damped and undamped thresholds."
+    - source: "cor:domains"
+      lean: Kirchhoff.Registration.euclidean_representatives
+      module: Unified.Record
+      status: proved
+      note: "For the trajectories just constructed the displacement, velocity, acceleration and damping term have smooth interior representatives satisfying the pointwise equation. On bounded smooth domains they are smooth up to the boundary and obey the corresponding homogeneous condition."
+    - source: "cor:domains, cor:gevrey"
+      lean: Kirchhoff.Registration.operator_power_domains
+      module: Unified.Record
+      status: proved
+      note: "For each such operator, 0 ≤ σ < 1/4, δ ≥ 0 and positive loss budget, there is a singular pair of initial data in all the exponential domains, at every radius, for orders s > 1/(1−2σ) when δ > 0 and s > 1 when δ = 0."
+    - source: "cor:domains"
+      lean: Kirchhoff.Registration.manifold_operators
+      module: Unified.Record
+      status: proved
+      note: "For a nonempty positive-dimensional smooth Riemannian manifold without boundary, both variational Laplacians have the spectral cover and both thresholds. The resulting solutions have smooth physical representatives in charts. Completeness of the metric is unnecessary."

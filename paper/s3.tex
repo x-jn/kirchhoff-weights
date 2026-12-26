@@ -1,0 +1,369 @@
+\section{The infinite chain}\label{sec:setup}
+
+\subsection{Modal form of the equation}
+For $\omega\in\NN$, $\omega\ge1$, let $x_\omega=\omega\hat w(\omega)$ and $v_\omega=\dot{\hat w}(\omega)$. Then
+$w$ solves $w_{tt}+2\sqrt\beta\,\gamma(A^{1/2})w_t+(\beta+\norm{A^{1/2}w}^2)Aw=0$ if and only if
+\begin{equation}\label{eq:modal}
+ \dot x_\omega=\omega v_\omega,\qquad \dot v_\omega=-\omega\,c\,x_\omega-2\sqrt\beta\,\gamma(\omega)v_\omega,\qquad
+ c(t)=\beta+\sum_\omega x_\omega(t)^2 .
+\end{equation}
+For a finite set of modes the energy satisfies
+\[
+ \cT=\sum_\omega v_\omega^2+M_\beta\Big(\sum_\omega x_\omega^2\Big),
+ \qquad \dot{\cT}=-4\sqrt\beta\sum_\omega\gamma(\omega)v_\omega^2.
+\]
+The change $u(t)=\beta^{-1/2}w(\beta^{-1/2}t)$ gives \eqref{eq:main}
+with $m(s)=1+s$. Thus the two initial coefficients are multiplied by
+$\beta^{-1/2}$ and $\beta^{-1}$ respectively, and the lifetime by
+$\sqrt\beta$. At $\gamma=0$ we recover \eqref{eq:string}.
+Only the frequencies introduced below are used. All other modes are zero.
+
+\subsection{Labels, edges and frequencies}
+Let $R\ge1$ be a large parameter and put
+\[
+ \lambda_j=Ra^j\qquad(j\ge0).
+\]
+The labels are $i=(l,d)$ with $l=0,1,2,\dots$ and $d\in\{F,G\}$. We also write $F_l,G_l$ for
+them. The edges are numbered by $m=0,1,2,\dots$ and we write
+\[
+ m=4j(m)+e(m),\qquad e(m)\in\{0,1,2,3\}.
+\]
+The number $j(m)$ is called the generation of $m$. Edge $m$ is a copy of the connection $\Gamma_{e}$, $e=e(m)$,
+in which $F,G,F',G'$ are replaced by $F_j,G_j,F_{j+1},G_{j+1}$, $j=j(m)$, reflected by the $j$-th power $r^j$ of the
+reflection in Proposition~\ref{prop:chain}(i), acting on $F_j,F_{j+1}$ by $r_F^j$ and on
+$G_j,G_{j+1}$ by $r_G^j$. Mark $m$ is the mark at the start of edge $m$. By
+Proposition~\ref{prop:chain}(i) and the choice of $P_4$, the mark at the end of edge $m$ is mark
+$m+1$, also when $m+1$ is divisible by four. By uniqueness of the persisting orbits in Lemma~\ref{lem:ref}(i) this remains true for all parameters
+$\fq\in\mathcal Q$ and for frequencies multiplied by factors in $\mathcal X$, if each label has one factor.
+Let $\act(m)$ be the set of the two or three labels of edge $m$. Thus
+\begin{equation}\label{eq:act}
+\begin{array}{c|cccc}
+ m&4j&4j+1&4j+2&4j+3\\\hline
+ \text{orbit at mark }m&F_j,G_j&F_{j+1},G_j&F_{j+1},G_j&F_{j+1},G_{j+1}\\
+ \act(m)&F_j,G_j,F_{j+1}&F_{j+1},G_j&F_{j+1},G_j,G_{j+1}&F_{j+1},G_{j+1}
+\end{array}
+\end{equation}
+and $F_l\in\act(m)$ if and only if $4l-4\le m\le4l$, while $G_l\in\act(m)$ if and only if $4l-2\le m\le4l+2$.
+A label $i=(l,d)$ with $l\ge1$ is \emph{introduced} on the edge $m_i^{\iin}$, equal to $4l-4$ for $F_l$ and to
+$4l-2$ for $G_l$. Every label is \emph{removed} on the edge $m_i^{\oout}$, equal to $4l$ for $F_l$ and to $4l+2$ for
+$G_l$. On all other edges with $i\in\act(m)$ it belongs to both end orbits. The label is
+\emph{passive} on the edges $m<m_i^\iin$ (its past) and $m>m_i^\oout$ (its future).
+
+The frequencies are chosen as follows. Take numbers $\varpi$ and $\chi_l$, $l\ge0$, near one, which will be fixed in
+Lemma~\ref{lem:factors}, such that $\chi_l,\varpi\chi_l\in\mathcal X$, and put
+\begin{equation}\label{eq:Omega}
+ \Omega_{F_l}=a^lf\chi_l,\qquad \Omega_{G_l}=a^lg\varpi\chi_l,\qquad
+ \omega_i=\text{the integer nearest to }R\,\Omega_i .
+\end{equation}
+Choose the continuations in Lemma~\ref{lem:ref} using only the
+frequencies of the corresponding support for a periodic orbit and
+those of $I_e$ for a connection. The equations in those subsystems
+do not involve the other frequencies, and local uniqueness holds
+in the fixed sections, also for the continued transverse intersection.
+At the mark $4j$ the two frequencies in generation-$j$ time are
+$\chi_j(f,\varpi g)$. Up to reflection the continued marked orbit is
+therefore the one with frequencies $(f,\varpi g)$ evaluated at
+$\chi_j\tau$. This follows first for the nominal orbit and then
+throughout a sufficiently small parameter box by local uniqueness.
+Writing $c_*(\cdot;\fq),T_*(\fq)$ for the coefficient and period
+of the latter orbit, we have
+\begin{equation}\label{eq:cbar}
+ \frac{\chi_j}{T_*(\fq)}
+ \int_0^{T_*(\fq)/\chi_j}c_*(\chi_j\tau;\fq)\dd\tau
+ =\frac1{T_*(\fq)}\int_0^{T_*(\fq)}c_*(s;\fq)\dd s
+ =:\bar C(\fq).
+\end{equation}
+This mean is independent of $j$ and Lipschitz in $\fq$, uniformly
+over the factor box. The identity concerns the ideal active
+frequencies. The change in the active dynamics due to rounding will
+be included in \eqref{eq:Tframe}.
+
+On the edges of generation $j$ we use the time $\tau=\lambda_jt$. The relative frequencies there are
+\begin{equation}\label{eq:rho}
+ \rho_i=\omega_i/\lambda_j,\qquad \rho_i^0=\Omega_i/a^j,\qquad \abs{\rho_i-\rho_i^0}\le 1/(2\lambda_j),\qquad
+ C^{-1}a^{l-j}\le\rho_i\le C\,a^{l-j}.
+\end{equation}
+Objects of Lemma~\ref{lem:ref} for $e=e(m)$ and the factors of $F_j,G_j,F_{j+1},G_{j+1}$, reflected
+by $r^j$, are denoted by $P_{m,k}(\fq)$, $F_{m,k}(\cdot;\fq)$, $D_{m,k}(\fq)$, $c_{m,k}(\cdot;\fq)$,
+$\Uu_{m,k}(\rho;\fq)$, and those at the marks by $P_m(\fq)$, $U_m(\rho;\fq)$. At a mark incident with an edge of generation $j$ we always express
+the period, coefficient and passive frequency in the time unit of
+that edge. For $m=4j+4$, with superscripts recording the time unit,
+\[
+ T_m^{[j]}=T_m^{[j+1]}/a,\qquad
+ c_m^{[j]}(\tau)=c_m^{[j+1]}(a\tau),\qquad
+ U_m^{[j]}(a\rho;\fq)=U_m^{[j+1]}(\rho;\fq).
+\]
+This convention applies to $U_{m+1}$ on edge $m$ as well as to the
+two matrices in a hyperbolicity test. Both the period transfer
+and $T\rho$ are independent of the choice of time unit.
+The internal block is unchanged under the simultaneous coordinate
+changes associated with a reflection, since the high pair transforms
+by a scalar sign. The superscripts $\inn$ and $\ext$ denote internal and external components.
+
+\subsection{Waiting times and the construction target}\label{sec:waits}
+Fix $\alpha=\mu/4$. Choose constants $0<L<U$ with
+$La^l\le\Omega_i\le Ua^l$ uniformly on the factor box for $i=(l,d)$.
+Fix $C_a\ge 2+aU$ so that all frequencies of generation $l$ are at most
+$C_a\lambda_l$, and all frequencies active on an edge of generation $j$
+are at most $C_a\lambda_j$. The slack includes the rounding and the
+spectral intervals used later.
+
+\begin{definition}\label{def:adm}
+Let $\gamma:[0,\infty)\to[0,\infty)$ be a function and let $\theta\in(0,1)$. \emph{Admissible sequences} for $\gamma$ are numbers $\Up_j,S_j,H_j\ge1$, $j\ge0$, given for every large $R$, such that
+\begin{align}
+ &\Up_j\le\Up_{j+1}\le a\Up_j,\qquad S_j\le S_{j+1}\le a^\theta S_j,\qquad S_j\le H_j\le H_{j+1},\label{H1}\tag{H1}\\
+ &\Up_j\ge1+\sup\{\gamma(\lambda):0\le\lambda\le C_a\lambda_j\},\qquad S_j\ge\Up_j+(\log\lambda_j)^2,\label{H2}\tag{H2}\\
+ &\textstyle\sum_jH_j\Up_j/\lambda_j=o(1)\quad(R\to\infty).\label{H3}\tag{H3}
+\end{align}
+\end{definition}
+
+Write
+\begin{equation}\label{eq:vr}
+ \vr_j=\Up_j/\lambda_j,\qquad
+ D_R=\sum_{j\ge0} H_{j+1}\vr_j .
+\end{equation}
+Here $\vr_j$ bounds perturbations. The physical time unit is $\lambda_j^{-1}$.
+For each fixed family satisfying \eqref{H1}--\eqref{H3}, as $R\to\infty$,
+\begin{equation}\label{eq:cons}
+ \lambda_j^{-1}\le\vr_j,\qquad a^{-1}\vr_j\le\vr_{j+1}\le\vr_j,\qquad
+ D_R\le a\sum_{j\ge1}H_j\vr_j=o(1).
+\end{equation}
+Consequently
+\begin{equation}\label{eq:Hsmall}
+ \Up_j\le S_j\le H_j\le\lambda_j,\qquad
+ \sup_j H_j\vr_j\le D_R,\qquad
+ H_{l+K+1}\vr_l\le a^K D_R\quad(l,K\ge0)
+\end{equation}
+for large $R$. The threshold may depend on the fixed family of waits.
+It is independent of the number of stages.
+
+\begin{proposition}\label{prop:blow}
+Fix a family satisfying \eqref{H1}--\eqref{H3} for $\gamma$ and
+fix $\varepsilon>0$. There is $R_0$ such that for every $R\ge R_0$
+there are pairwise distinct integers $\omega_{l,d}$, $l\ge0$, $d\in\{F,G\}$, with
+$(L/2)\lambda_l\le\omega_{l,d}\le C_a\lambda_l$ and real data $u_0,u_1$ on $(0,\pi)$ with
+\begin{equation}\label{eq:coeff}
+ \abs{\hat u_0(n)}+\abs{\hat u_1(n)}\le C\ee^{-\mu H_{l-1}}\quad\text{for }n=\omega_{l,d},\ l\ge1,\ (l,d)\ne(1,F),
+\end{equation}
+and $\hat u_0(n)=\hat u_1(n)=0$ if $n$ is none of the numbers $\omega_{l,d}$, such that the real Dirichlet solution for $m(s)=1+s$ is smooth on
+$[0,T)\times[0,\pi]$ for some $0<T<\infty$ and satisfies
+\eqref{eq:blow} for every positive excess order. For every such damping
+there is no strong limit in $D(A^{1/2})\times L^2$ at $T$.
+The same solution can be taken to satisfy
+\[
+ T<\varepsilon,\qquad
+ 4\int_0^T\sum_{n\ge1}\gamma(n)\abs{\partial_t\hat u(n,t)}^2\dd t
+ <\varepsilon .
+\]
+\end{proposition}
+
+Here $R_0$ may depend on the family and on $\varepsilon$. In particular,
+\eqref{H3} prescribes no common rate over different families.
+Only the values of $\gamma$ at positive integers enter the equation
+on the string. For this proposition we may extend those values by zero
+off the positive integers to obtain a Borel multiplier. The bound in
+\eqref{H2} remains valid and no monotonicity of $\gamma$ is required.
+
+The proof takes us through Section~\ref{sec:limit}.
+At zero damping take $\Up_j=1$, $\theta=1/2$ and $S_j=\sqrt{\lambda_j}$.
+The only requirements on the long waits are then
+\begin{align}
+ &S_j\le H_j\le H_{j+1}\qquad(j\ge0),\label{W1}\tag{W1}\\
+ &\textstyle\sum_jH_j/\lambda_j=o(1).\label{W2}\tag{W2}
+\end{align}
+Indeed $1+(\log\lambda)^2\le\sqrt\lambda$ eventually. In this case
+$D_R=a\sum_{j\ge1}H_j/\lambda_j$. In both versions the successive
+ratios $H_{j+1}/H_j$ may be unbounded. At mark zero the solution
+starts halfway through the stay, with about $H_0$ periods left.
+At the later marks $4j$, $j\ge1$, it spends about $2H_j$ periods
+near the orbit, and at the other three marks of each generation
+about $2S_j$ periods each. We put
+\begin{equation}\label{eq:hm}
+ h_m=H_{j(m)}\ \text{ if }e(m)=0,\qquad h_m=S_{j(m)}\ \text{ if }e(m)\in\{1,2,3\}.
+\end{equation}
+Put
+\begin{equation}\label{eq:eps}
+ \ve_l=\ee^{-\alpha S_l/4}.
+\end{equation}
+Since $S_l\ge(\log\lambda_l)^2$, for each fixed $q\ge1$ the summands below are eventually bounded by $\lambda_l^{-2}$ and we have,
+\begin{equation}\label{eq:epssmall}
+ \sum_{l\ge0}\lambda_l^{\,q}\,\ve_l^{1/q}=o(1),\qquad
+ \ee^{-(\alpha/q)S_j}\le\vr_j^{\,q}\ \text{ for all }j\ \text{ if }R\ge R(q).
+\end{equation}
+The number $\ve_l$ will bound the amplitude of the labels of generation $l$ while
+they are passive. For the initial values we shall get the much smaller bound $\ee^{-\mu H_{l-1}}$, see Lemma~\ref{lem:zeta}.
+
+\subsection{Nodes}
+For each mark $m\ge0$ put $n_m^-=\lceil h_m\rceil$ and let
+\[
+ n_m^+\in\{n_m^-,\,n_m^-+1,\dots,n_m^-+W\},
+\]
+where the integer $W$ is fixed in Section~\ref{sec:bands}. The numbers $n_m^+$ are chosen one after the other during the
+construction. We call the choices with these restrictions \emph{admissible}. The nodes of edge $m$ are the pairs $(m,k)$ with
+\[
+ -n_m^+\le k\le1+n_{m+1}^- .
+\]
+Node $(m,k)$ stands for the reference point $P_{m,k}$. For $m\ge1$
+we identify the last node of edge $m-1$ with the first node of edge $m$.
+This common node is the \emph{middle} $C_m$ of the stay at mark $m$.
+It separates the incoming $n_m^-$ returns from the outgoing $n_m^+$
+returns. We set $C_0=(0,-n_0^+)$ and retain only the outgoing half
+there. The nodes $(m,0)$ and $(m,1)$ are the \emph{cuts} of edge $m$. We number all nodes chronologically by $s=0,1,2,\dots$,
+write $s=(m,k)$, and denote the number of $C_m$ by $s_m$. We put $j(s)=j(m)$ for the nodes $s=(m,k)$ of
+edge $m$ other than its last one, so that $j(s_m)=j(m)$. The step from $s$ to $s+1$ is called a return or a flight as in
+Lemma~\ref{lem:ref}(ii). Let $d_s$ be the distance of $s=(m,k)$ from the nearest cut of its edge, namely
+$d_s=-k$ for $k\le0$ and $d_s=k-1$ for $k\ge1$. At $C_m$ with $m\ge1$ there are two distances, one for each edge.
+
+The incoming half of the long stay at the mark $4j+4$ belongs to the edge $4j+3$ of generation $j$. So for large $R$ the number of nodes in generation $j$ is at least $8S_j$ and at most $CH_{j+1}$. By \eqref{eq:Hsmall}
+\begin{equation}\label{eq:sumrho}
+ \sum_s\vr_{j(s)}\le C\sum_jH_{j+1}\vr_j=o(1),
+\end{equation}
+where the first sum extends over all nodes. The number of nodes in the generations $0,\dots,j$ is at most $C\sum_{j'\le j+1}\lambda_{j'}\le C\lambda_j$.
+
+\subsection{Bands and the choice of the factors}\label{sec:bands}
+Let $K\ge1$ be an integer. For $i=(l,d)$ the \emph{past band} is the set of edges
+$m$ with $\max(0,4(l-K))\le m<m_i^\iin$ and the \emph{future band} is the set of edges with
+$m_i^\oout<m<4(l+K+1)$. A band may be empty. The \emph{inner end} of a band is the middle $C_{m_i^\iin}$
+or $C_{m_i^\oout+1}$ respectively, and the \emph{outer end} is the opposite end. The \emph{marks of a band} are the marks at both ends of its edges.
+We fix $K\ge\max\{2,K_0\}$, with $K_0$ from Lemma~\ref{lem:far}, so large that
+\begin{steps}{K\arabic{enumi}}
+\item two labels whose generations differ by more than $K$ have a frequency ratio outside $[\frac12,2]$,
+\item $C_1a^{-K}\le\alpha/64$, $C_2a^{-(1-\theta)(K+1)}\le(1-a^{-(1-\theta)})\,\alpha/32$, and $\rho_i\le\rho_*$ on all edges of generation $j>l+K$, where
+$C_1$ and $\rho_*,C_2$ are the constants of Lemmas~\ref{lem:far} and \ref{lem:old} below.
+\end{steps}
+These constants depend only on the finite chain and on $\mathcal X$, not on the numbers $\varpi,\chi_l$ chosen next. Let $\mathcal X_1$ be a compact interval that contains $1$ in its interior and satisfies $\mathcal X_1\cdot\mathcal X_1\subset\mathcal X$.
+
+\begin{lemma}[Factors]\label{lem:factors}
+Let $p$ be an integer greater than $2K+6$. There are $\varpi\in\mathcal X_1$ and numbers $\chi_l\in\mathcal X_1$, periodic in $l$ with period $p$,
+such that the following holds for the parameter $\fq^0$ and the frequencies \eqref{eq:Omega}.
+\begin{steps}{F\arabic{enumi}}
+\item There is $c_K>0$ with $\abs{\Omega_i-\Omega_{i'}}\ge c_K\Omega_i$ for all $i\ne i'$.
+\item If $m$ is a mark of a band of $i$, then the trace of the period transfer
+$U_m(\rho_i^0;\fq^0)$ is not in $\{2\cos(\pi q):q\in\mathbb Q\}$.
+\item If $m$ is an edge of a band of $i$ and $U_m(\rho^0_i;\fq^0)$, $U_{m+1}(\rho_i^0;\fq^0)$ are both
+hyperbolic, then no nonzero solution of the passive equation \eqref{eq:passive} along the
+complete ideal connection $m$ tends to zero at both infinities.
+\end{steps}
+\end{lemma}
+\begin{proof}
+Use the open parameter box in logarithmic coordinates
+$t_r=\log\chi_r$ ($0\le r<p$) and $v=\log\varpi$,
+with subscripts of $t$ read modulo $p$. We use lines in this box
+along which the active frequencies are fixed and $\rho_i^0$ is a
+positive constant times the exponential of the line parameter.
+At a mark we take only its two supported labels as active.
+On an edge we take the union of the supports of its two ends.
+
+We justify the exceptional-set argument. On each such line the
+coefficient of the ideal periodic orbit or connection is fixed.
+For a positive periodic coefficient $c$ of period $T$, successive
+integration of \eqref{eq:passive} gives an entire series in $\rho$
+for its transfer. The trace is
+\[
+ 2-\rho^2 T\int_0^T c(\tau)\dd\tau+O(\rho^4).
+\]
+Indeed the two diagonal terms of order two are the negatives of the
+integrals of $(T-\tau)c(\tau)$ and $\tau c(\tau)$, and odd products
+of the off-diagonal generators have zero trace. Each exceptional
+trace level thus has a discrete preimage, so (F2) excludes at most
+countably many points on the line.
+
+For (F3), a solution tending to zero at a hyperbolic end decays
+exponentially there. To see this, diagonalize the limiting period
+matrix in the direction towards that end. The consecutive matrices
+converge to $\diag(g,g^{-1})$, $|g|>1$, by \eqref{eq:Udecay},
+using inverse matrices at the negative end. Far enough out, the
+cone $|z_1|\ge |z_2|$ is invariant and $|z_1|$ grows there by a
+fixed factor greater than one. A decaying nonzero solution stays
+outside that cone, where $|z_2|$ contracts by a fixed factor less
+than one. The times between crossings are bounded above and below
+and the transfers on each arc are bounded, giving exponential decay
+in continuous time.
+
+If $X_i$ are the first components of such two-sided solutions at
+distinct positive frequencies $\rho_i$, then
+\[
+ (X_1\dot X_2-\dot X_1X_2)^{\cdot}
+   =(\rho_1^2-\rho_2^2)cX_1X_2 .
+\]
+The boundary terms vanish at both ends, so these functions are
+nonzero and orthogonal in the separable space $L^2(\RR,c\dd\tau)$.
+Consequently (F3) also excludes at most countably many points
+on the line.
+
+For completeness, the trace exclusions are countable unions of
+relatively closed sets. In (F3), normalize the passive data $z$ to
+unit length at the first cut and write $L(\tau)$ for the transfer
+from there, in either time direction. For each integer $N\ge1$,
+the conditions
+$|L(\tau)z|\le N\exp(-|\tau|/N)$ for all rational $\tau$ are
+relatively closed in the product of the parameter box and the unit
+circle. This follows by continuous dependence on every compact time
+interval. The projection to the parameter box is relatively closed
+by compactness of the circle. The union over $N$, intersected with
+the open set of hyperbolicity at both ends, gives the bad set by
+the preceding decay argument and continuity in time. We can thus
+apply Fubini's theorem along every family of parallel lines above.
+
+We now list the directions. For a band mark or edge of generation
+$j$, the spectator generation $l$ satisfies $|l-j|\le K+1$.
+Thus the residue of $l$ cannot equal that of a different generation
+in $\{j,j+1\}$ since $p>2K+6$. If no active label has generation
+$l$, vary $t_l$ alone. By \eqref{eq:act}, the remaining cases are
+as follows.
+\begin{points}
+\item For $F_l$ the two exceptional marks are $4l+1,4l+2$ and the
+two exceptional edges are $4l+1,4l+2$. The first mark is hyperbolic
+by Lemma~\ref{lem:ref}(iv). At the second vary $t_l$ and $v$ at
+rates $1$ and $-1$. The active factors $\chi_{l+1}$ and
+$\varpi\chi_l$ are fixed. This mark is elliptic by
+Lemma~\ref{lem:ref}(vi), so neither edge has two hyperbolic ends.
+\item For $G_l$ with $l\ge1$ the exceptional marks are $4l-3,4l-2$
+and the exceptional edges are $4l-4,4l-3$. Mark $4l-2$ is
+hyperbolic by Lemma~\ref{lem:ref}(iv). At mark $4l-3$ and on
+edge $4l-3$, vary $t_{l-1}$ and $v$ at rates $-1$ and $1$.
+This fixes $\chi_l$ and $\varpi\chi_{l-1}$ and varies the
+passive factor $\varpi\chi_l$. On edge $4l-4$ the required
+nondecay is precisely Lemma~\ref{lem:ref}(vi).
+\end{points}
+Thus all the exclusions in (F2) and (F3) together have measure
+zero. Coincidences of distinct frequencies in (F1) are possible
+only for an index difference at most $K$ by (K1). For distinct
+generations in that range the two logarithmic coordinates are
+different. In a single generation the two letters have different
+coefficients of $v$. Hence each coincidence lies in a proper affine
+hyperplane. Choose one parameter vector outside the union of these
+null sets. For a generation difference at most $K$ the normalized
+gap $|\Omega_i-\Omega_{i'}|/\max(\Omega_i,\Omega_{i'})$ assumes
+only finitely many positive values by periodicity. For larger
+differences it is at least $1/2$ by (K1). This proves (F1).
+\end{proof}
+
+Recall the uniform constants $L,U$ in Section~\ref{sec:waits}. We can impose
+(K1) uniformly for the ideal and perturbed frequencies by choosing
+$K$ with $(L/2)a^{K+1}>4U$ and then taking $R$ large. Indeed, for
+any fixed $D\ge1/2$ and $|\omega_i-R\Omega_i|\le D$,
+\[
+ (L/2)\lambda_l\le\omega_i\le 2U\lambda_l,\qquad
+ |\omega_i-\omega_{i'}|\ge R c_K\max(\Omega_i,\Omega_{i'})-2D
+ \quad(i\ne i').
+\]
+For $R c_K L>2D$ these frequencies are distinct. The relative
+frequencies have an error at most $D/\lambda_j$ on generation $j$.
+An ideal type records $e(m)$, $j(m)$ modulo $p$, the parity of
+$j(m)$, $l-j(m)$ and $d$. Its range in the bands is finite.
+Only the ideal objects are functions of the type. The rounding
+errors are kept in the perturbation estimates.
+By (F2) each mark of a band of $i$ is either \emph{hyperbolic} or \emph{elliptic}
+for $i$. In the elliptic case the rotation angle at $\fq^0$ is not a rational multiple of $\pi$. The mark at the inner
+end is always hyperbolic, by Lemma~\ref{lem:ref}(iv), because the period transfer there is the external block of the
+adjacent switch. Moreover, by Lemma~\ref{lem:ref}(iv) and (vi),
+\begin{equation}\label{eq:longhyp}
+ \text{the multipliers of $F_l$ and of $G_l$ at the mark $4l-4$ have moduli outside $[\ee^{-2\mu},\ee^{2\mu}]$ for all }\fq\in\mathcal Q .
+\end{equation}
+Here $l\ge1$. This is the last long stay before these labels are introduced. Finally put
+\[
+ W=4K+6 .
+\]
+If a mark $m$ belongs to a band of $(l,d)$, then $\abs{l-j(m)}\le K+1$. Hence
+at most $W$ labels have a band containing a given mark.

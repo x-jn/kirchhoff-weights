@@ -1,0 +1,586 @@
+\section{Passage to the limit and proofs of the results for the string}\label{sec:limit}
+
+We first prove Proposition~\ref{prop:blow} for a fixed family of
+admissible sequences as in Definition~\ref{def:adm}. This includes
+$\gamma=0$. Choose $R$ sufficiently large for this family and take
+the stage solutions of Corollary~\ref{cor:stages} for $M\ge1$.
+Once an edge is constructed, its number of steps is fixed for all
+subsequent stages.
+
+\subsection{The limit solution}\label{sec:terminallimit}
+
+\paragraph{Elapsed time and retained energy.}
+Use the time variable of $w$, in which \eqref{eq:modal} reads
+\begin{equation}\label{eq:physicalmodes}
+ \dot x_i=\omega_i v_i,\qquad
+ \dot v_i=-\omega_i c\,x_i-2\sqrt\beta\,\gamma(\omega_i)v_i,
+ \qquad c=\beta+\sum_i x_i^2 .
+\end{equation}
+Let $t^{(M)}(s)$ be the time of node $s$ at stage $M$, with
+$t^{(M)}(0)=0$. Denote the modal pairs by $Z_i^{(M)}(t)$ on
+$[0,t^{(M)}(s_M)]$, putting unused pairs equal to zero, and write
+$Z_{i,s}^{(M)}=Z_i^{(M)}(t^{(M)}(s))$.
+By Lemma~\ref{lem:arcs},
+\[
+ t^{(M)}(s+1)-t^{(M)}(s)
+ =\frac{D_s^{(M)}}{\lambda_{j(s)}},\qquad
+ C^{-1}\le D_s^{(M)}\le C .
+\]
+Generation $j$ contains at most $CH_{j+1}$ steps. Thus
+\begin{equation}\label{eq:time}
+ t^{(M)}(s)\le T_{\max}:=C\sum_{j\ge0}\frac{H_{j+1}}{\lambda_j}
+ \le C D_R=o(1)\qquad (0\le s\le s_M),
+\end{equation}
+by \eqref{eq:vr} and \eqref{eq:cons}.
+The loss in a complete step is at most $C\vr_{j(s)}$ by
+Lemma~\ref{lem:arcs}. Since the instantaneous loss is nonnegative,
+this also bounds the loss on any part of the step. Starting at $E$
+we therefore have
+\begin{equation}\label{eq:retained}
+ E\ge\cT^{(M)}(t)\ge E-C D_R=E-o(1)
+ \qquad(0\le t\le t^{(M)}(s_M)).
+\end{equation}
+Both estimates are uniform in $M$. The time unit is $1/\lambda_j$,
+whereas the bound on the loss uses $\vr_j=\Up_j/\lambda_j$.
+
+\paragraph{A common subsequence.}
+Since $M_\beta(1)=E$, \eqref{eq:retained} gives
+$\sum_i (x_i^{(M)})^2\le1$ and $\sum_i(v_i^{(M)})^2\le E$.
+Continue every pair constantly from the last time of its stage to
+$T_{\max}$. For each fixed $i$, \eqref{eq:physicalmodes} gives a
+Lipschitz bound $C(\omega_i+\gamma(\omega_i))$ on $[0,T_{\max}]$
+independent of $M$. By Arzel\`a--Ascoli and diagonal extraction over
+the countably many labels and nodes, there is a single subsequence
+such that
+\[
+ t^{(M)}(s)\to t(s),\qquad
+ Z_i^{(M)}\to Z_i=(x_i,v_i)\quad\text{uniformly on }[0,T_{\max}]
+ \text{ for each }i .
+\]
+Every fixed node is present eventually. The time bounds imply
+\[
+ t(0)=0,\qquad t(s+1)-t(s)\ge C^{-1}/\lambda_{j(s)}>0,\qquad
+ 0<T_w:=\lim_{s\to\infty}t(s)\le T_{\max}.
+\]
+For each $s$, $[0,t(s)]$ lies inside $[0,t^{(M)}(s+1)]$ for
+all large $M$, so the constant extensions do not enter the
+equations there. At moving nodes we have
+$Z_{i,s}^{(M)}\to Z_i(t(s))$ by uniform convergence and continuity.
+In particular \textup{(S2)} gives, in either reading at a middle,
+\begin{equation}\label{eq:limits}
+ \abs{Z_i(t(s))}\le\ve_l
+ \qquad\text{if $i=(l,d)$ is passive in that reading of node $s$.}
+\end{equation}
+
+\paragraph{The initial pairs.}
+Let $i=(l,d)$ with $l\ge1$, $i\ne F_1$, and take a stage
+$M>m:=m_i^\iin$. The stage is tame by the estimates in the
+proof of Lemma~\ref{lem:apriori}, and passes the tests by
+\textup{(S3)}. Form $\zeta_i^{(M)}$ using its own transfers.
+By \textup{(S4)} the pair $Z_{i,s_m}^{(M)}$ belongs to the
+prepared line and $e_i\cdot\zeta_i^{(M)}(s_m)=1$. Both pairs
+obey the same invertible recursion \eqref{eq:zetad} on the preceding
+edges, including
+the factor $\exp(-\dm_{i,s}D_s^{(M)})$ in forward time, where
+$\dm_{i,s}=\sqrt\beta\,\gamma(\omega_i)/\lambda_{j(s)}$. Hence
+\[
+ Z_{i,s}^{(M)}
+  =(e_i\cdot Z_{i,s_m}^{(M)})\,\zeta_i^{(M)}(s)
+  \qquad(0\le s\le s_m).
+\]
+The scalar factor has modulus at most $C\ve_l^2\le1$
+by \eqref{eq:zends}, uniformly for large $R$.
+The estimate \eqref{eq:zetafar} already includes the inverse
+damping factors incurred on the way back to $s=0$. Applying it
+before taking the limit gives
+\begin{equation}\label{eq:initial}
+ \abs{Z_i(0)}\le\ee^{-\mu H_{l-1}}
+ \qquad(i=(l,d),\ l\ge1,\ i\ne F_1).
+\end{equation}
+The past of $F_1$ is empty. The three labels $F_0,G_0,F_1$
+will contribute only finitely many terms to the data estimate.
+
+\paragraph{Passage through the sums.}
+On any arc a passive pair satisfies
+\[
+ (cx_i^2+v_i^2)'=c'x_i^2-4\dm_i v_i^2
+ \le \frac{\abs{c'}}{\beta}(cx_i^2+v_i^2)
+\]
+in the time of that arc. The bounds on $c,c'$ and the duration
+from Lemma~\ref{lem:arcs} apply at every intermediate time.
+Starting afresh from \textup{(S2)} at each node gives
+$\abs{Z_i^{(M)}(t)}\le C\ve_l$ throughout a closed edge if $i=(l,d)$
+is passive there. The bound passes to every point of
+$[t(s_m),t(s_{m+1})]$ for $i\notin\act(m)$. Indeed, projecting the
+point onto the corresponding stage interval gives times converging
+to it, and each pair converges uniformly.
+
+By \eqref{eq:act} every label with $l>j(s)+1$ is passive on all
+steps from node $0$ to node $s+1$. These steps cover $[0,t(s)]$
+at every sufficiently late stage.
+Consequently, for $N\ge j(s)+1$ and each $b\ge0$,
+\[
+ \sup_{0\le t\le t(s)}
+ \sum_{i=(l,d),\,l>N}\lambda_l^b\abs{Z_i^{(M)}(t)}
+ \le C\sum_{l>N}\lambda_l^b\ve_l .
+\]
+The same estimate holds in the limit. For the fixed $R$ the right
+hand side tends to zero for every $b$, since
+$\lambda_l=Ra^l$ and
+$\ve_l\le\exp(-\alpha(\log\lambda_l)^2/4)$.
+Thus the two quadratic sums in the energy converge uniformly on
+each $[0,t(s)]$. In particular $c^{(M)}\to c=\beta+\sum_i x_i^2$
+there. Passing to the integral equations for each fixed label
+gives \eqref{eq:physicalmodes} on $[0,T_w)$.
+
+Write $X(t)=\sum_i x_i(t)^2$, $V(t)=\sum_i v_i(t)^2$.
+As $\gamma(\omega_i)\le\Up_l\le\lambda_l$ for $i=(l,d)$ and
+the velocities are uniformly bounded, the tail estimate with $b=1$
+also controls the loss rate. We can therefore
+pass to the integrated energy balance, obtaining for $t<T_w$
+\[
+ \cT(t):=V(t)+M_\beta(X(t))
+ = E-4\sqrt\beta\int_0^t\sum_i\gamma(\omega_i)v_i(r)^2\dd r
+ \ge E-C D_R .
+\]
+In particular the full energy is conserved when $\gamma=0$.
+
+\paragraph{Reconstruction and regularity.}
+For each $b\ge0$ the series of pairs with weights $\lambda_l^b$
+converges absolutely and uniformly on every $[0,t(s)]$, $s\ge1$.
+This remains true after any number of time derivatives. Indeed,
+if the assertion holds through order $k$, the product rule gives
+$c\in C^k$ there by uniform convergence of the differentiated sums.
+Equation~\eqref{eq:physicalmodes} then gives the assertion through
+order $k+1$, since $\omega_i+\gamma(\omega_i)\le C\lambda_l$.
+The frequencies are distinct positive integers by
+Lemma~\ref{lem:factors}\textup{(F1)} and \eqref{eq:Omega}.
+For $i=(l,d)$ we have
+$\omega_i\ge L\lambda_l-1/2\ge (L/2)\lambda_l$ for large $R$,
+and $\omega_i\le C_a\lambda_l$ by the choice of $C_a$. Set
+\[
+ w(t,x)=\sqrt{2/\pi}\sum_i\frac{x_i(t)}{\omega_i}\sin(\omega_i x).
+\]
+Each spatial differentiation costs at most one more power of $\omega_i$.
+Thus the series of all mixed derivatives converge locally uniformly
+in time and uniformly in space, including at $t=0$ and at both spatial
+endpoints. In particular $w$ is real, vanishes at $x=0,\pi$ and belongs
+to $C^\infty([0,T_w);D(A^b))$ for every real $b\ge0$.
+The normalized sine coefficients of $w,w_t$ at $\omega_i$ are
+$x_i/\omega_i,v_i$, respectively, and vanish at the other frequencies.
+By Parseval's identity $\norm{A^{1/2}w}^2=X$. Hence
+\[
+ w_{tt}+2\sqrt\beta\,\gamma(A^{1/2})w_t+
+ (\beta+\norm{A^{1/2}w}^2)Aw=0 .
+\]
+
+\subsection{Blow-up}
+
+We have $0\le X\le1$ and $M_\beta(X)\le(\beta+1/2)X\le X$.
+For sufficiently large $R$, $X+V\ge\cT\ge3E/4$, and
+for every $m\ge0$ and $t\in[t(s_m),t(s_{m+1})]$ the passive
+estimate and \eqref{eq:epssmall} give $\sum_{i\notin\act(m)}\abs{Z_i(t)}^2
+\le C\sum_l\ve_l^2\le E/4$. Thus
+\begin{equation}\label{eq:tailfloor}
+ \sum_{i\in\act(m)}\abs{Z_i(t)}^2\ge E/2,\qquad
+ \omega_i\ge C^{-1}\lambda_{j(m)}
+ \quad(i\in\act(m)),
+\end{equation}
+where the frequency bound follows from \eqref{eq:act} and
+\eqref{eq:rho}. For each $\sigma>0$,
+\[
+ \norm{A^{1/2+\sigma}w(t)}^2+\norm{A^\sigma w_t(t)}^2
+ =\sum_i\omega_i^{4\sigma}\abs{Z_i(t)}^2
+ \ge \tfrac E2(C^{-1}\lambda_{j(m)})^{4\sigma}.
+\]
+The half-open intervals $[t(s_m),t(s_{m+1}))$ partition $[0,T_w)$.
+As $t\uparrow T_w$, their index $m$ tends to infinity. The lower
+bound holds throughout each interval, so the entire expression
+tends to infinity.
+
+For each fixed $N$, \eqref{eq:tailfloor} gives
+$\sum_{\omega_i>N}\abs{Z_i(t)}^2\ge E/2$ at all times sufficiently close
+to $T_w$. A strong limit in $D(A^{1/2})\times L^2$ would give
+convergence in $L^2\times L^2$ of $(A^{1/2}w,w_t)$. Projection
+onto frequencies above $N$ is a contraction, so the squared
+tail of that limit would be at least $E/2$ for every $N$.
+This contradicts square summability.
+
+Finally put
+\[
+ T=\sqrt\beta\,T_w,\qquad
+ u(t)=\beta^{-1/2}w(t/\sqrt\beta),\qquad
+ u_t(t)=\beta^{-1}w_t(t/\sqrt\beta).
+\]
+Then $0<T<\infty$ and
+$1+\norm{A^{1/2}u(t)}^2=\beta^{-1}c(t/\sqrt\beta)$,
+so $u_{tt}(t)=\beta^{-3/2}w_{tt}(t/\sqrt\beta)$ yields
+\eqref{eq:main} with $m(s)=1+s$, and \eqref{eq:string} for
+$\gamma=0$. The two squared norms in \eqref{eq:blow} acquire
+the positive factors $\beta^{-1}$ and $\beta^{-2}$ respectively.
+Since $0<\beta<1$, the squared energy norm on the active
+frequencies at the corresponding physical times is at least
+$\beta^{-1} E/2=1001/2$ by \eqref{eq:tailfloor}.
+Both \eqref{eq:blow} and the failure of strong convergence follow
+under this invertible rescaling. The initial coefficients are
+\[
+ \hat u_0(\omega_i)=\frac{x_i(0)}{\sqrt\beta\,\omega_i},
+ \qquad \hat u_1(\omega_i)=\frac{v_i(0)}{\beta},
+\]
+with all others zero. Hence \eqref{eq:initial} gives
+\eqref{eq:coeff}. By \eqref{eq:time}, $T\le C\sqrt\beta D_R$.
+The normalized energy equals $\beta^{-2}\cT(t/\sqrt\beta)$.
+The integrated balance above and \eqref{eq:retained} give, for $t<T$,
+\[
+ 4\int_0^t\sum_{n\ge1}\gamma(n)\abs{\partial_r\hat u(n,r)}^2\dd r
+ =\beta^{-2}\bigl(E-\cT(t/\sqrt\beta)\bigr)
+ \le C\beta^{-2}D_R .
+\]
+Monotone convergence gives the same bound at $T$. Both bounds
+tend to zero with $D_R$ for the fixed family.
+This proves Proposition~\ref{prop:blow}. \qed
+
+\subsection{The choice of the waits and the data}\label{sec:data}
+
+In both choices below we first fix an integer $j_1\ge1$ with
+$C_a\le a^{j_1-1}$. Then
+$\lambda_{l-1+j_1}=a^{j_1-1}\lambda_l\ge C_a\lambda_l$ for $l\ge1$.
+The bound on the weight will cover the entire interval
+$[1,C_a\lambda_l]$, including all frequencies of the spectral
+clusters in Section~\ref{sec:clusters}.
+
+\paragraph{Undamped waits.}
+For $\gamma=0$ take $\Up_j=1$, $S_j=\sqrt{\lambda_j}$ and
+$\theta=1/2$. Since $1+(\log\lambda)^2\le\sqrt\lambda$ for all
+sufficiently large $\lambda$, \eqref{W1} and \eqref{W2} then suffice
+for \eqref{H1}--\eqref{H3}.
+Let $\varphi$ satisfy the hypotheses of Theorem~\ref{thm:main}(b).
+For $\lambda\ge1$ put
+\begin{equation}\label{eq:Phi}
+ \varphi_1(\lambda)=\varphi(\lambda)+\lambda^{2/3},\qquad
+ I(\lambda)=\int_\lambda^\infty\varphi_1(r)r^{-2}\dd r,\qquad
+ \Phi(\lambda)=\frac{\varphi_1(\lambda)}{\sqrt{I(\lambda)}} .
+\end{equation}
+The monotone weight is Borel measurable and locally bounded.
+We have $3\lambda^{-1/3}\le I(\lambda)<\infty$ and
+$I(\lambda)\downarrow0$. In particular $\Phi$ is nondecreasing.
+On each compact interval $[\lambda,L]$, $I$ is absolutely
+continuous with $I'(r)=-\varphi_1(r)r^{-2}$ almost everywhere and
+$I\ge I(L)>0$. The chain rule for $\sqrt I$ gives
+\[
+ \int_\lambda^L\Phi(r)r^{-2}\dd r
+   =2\sqrt{I(\lambda)}-2\sqrt{I(L)},\qquad
+ \int_\lambda^\infty\Phi(r)r^{-2}\dd r
+   =2\sqrt{I(\lambda)} .
+\]
+This calculation allows jumps of $\varphi$.
+
+Set
+\begin{equation}\label{eq:Hchoice}
+ H_j=\Phi(\lambda_{j+j_1})\qquad(j\ge0).
+\end{equation}
+
+\begin{lemma}\label{lem:waits}
+For large $R$ the numbers \eqref{eq:Hchoice} satisfy
+\eqref{W1} and \eqref{W2}. For each $l\ge1$ we have
+$\varphi(\xi)\le\sqrt{I(\lambda_l)}\,H_{l-1}$
+whenever $1\le\xi\le C_a\lambda_l$.
+\end{lemma}
+\begin{proof}
+For large $R$, $I\le1$ on $[R,\infty)$, whence
+$H_j\ge\lambda_j^{2/3}\ge S_j$. Monotonicity of $\Phi$ gives
+$H_j\le H_{j+1}$ and
+\[
+ \int_{\lambda_{j+j_1}}^{\lambda_{j+j_1+1}}\Phi(r)r^{-2}\dd r
+ \ge H_j\Bigl(\frac1{\lambda_{j+j_1}}-\frac1{\lambda_{j+j_1+1}}\Bigr)
+ =\frac{a-1}{a^{j_1+1}}\frac{H_j}{\lambda_j}.
+\]
+Summing over $j$ gives
+$\sum_j H_j/\lambda_j\le 2a^{j_1+1}\sqrt{I(R)}/(a-1)=o(1)$.
+Finally $\lambda=\lambda_{l-1+j_1}\ge C_a\lambda_l\ge\lambda_l$
+and hence
+\[
+ \varphi(\xi)\le\varphi_1(\lambda)
+ =\sqrt{I(\lambda)}\,\Phi(\lambda)
+ \le\sqrt{I(\lambda_l)}\,H_{l-1}.
+\]
+\end{proof}
+
+\paragraph{Admissible waits with damping.}
+The same offset $j_1$ works when the damping varies. In this case
+the cost of waiting is weighted by $\Up_j$.
+
+\begin{lemma}\label{lem:adm}
+Let $\gamma,\varphi$ satisfy the hypotheses of
+Theorem~\ref{thm:dich}(b), with $\mathcal I<\infty$ in
+\eqref{eq:dini}. Increase $\theta$ to $\max\{\theta,1/2\}$ if
+necessary, before fixing $K$. For $x\ge1$ put
+\[
+ F_\gamma(x)=\frac{(1+\gamma(x))(1+\varphi(x))}{x^2},
+ \qquad I_\gamma(x)=\int_x^\infty F_\gamma(r)\dd r,\qquad
+ \Phi_\gamma(x)=\frac{1+\varphi(x)}{\sqrt{I_\gamma(x)}} .
+\]
+Then the sequences
+\[
+ \Up_j=1+\gamma(C_a\lambda_j),\qquad
+ S_j=\Up_j+(\log\lambda_j)^2,\qquad
+ H_j=S_j+\Phi_\gamma(\lambda_{j+j_1})
+\]
+satisfy \eqref{H1}--\eqref{H3}. For each $l\ge1$ we have
+$\varphi(\xi)\le\sqrt{I_\gamma(\lambda_l)}\,H_{l-1}$
+whenever $1\le\xi\le C_a\lambda_l$.
+\end{lemma}
+\begin{proof}
+Increasing $\theta$ preserves monotonicity of the ratio
+$\lambda^\theta/(1+\gamma(\lambda))$, since the extra factor is
+nonnegative and nondecreasing. Write
+\[
+ g(r)=(1+\gamma(r))(\varphi(r)+\gamma(r)),\qquad
+ B_\gamma(r)=\frac{2(1+\gamma(r))^2+(\log r)^4}{r^2}.
+\]
+All integrands are measurable. On $[1,\infty)$ we have
+$1\le r^2F_\gamma(r)\le1+g(r)$,
+$(1+\gamma(r))^2\le1+2g(r)$ and $\log r\le8r^{1/8}$.
+The finiteness of $\mathcal I$ proves integrability of both
+$F_\gamma$ and $B_\gamma$. In particular
+$1/x\le I_\gamma(x)<\infty$, $I_\gamma(x)\downarrow0$ and
+$\Phi_\gamma$ is nondecreasing.
+
+The ratio condition gives $\Up_{j+1}\le a^\theta\Up_j$.
+Once $\log R\ge\log a/(a^{\theta/2}-1)$, we have
+$\log\lambda_{j+1}\le a^{\theta/2}\log\lambda_j$ for all $j$.
+Consequently $S_{j+1}\le a^\theta S_j$.
+Monotonicity gives the remaining inequalities in \eqref{H1} and
+\eqref{H2}, with the supremum attained at $C_a\lambda_j$.
+
+For \eqref{H3} put $z=\lambda_j$, $x=\lambda_{j+j_1}=za^{j_1}$
+and $u=\Up_j$. For $x\le r\le ax$ we have $u\le1+\gamma(r)$,
+whence
+\[
+ u S_j\le 2u^2+(\log z)^4\le r^2B_\gamma(r),\qquad
+ u(1+\varphi(x))\le r^2 F_\gamma(r).
+\]
+Define $D=a^{j_1+1}/(a-1)$ and
+$\mathcal P(x)=\int_x^\infty B_\gamma(r)\dd r+2\sqrt{I_\gamma(x)}$.
+Since $\int_x^{ax}r^{-2}\dd r=1/(Dz)$, integration gives
+\[
+ \frac{\Up_j H_j}{\lambda_j}
+ \le D\left(\int_x^{ax} B_\gamma(r)\dd r+
+       \frac{I_\gamma(x)-I_\gamma(ax)}{\sqrt{I_\gamma(x)}}\right)
+ \le D\bigl(\mathcal P(x)-\mathcal P(ax)\bigr).
+\]
+The last inequality follows by factoring the difference of squares.
+Summing this telescoping bound gives
+$\sum_j\Up_j H_j/\lambda_j\le D\mathcal P(Ra^{j_1})=o(1)$.
+Neither choice of waits requires an upper bound on $H_{j+1}/H_j$.
+
+Finally $y=\lambda_{l-1+j_1}\ge C_a\lambda_l\ge\xi$ gives
+\[
+ \varphi(\xi)\le1+\varphi(y)
+ =\sqrt{I_\gamma(y)}\,\Phi_\gamma(y)
+ \le\sqrt{I_\gamma(\lambda_l)}\,H_{l-1}.\qedhere
+\]
+\end{proof}
+
+\begin{proof}[Proof of Theorems~\ref{thm:main}(b) and~\ref{thm:dich}(b)]
+Take the family of Lemma~\ref{lem:waits} for the undamped theorem
+and that of Lemma~\ref{lem:adm} for the theorem with damping.
+Use Proposition~\ref{prop:blow} once, fixing $R$, the initial pair,
+the solution and $T$ independently of $\Theta,q,\sigma$.
+Write $I_*$ for $I$ or $I_\gamma$, respectively.
+Given $\Theta,q>0$, we have for $1\le\xi\le C_a\lambda_l$
+\[
+ \frac{\Theta\varphi(\xi)+(q+2)\log\xi}{H_{l-1}}
+ \le\Theta\sqrt{I_*(\lambda_l)}
+      +(q+2)\frac{\log(C_a\lambda_l)}{(\log\lambda_{l-1})^2}
+ \longrightarrow0\qquad(l\to\infty).
+\]
+Thus for some $l_0\ge2$,
+\begin{equation}\label{eq:absorb}
+ \Theta\varphi(\xi)+(q+2)\log\xi\le\mu H_{l-1}
+ \qquad(l\ge l_0,\ 1\le\xi\le C_a\lambda_l).
+\end{equation}
+For $n=\omega_i$ with $i=(l,d)$, $l\ge l_0$, \eqref{eq:coeff}
+bounds the $n$-th summand of \eqref{eq:data} by
+$C n^{-2}\ee^{-\mu H_{l-1}}\le C n^{-2}$.
+The frequencies are distinct and the remaining nonzero terms are
+finite in number, including those allowed at $F_0,G_0,F_1$.
+This proves \eqref{eq:data} with the required quantifiers.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:G}]
+The weight $\varphi(\lambda)=\lambda/(2+\log\lambda)^2$
+has derivative $\log\lambda/(2+\log\lambda)^3\ge0$ on $[1,\infty)$
+and $\int_1^\infty\varphi(\lambda)\lambda^{-2}\dd\lambda=1/2$.
+Take the pair supplied by Theorem~\ref{thm:main}(b).
+For every $s>1$ we have $n^{1/s}/\varphi(n)\to0$, so
+$2rn^{1/s}\le\varphi(n)+C(r,s)$ for every $r>0$.
+Using \eqref{eq:data} with $\Theta=q=1$ gives
+$\sum_n\ee^{2rn^{1/s}}(\abs{\hat u_0(n)}^2+\abs{\hat u_1(n)}^2)<\infty$
+for that same pair, proving \textup{(G2)} and hence \textup{(G1)}.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:DC}]
+For $t>0$ define
+\[
+ \psi(t)=\sup_{p\ge0}\log(t^p/M_p).
+\]
+The root growth of $M_p$ implies that the supremum is finite and
+attained. The term $p=0$ gives $\psi\ge0$, and $\psi$ is nondecreasing.
+
+Consider first the full-line class with the same derivative bounds
+as $\mathcal E\{M\}$ and no symmetry or periodicity requirement.
+Quasi-analyticity of this class implies that of the odd periodic
+subspace. Conversely, if the full-line class fails to be
+quasi-analytic, it contains a nonzero compactly supported function
+by \cite[Theorem~19.10]{R}. Take a nonzero real or imaginary part
+and apply an affine change of variable to put its support inside
+$(0,\pi)$. This multiplies the derivative bound of order $p$ by
+$|b|^p$, where $b$ is the slope of the affine map. Odd reflection
+and $2\pi$-periodic continuation now give a nonzero member with
+the same bounds, identically zero near $0$. Both operations are
+smooth across the joins since the function vanishes near both
+endpoints.
+
+In \cite[Theorem~19.11(a),(c),(e)]{R} the function denoted by
+$q$ satisfies $\log q=\psi$. The theorem characterizes
+quasi-analyticity by divergence of the quotient series in
+\[
+ \sum_{p\ge1}\frac{M_{p-1}}{M_p}=\infty
+ \quad\Longleftrightarrow\quad
+ \int_0^\infty\frac{\psi(t)}{1+t^2}\dd t=\infty
+ \quad\Longleftrightarrow\quad
+ \int_1^\infty\frac{\psi(t)}{t^2}\dd t=\infty .
+\]
+Here $\psi$ is bounded on $(0,1]$, and $t^2\le 1+t^2\le 2t^2$
+for $t\ge1$. For each $b>0$,
+\[
+ \int_1^\infty\psi(b\lambda)\lambda^{-2}\dd\lambda
+   = b\int_b^\infty\psi(t)t^{-2}\dd t ,
+\]
+so the same test applies at every fixed dilation.
+
+One can also verify the integral test directly. Let
+$\mu_j=M_j/M_{j-1}$ for $j\ge1$. By log-convexity the quotients
+are nondecreasing, and $\mu_j\ge M_j^{1/j}\to\infty$.
+The successive increments of $\log(t^p/M_p)$ in $p$ are
+$\log(t/\mu_j)$, which are nonincreasing and eventually negative.
+The largest partial sum, including the empty sum, is therefore
+$\psi(t)=\sum_{j\ge1}\max\{0,\log(t/\mu_j)\}$.
+By Tonelli's theorem, allowing the value $+\infty$,
+\[
+ \int_0^\infty\psi(t)t^{-2}\dd t
+ =\sum_{j\ge1}\int_{\mu_j}^\infty\log(t/\mu_j)t^{-2}\dd t
+ =\sum_{j\ge1}\frac1{\mu_j}.
+\]
+Here the integral below $1$ is finite since $\psi$ is bounded there and
+vanishes on $(0,\mu_1]$.
+
+In the quasi-analytic case take common constants $B,C>0$ for
+the two odd extensions. For either datum $f$,
+\[
+ \hat f(n)=\tfrac12\sqrt{2/\pi}
+     \int_{-\pi}^{\pi}\tilde f(x)\sin(nx)\dd x .
+\]
+Integrating by parts $p$ times over the period gives
+$\abs{\hat f(n)}\le\sqrt{2\pi}\,C(B/n)^pM_p$.
+Thus $\abs{\hat f(n)}\le\sqrt{2\pi}\,C\ee^{-\psi(n/B)}$.
+Take $\varphi(\lambda)=\psi(\lambda/B)$. Bounding the velocity
+factor $n$ by $n^3$, we bound the series in \eqref{eq:classa}
+at $r=1$ by a constant times
+\[
+ \sum_{n\ge1} n^3\ee^{-\psi(n/B)}
+   \le B^5 M_5 \sum_{n\ge1}n^{-2}<\infty .
+\]
+Theorem~\ref{thm:main}(a) applies.
+
+In the remaining case, for each integer $k\ge1$ choose
+$\Lambda_k\ge k$ in strictly increasing order so that
+\[
+ \int_{\Lambda_k}^\infty \psi(k\lambda)\lambda^{-2}\dd\lambda
+ \le 2^{-k}.
+\]
+Set
+\[
+ \varphi(\lambda)=
+ \max\bigl(\{0\}\cup
+     \{\psi(k\lambda): k\ge1,\ \Lambda_k\le\lambda\}\bigr).
+\]
+This finite maximum is nondecreasing. Bounding it by the sum of
+the included terms and integrating gives
+$\int_1^\infty\varphi(\lambda)\lambda^{-2}\dd\lambda\le1$.
+For each $k\ge1$ we have on the entire ray $\lambda\ge1$
+\[
+ \psi(k\lambda)\le\varphi(\lambda)+\psi(k\Lambda_k).
+\]
+Indeed the first term on the right suffices above the cutoff
+and the second suffices below it.
+
+Apply Theorem~\ref{thm:main}(b) once to this weight. For either
+of the resulting initial functions $f$, \eqref{eq:data} at
+$\Theta=2$, $q=4$ gives
+$\abs{\hat f(n)}\le D n^{-2}\ee^{-\varphi(n)}$
+with $D$ independent of $k,p,n$. For all $p\ge0$ and $n,k\ge1$,
+\[
+ n^p\abs{\hat f(n)}
+ \le D n^{-2}\, k^{-p} M_p
+          \ee^{\psi(kn)-\varphi(n)}
+ \le D \ee^{\psi(k\Lambda_k)} n^{-2} k^{-p} M_p .
+\]
+Hence the normalized sine series and each of its differentiated
+series converge absolutely and uniformly on $\RR$.
+Its sum agrees with $f$ on $[0,\pi]$ by completeness of the
+sine basis and continuity, so it gives the smooth odd periodic
+extension. We obtain
+\[
+ \norm{\tilde f^{(p)}}_\infty
+ \le \sqrt{2/\pi}\,D\ee^{\psi(k\Lambda_k)}
+       \Bigl(\sum_{n\ge1}n^{-2}\Bigr) k^{-p} M_p .
+\]
+For any $B>0$ choose $k\ge1$ with $1/k\le B$.
+The prefactor is independent of $p$, proving the Beurling bounds
+for both data of the same solution. The blow-up and the absence
+of a strong energy limit follow from the same application of
+Theorem~\ref{thm:main}(b).
+\end{proof}
+
+\paragraph{Bounded damping.}
+As a separate consequence, both conclusions of
+Corollary~\ref{cor:DC} hold for the string with any fixed bounded
+$\gamma$ satisfying the hypotheses of Theorem~\ref{thm:dich}.
+Indeed, if $G=\sup\gamma$, then for every weight under consideration
+\[
+ J(\varphi)\le\mathcal I\le (1+G)\bigl(J(\varphi)+G\bigr).
+\]
+Thus the preceding argument applies with Theorem~\ref{thm:dich}
+in place of Theorem~\ref{thm:main}, using the sine representation
+in the global direction. In the non-quasi-analytic case the pair
+may depend on $\gamma$ but works for every Beurling parameter $B>0$.
+
+\begin{remark}[Lifespan and energy]\label{rem:lifespan}
+For the string solutions of Proposition~\ref{prop:blow} the doubled
+energy after rescaling is
+\[
+ \norm{u_t(t)}^2+\norm{A^{1/2}u(t)}^2+\tfrac12\norm{A^{1/2}u(t)}^4
+ =\beta^{-2}\cT(t/\sqrt\beta).
+\]
+Its initial value is always $\beta^{-2}E=2\,002\,000$.
+For $\gamma=0$ it is conserved, and in general its loss up to any
+$t<T$ is at most $C\beta^{-2}D_R$.
+
+For fixed large $R$ the admissibility bounds give
+$\gamma(\lambda)\le C_R(1+\lambda)$ on $[0,\infty)$. Indeed take
+the first $j\ge0$ with $\lambda\le C_a\lambda_j$ and use
+$\gamma(\lambda)\le\Up_j\le\lambda_j$. If $j>0$, then
+$\lambda_j<a\lambda/C_a$. Only the values of $\gamma$ at positive
+integers enter the string, so we may use its Borel extension by
+zero off these integers. Thus Lemma~\ref{lem:local} applies.
+A smooth Dirichlet solution has
+$(u,u_t)\in C([0,T);D(A)\times D(A^{1/2}))$ and satisfies the
+modal equations, so uniqueness holds on the common lifespan.
+The absence of a strong energy limit rules out any longer smooth
+solution. By \eqref{eq:time}, $T=\sqrt\beta\,T_w\to0$ as
+$R\to\infty$. Even for a fixed damping admitting such a family,
+the initial energy alone gives no positive lower bound on the
+smooth lifespan.
+\end{remark}

@@ -1,0 +1,435 @@
+\section{Arcs of the full system}\label{sec:arcs}
+
+\subsection{Equations on one edge}
+Fix an edge $m$ of generation $j$. In the time $\tau=\lambda_jt$
+the system \eqref{eq:modal} reads
+\begin{equation}\label{eq:full}
+\begin{aligned}
+ x_i'&=\rho_i v_i,\qquad v_i'=-\rho_i c x_i-2\dm_i v_i,
+       \qquad c=\beta+\sum_i x_i^2,\\
+ \rho_i&=\omega_i/\lambda_j,\qquad
+ \dm_i=\sqrt\beta\,\gamma(\omega_i)/\lambda_j .
+\end{aligned}
+\end{equation}
+A duration $D$ in this equation corresponds to time $D/\lambda_j$
+in \eqref{eq:modal}. The error scale is $\vr_j=\Up_j/\lambda_j$.
+All reference systems of Section~\ref{sec:input} remain undamped.
+By \eqref{H1}--\eqref{H3}, the choice of $C_a$ and \eqref{eq:rho},
+for $i=(l,d)$ we have
+\begin{equation}\label{eq:dm}
+\begin{aligned}
+ &0\le\dm_i\le\Up_l/\lambda_j,\qquad
+ \dm_i\le\vr_j\quad(l\le j\ \text{or }i\in\act(m)),\\
+ &\dm_i\le C_K\vr_j\quad(l\le j+K+1),\qquad
+ \vk_i:=\dm_i/\rho_i=\sqrt\beta\,\gamma(\omega_i)/\omega_i
+            \le C\vr_l=o(1).
+\end{aligned}
+\end{equation}
+In particular $\vk_i$ is independent of the edge.
+For a fixed coefficient $c$ and a pair of frequency $\rho$ and
+damping $\dm$ in \eqref{eq:full}, the reduced pair
+$(\xi,\upsilon)=\ee^{\dm\tau}(x,v)$ solves
+\begin{equation}\label{eq:reduced}
+ \xi'=\rho\upsilon+\dm\xi,\qquad
+ \upsilon'=-\rho c\xi-\dm\upsilon .
+\end{equation}
+This system has trace zero. With $\vk=\dm/\rho$ and $Y=\upsilon+\vk\xi$
+we obtain
+\begin{equation}\label{eq:form}
+ \xi'=\rho Y,\qquad Y'=-\rho(c-\vk^2)\xi,\qquad
+ \bigl((c-\vk^2)\xi^2+Y^2\bigr)'=c'\xi^2 .
+\end{equation}
+
+\subsection{States and arcs}
+A \emph{state} is a family $\bZ=(Z_i)$ of real pairs $Z_i=(x_i,v_i)$
+of finite support. Its energy satisfies
+\[
+ \cT(\bZ)=\sum_i v_i^2+M_\beta\Bigl(\sum_i x_i^2\Bigr),\qquad
+ \cT'=-4\sum_i\dm_i v_i^2\quad\text{along \eqref{eq:full}}.
+\]
+The labels in $\act(m)$ are active and the others are passive.
+In sums over these sets we use the subscripts $\rm act$ and $\rm pas$.
+Put
+\begin{equation}\label{eq:q}
+\begin{aligned}
+ X&=\sum_{\rm pas}x_i^2,\qquad V=\sum_{\rm pas}v_i^2,\qquad
+ \fq(\bZ)=\bigl(\beta+X,\cT(\bZ)-V-M_\beta(X)\bigr),\\
+ \sigma(\bZ)&=\sum_{\rm pas}\rho_i\abs{Z_i}^2 .
+\end{aligned}
+\end{equation}
+The identity $M_\beta(r+X)=M_{\beta+X}(r)+M_\beta(X)$ gives
+the active energy relation in \eqref{eq:ideal} with
+$\fq=(\beta',E')=\fq(\bZ)$.
+
+A \emph{state at the node} $(m,k)$ lies on the section used at
+$P_{m,k}$. It is specified by the active section coordinate $y$,
+the passive pairs and the number $\cT(\bZ)$. Indeed $x_{\rm low}=0$ and
+\[
+ v_{\rm low}=\vartheta
+ \left(E'-M_{\beta'}\Bigl(\sum_{\rm act}x_i^2\Bigr)
+          -\sum_{i\in\act(m),\ i\ne{\rm low}} v_i^2\right)^{1/2},
+\]
+where $\vartheta$ is the sign at the reference crossing. The reference
+low velocities are bounded away from zero by transversality,
+\eqref{eq:refdecay} and compactness. Thus the root is a smooth
+function of $(y,\fq)$ with uniform bounds in a fixed neighborhood.
+At a middle the two sections use the same low label and sign.
+They recover the same velocity from the full energy.
+
+For $p=2,4$ write
+$N_p(\bZ)=\sum_{i=(l,d)\notin\act(m)}\lambda_l^p\abs{Z_i}^2$.
+We restrict attention to states with
+\begin{equation}\label{eq:near}
+ \abs{y-P_{m,k}(\fq^0)}\le r_0,\qquad
+ \abs{\cT(\bZ)-E}\le r_0,\qquad N_4(\bZ)\le r_0^2 ,
+\end{equation}
+where $r_0>0$ is small enough that $\fq(\bZ)\in\mathcal Q$.
+The \emph{arc} issued from such a state follows \eqref{eq:full}
+until it reaches the next section at a time near $D_{m,k}(\fq^0)$.
+Write $D$ for its duration, $c$ for its coefficient and
+$G_{m,k}(\bZ)$ for the final section coordinate. Its energy loss is
+\[
+ \loss(\bZ)=4\int_0^D\sum_i\dm_i v_i(\tau)^2\dd\tau .
+\]
+For every passive label, including those with $Z_i=0$, let
+$T_i(\bZ)$ be the transfer of \eqref{eq:reduced} along this arc
+with parameters $\rho_i,\dm_i$. The actual passive output is
+$\ee^{-\dm_iD}T_i(\bZ)Z_i$.
+
+On a return of a switch ($k\ne0$), the external label is the same
+at both ends. Write $T_\ext(\bZ)$ for its transfer in the original variables and
+$\mathcal T_{m,k}(y;\fq)$ for the corresponding ideal transfer,
+with the ideal external frequency. Then
+\[
+ G^\ext_{m,k}(\bZ)=T_\ext(\bZ)z,\qquad
+ F^\ext_{m,k}(y;\fq)=\mathcal T_{m,k}(y;\fq)z .
+\]
+The external label changes on the flight ($k=0$).
+All assertions about these two matrices refer to returns of switches.
+
+\begin{lemma}[Arcs]\label{lem:arcs}
+For $r_0$ sufficiently small and $R$ sufficiently large, every
+state satisfying \eqref{eq:near} has an arc, with
+$\beta\le c\le C$, $\abs{c'}+\abs{c''}\le C$ and
+$C^{-1}\le D\le C$. The following estimates hold uniformly in
+the support of the state.
+\begin{steps}{\alph{enumi}}
+\item For all passive labels,
+$\det T_i(\bZ)=1$, $\abs{T_i(\bZ)}\le C$ and
+$\abs{T_i(\bZ)-I}\le C\rho_i$.
+\item With $\fq=\fq(\bZ)$ we have
+\begin{align*}
+ \abs{G_{m,k}(\bZ)-F_{m,k}(y;\fq)}
+    &\le C\vr_j,\\
+ \abs{T_\ext(\bZ)-\mathcal T_{m,k}(y;\fq)}
+    &\le C\vr_j,\\
+ \abs{T_i(\bZ)-\Uu_{m,k}(\rho_i;\fq)}
+    &\le C\rho_i\bigl(\abs{y-P_{m,k}(\fq)}+\vr_j\bigr)+C\dm_i
+         \quad(i\notin\act(m)).
+\end{align*}
+The parameter
+\eqref{eq:q} at the end, read on the same edge, differs from
+$\fq$ by at most $C\vr_j$. For $\rho>0$ and $\fq,\tilde\fq\in\mathcal Q$,
+\[
+ \abs{\Uu_{m,k}(\rho;\fq)-\Uu_{m,k}(\rho;\tilde\fq)}
+ \le C\rho\abs{\fq-\tilde\fq}.
+\]
+\item At fixed passive pairs and fixed $\cT(\bZ)$, the first derivatives
+in $y$ of $G_{m,k}(\bZ)$ and $T_\ext(\bZ)$ differ from those of
+$F_{m,k}(y;\fq^0)$ and $\mathcal T_{m,k}(y;\fq^0)$, respectively,
+by at most $C(\vr_j+\abs{\cT(\bZ)-E}+N_2(\bZ))$.
+\item For two states at the same node satisfying \eqref{eq:near} put
+\begin{equation}\label{eq:Delta}
+ \begin{aligned}
+ \Delta(\bZ,\tilde\bZ)={}&\abs{y-\tilde y}
+    +\abs{\cT(\bZ)-\cT(\tilde\bZ)}\\
+ &+\sum_{i=(l,d)\notin\act(m)}
+        \lambda_l(\abs{Z_i}+\abs{\tilde Z_i})\abs{Z_i-\tilde Z_i}.
+ \end{aligned}
+\end{equation}
+Writing $\delta$ for differences, we have
+\[
+ \abs{\delta\fq}+\sup\abs{\delta c}+\abs{\delta D}
+ +\abs{\delta G_{m,k}}+\abs{\delta T_\ext}\le C\Delta,\qquad
+ \abs{\delta T_i}\le C\rho_i\Delta\quad (i\notin\act(m)).
+\]
+The coefficients are compared at equal times up to the smaller
+duration.
+\item $0\le\loss(\bZ)\le C\vr_j$ and
+$\abs{\loss(\bZ)-\loss(\tilde\bZ)}\le C\vr_j\Delta(\bZ,\tilde\bZ)$.
+\end{steps}
+\end{lemma}
+
+\begin{proof}
+\emph{Bounds on a fixed interval.}
+The support remains finite. The nonincreasing energy bounds all
+pairs and gives $\beta\le c\le C$. Thus the finite system continues
+for all positive times. Fix $D_*$ strictly larger than all reference
+durations, with room for a fixed neighborhood of each arrival time.
+On $[0,D_*]$ we have
+\[
+ c'=2\sum_i\rho_i x_iv_i,\qquad
+ c''=2\sum_i\rho_i^2(v_i^2-cx_i^2)-4\sum_i\rho_i\dm_i x_i v_i .
+\]
+The active terms are bounded by a constant $C_0$ by \eqref{eq:rho}
+and \eqref{eq:dm}. As long as $\abs{c'}\le C_0+1$, any oscillator
+with this coefficient and nonnegative damping satisfies
+\[
+ (cx^2+v^2)'=c'x^2-4\dm v^2
+ \le (C_0+1)\beta^{-1}(cx^2+v^2).
+\]
+Thus all forward transfers in the original variables are bounded
+independently of frequency. Since $\dm_i\le\rho_i$ for large $R$,
+the passive contributions to $\abs{c'}+\abs{c''}$ are at most
+\[
+ C\sum_{\rm pas}(\rho_i+\rho_i^2)\abs{Z_i(0)}^2
+ \le CN_2(\bZ)\le Cr_0^2 .
+\]
+Taking $r_0$ small closes the bound on $\abs{c'}$ by continuity
+and bounds $\abs{c''}$ on $[0,D_*]$.
+
+For the reduced equation, $c-\vk_i^2\ge\beta/2$ by \eqref{eq:dm},
+so the form in \eqref{eq:form} is uniformly equivalent to
+$\xi^2+\upsilon^2$. Its derivative bounds all reduced transfers in
+both directions on this interval. They have determinant one, while
+the determinant of the original transfer over time $D$ is
+$\ee^{-2\dm_iD}$. The reduced generator has norm at most $C\rho_i$.
+Its integral equation gives
+$\abs{T_i(t,u)-I}\le C\rho_i\abs{t-u}$, proving (a) once the
+crossing is established. The same estimate holds forward for the
+original transfer.
+
+For two matrix equations with generators $B,\tilde B$ and transfers
+$T,\tilde T$, variation of constants at $b=\min(D,\tilde D)$ gives
+\[
+ T(b,0)-\tilde T(b,0)=\int_0^b T(b,t)
+       (B(t)-\tilde B(t))\tilde T(t,0)\dd t .
+\]
+The same forward bounds hold for the ideal coefficients by their
+uniform positive lower bound and bounded first derivative.
+For the original and reduced transfers with \eqref{eq:dm}, and for
+the ideal undamped ones, the generator norms are at most $C$ times
+the frequency. Thus the transfer difference at the respective
+terminal times is at most
+\[
+ C\sup_{[0,b]}\abs{B-\tilde B}
+ +C\max(\rho,\tilde\rho)\abs{D-\tilde D}.
+\]
+The second term bounds the contribution of the remaining time
+interval in the longer arc.
+
+\emph{The section crossing and (b).}
+On the fixed interval we have
+\[
+ X'=2\sum_{\rm pas}\rho_i x_i v_i,\qquad
+ V'=-cX'-4\sum_{\rm pas}\dm_i v_i^2,\qquad
+ \fq_2'=X'\sum_{\rm act}x_i^2-4\sum_{\rm act}\dm_i v_i^2 .
+\]
+The transfer bounds give
+$\abs{X'}+\abs{V'}\le C\sigma(\bZ)\le C\lambda_j^{-1}N_2(\bZ)$.
+Thus $\abs{\fq'}\le C\vr_j$ by \eqref{eq:dm}. Compare the active
+trajectory with the ideal one issued from $y$ with parameter
+frozen at $\fq(\bZ)$. Their initial active pairs agree. The active
+frequency errors are $O(\lambda_j^{-1})$, the damping terms are
+$O(\vr_j)$ and $\beta+X(\tau)$ differs from $\beta+X(0)$ by
+$O(\sigma(\bZ))$. Gronwall's inequality bounds the differences of
+the active pairs, their time derivatives and the two coefficients
+by $C\vr_j$ on $[0,D_*]$.
+
+At each reference arrival the derivative
+$x_{\rm low}'=\rho^0_{\rm low}v_{\rm low}$ of the target
+low position is bounded away from zero in modulus. The same bound,
+with a smaller constant, holds throughout a uniform time neighborhood
+by the bounds on the active equations. Since
+$\abs{\fq-\fq^0}\le C(\abs{\cT(\bZ)-E}+N_2(\bZ))$ and
+$\abs{y-P_{m,k}(\fq^0)}\le r_0$, both trajectories are close in
+$C^1$ to the reference active trajectory. Thus both cross the target
+section exactly once in this neighborhood, with the prescribed sign.
+The mean value theorem bounds the difference of the two durations
+by $C\vr_j$. Evaluation at these times gives the
+claim for $G_{m,k}$, and the transfer comparison, including both
+the frequency change and damping, gives the claim for $T_\ext$.
+
+By the same flow and crossing estimates, the ideal coefficient
+and duration are uniformly Lipschitz in the initial section
+coordinates and parameter. Replacing $y$ by
+$P_{m,k}(\fq)$ thus costs at most $C\abs{y-P_{m,k}(\fq)}$.
+For a passive label we keep the same frequency $\rho_i$ in both
+transfers. The reduced generator differs from the ideal one by
+at most $C\rho_i\abs{c-c_{m,k}}+C\dm_i$ at equal times. The
+transfer comparison proves the estimate for $T_i$. Varying only the
+reference parameter and using the bound on $\partial_\fq P_{m,k}$
+from \eqref{eq:refdecay} gives the last assertion of (b).
+
+\emph{Differences, part (d).}
+Use the union of the two finite supports. Expanding the squares in
+\eqref{eq:q} gives
+\[
+ \abs{\delta\fq}\le\abs{\delta\cT}
+ +C\sum_{\rm pas}(\abs{Z_i}+\abs{\tilde Z_i})\abs{\delta Z_i}
+ \le C\Delta
+\]
+at the initial time. The initial differences of all active pairs are
+therefore $O(\Delta)$ by the root formula. At a common time $t$
+the only forcing in the difference equation in original variables
+is $-\rho_i\delta c\,\tilde x_i$ in the second component. Hence
+\[
+ \abs{\delta Z_i(t)}
+ \le C\abs{\delta Z_i(0)}
+  +C\rho_i\abs{\tilde Z_i(0)}\int_0^t\abs{\delta c(r)}\dd r .
+\]
+Multiply by $C(\abs{Z_i(0)}+\abs{\tilde Z_i(0)})$ and sum, using
+$\delta c=\sum_i(x_i+\tilde x_i)\delta x_i$ and the transfer bound.
+The first terms cost $C\Delta$. The coefficient of the integral is
+bounded by $C$ for the active labels and by $Cr_0^2$ for the passive
+ones together. Hence $\sup_{[0,D_*]}\abs{\delta c}\le C\Delta$ by
+Gronwall's inequality. This bounds the differences of active pairs
+at equal times by $C\Delta$. The crossing estimate bounds
+$\abs{\delta D}$ and $\abs{\delta G_{m,k}}$ by the same quantity.
+The transfer comparison at unchanged frequencies proves (d).
+
+\emph{Derivatives, part (c).}
+All differentiations take place in finite systems with transverse
+crossings. At fixed initial passive pairs and energy, (d) gives
+$\sup\abs{\partial_y c}\le C$. The estimate for $\delta Z_i(t)$
+then gives
+\[
+ \abs{\partial_y Z_i(t)}\le C\rho_i\abs{Z_i(0)}
+       \quad(i\notin\act(m)),\qquad
+ \abs{\partial_y X(t)}\le C\sigma(\bZ).
+\]
+Compare with the ideal trajectory from $y$ at $\fq^0$.
+Write $L=\vr_j+\abs{\cT(\bZ)-E}+N_2(\bZ)$. By (b) and smooth dependence on the
+frozen parameter, the active pairs, coefficients and durations
+differ by $O(L)$. The initial derivatives of the pairs differ
+by $O(L)$ by the smooth root formula, since the initial $\fq$
+is independent of $y$. In the active variational equations use
+\[
+ \partial_y c=2\sum_{\rm act}x_i\partial_y x_i+\partial_y X .
+\]
+The coefficient matrices, including the terms
+$-2\dm_i\partial_y v_i$, thus differ by $O(L)$, and the extra
+forcing from $\partial_y X$ is $O(L)$. Gronwall's inequality gives
+differences $O(L)$ for the active derivatives and $\partial_y c$
+at fixed time. The same holds for the external transfer and its
+$y$-derivative at fixed time, by differentiating
+$T'=B T$, $T(0)=I$, in the original variables. Here
+$B=\left(\begin{smallmatrix}0&\rho_\ext\\
+-\rho_\ext c&-2\dm_\ext\end{smallmatrix}\right)$, and the forcing
+$(\partial_y B)T$ differs from its ideal counterpart by $O(L)$.
+
+Finally
+\[
+ \partial_y D=-\frac{(\partial_y x_{\rm low})(D)}
+                      {\rho_{\rm low}v_{\rm low}(D)}
+\]
+at the target section. The denominator stays away from zero and
+the fixed-time derivatives of the active pairs and external
+transfer have bounded time derivatives. Thus the two derivatives
+of the duration differ by $O(L)$. In differentiating the outputs
+the endpoint terms are the corresponding time derivatives times
+$\partial_y D$. The time derivatives at the two endpoints differ
+by $O(L)$ by the equations and the bound on $c'$. This proves (c).
+
+\emph{Energy loss, part (e).}
+Let $p=4\sum_i\dm_i v_i^2$. On $[0,D_*]$ the active contribution
+is at most $C\vr_j$. The passive contribution is bounded by
+$C\lambda_j^{-1}\sum_{\rm pas}\lambda_l\abs{Z_i(0)}^2$ since
+$\dm_i\le\Up_l/\lambda_j\le\lambda_l/\lambda_j$. Thus
+$0\le p\le C\vr_j$. For two states, the active contribution to
+$\abs{\delta p}$ is at most $C\vr_j\Delta$ by (d). Write
+$b_i=\abs{Z_i(0)}+\abs{\tilde Z_i(0)}$. Using the bound for
+$\delta Z_i(t)$ and $\rho_i\le C\lambda_l$, the passive
+contribution is at most
+\[
+ \frac C{\lambda_j}\sum_{\rm pas}\lambda_l b_i\abs{\delta Z_i(0)}
+ +\frac C{\lambda_j}\sum_{\rm pas}\lambda_l^2 b_i^2\Delta
+ \le C\vr_j\Delta .
+\]
+The first term uses the weight in \eqref{eq:Delta} and the second
+uses \eqref{eq:near}. Integrate to the earlier arrival and add
+$C\vr_j\abs{\delta D}$ for the extra interval. This proves (e).
+\end{proof}
+
+\subsection{Paths}
+\begin{definition}\label{def:path}
+A \emph{path up to $C_M$} is a family
+$\bZ=(\bZ_s)_{0\le s\le s_M}$ of states at the indicated nodes
+satisfying \eqref{eq:near}. We write $\cT_s=\cT(\bZ_s)$ and require
+\begin{equation}\label{eq:T0}
+ \cT_0=E .
+\end{equation}
+At $C_m$ with $0<m<M$ there is one state, read first on edge $m-1$
+and then on edge $m$. We denote these readings by $-$ and $+$ when
+needed. At $C_0$ use the outgoing reading and at $C_M$ for $M>0$
+the incoming reading. We write $\fq_s=\fq(\bZ_s)$ and
+$P_s(\cdot)=P_{m,k}(\cdot)$ in the reading $s=(m,k)$.
+In a comparison with $y_0$, the reference point is therefore
+$P_{0,-n_0^+}(\fq_0^+)$ on the truncated orbit.
+The energy has one value in both readings. For each $s<s_M$
+the arc, its duration $D_s$, the damping $\dm_{i,s}$ and the reduced
+transfers $T_{i,s}=T_i(\bZ_s)$ use the edge containing the step
+$s\to s+1$. The path is an \emph{orbit} if every such arc ends at $\bZ_{s+1}$.
+\end{definition}
+
+The arcs of an orbit concatenate to a solution of \eqref{eq:modal}
+in physical time. A label $i=(l,d)$ is \emph{small} while passive if
+\begin{equation}\label{eq:small}
+ \abs{Z_i(s)}\le\ve_l\qquad
+ \text{at every node of every edge $m$ with }i\notin\act(m).
+\end{equation}
+If this holds for all labels, then $\rho_i\le C\lambda_l/\lambda_j$
+and \eqref{eq:epssmall} give, in every reading of generation $j$,
+\begin{equation}\label{eq:sigma}
+ N_4(\bZ_s)=o(1),\qquad
+ \sigma(\bZ_s)\le\frac C{\lambda_j}\sum_l\lambda_l\ve_l^2=o(1)\vr_j,
+ \qquad \abs{\fq_s-(\beta,\cT_s)}=o(1).
+\end{equation}
+Indeed $N_4(\bZ_s)\le 2\sum_l\lambda_l^4\ve_l^2$.
+For an orbit, Lemma~\ref{lem:arcs}(b),(e) gives
+\begin{equation}\label{eq:qdrift}
+ \abs{\fq_{s+1}-\fq_s}\le C\vr_{j(s)},\qquad
+ 0\le E-\cT_s\le C\sum_{r<s}\vr_{j(r)}\le C D_R=o(1).
+\end{equation}
+The first estimate uses both endpoints in the reading of the
+step. On edge $4j+3$ the time unit stays $\lambda_j^{-1}$ up to
+and including its endpoint. The next step has unit
+$\lambda_{j+1}^{-1}$ and the two values of $\vr$ differ by at most
+a factor $a$ by \eqref{eq:cons}.
+The second estimate holds at every node, including the last one,
+by \eqref{eq:sumrho}. At a middle
+the two readings of $\fq$ differ by at most
+$C\sum_i\abs{Z_i(s_m)}^2$, summed only over labels changing
+activity there. This follows directly from \eqref{eq:q}.
+
+\begin{definition}\label{def:tame}
+Fix $\kappa(R)\to0$. A path is \emph{tame} if all its labels are
+small while passive and
+\begin{equation}\label{eq:tame}
+ \sum_s\bigl(\abs{y_s-P_s(\fq_s)}+\vr_{j(s)}\bigr)
+ +\sum_{s\to s'}\abs{\fq_{s'}-\fq_s}\le\kappa(R).
+\end{equation}
+Here the first sum runs over the ordered list of readings, including
+both readings at each interior middle. The second runs over consecutive
+entries of that list, including the changes of reading.
+\end{definition}
+
+The weight $\vr_{j(s)}$ is counted twice at an interior middle
+$s=s_m$, with $j(s_m)=j(m)$ in both readings. The scale of the
+incoming edge differs by a factor of at most $a$. The $\vr$ terms
+contribute only $O(D_R)$ by \eqref{eq:sumrho}. On a tame path,
+\eqref{eq:T0}, \eqref{eq:sigma}
+and the total variation bound in \eqref{eq:tame} give
+$\abs{\fq_s-\fq^0}+\abs{\cT_s-E}=o(1)$ at every node.
+The choice of $\kappa$ in Section~\ref{sec:induct} affects how large
+$R$ must be. The constants in the estimates below are uniform in
+$\kappa$ once $R$ is sufficiently large. For every step
+$s=(m,k)\to s+1$ and $i\notin\act(m)$, Lemma~\ref{lem:arcs}(b)
+gives
+\begin{equation}\label{eq:Tframe}
+\begin{aligned}
+ \abs{T_{i,s}-\Uu_{m,k}(\rho_i;\fq_s)}&\le C\rho_i e_s+C\dm_{i,s},\\
+ e_s&:=\abs{y_s-P_s(\fq_s)}+\vr_{j(s)},\qquad
+ \sum_s e_s\le\kappa(R).
+\end{aligned}
+\end{equation}

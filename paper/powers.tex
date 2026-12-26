@@ -1,0 +1,162 @@
+\section{Power damping, logarithmic thresholds and constant friction}\label{sec:powers}
+
+\subsection{The threshold for smooth data}
+
+\begin{proof}[Proof of Corollary~\ref{cor:thr}]
+For $\varphi=0$ the inequalities
+\[
+ \gamma^2\le (1+\gamma)\gamma\le 1+2\gamma^2
+\]
+reduce divergence of $\mathcal I$ to divergence of
+$\int_1^\infty\gamma(\lambda)^2\lambda^{-2}\dd\lambda$.
+For $\gamma(\lambda)=\delta\lambda^{2\sigma}$, $\delta>0$, the latter
+integrand is $\delta^2\lambda^{4\sigma-2}$. It is harmonic at
+$\sigma=1/4$. At $\sigma=0$ we take $\gamma(0)=\delta$ as well.
+
+For $0\le\sigma<1/4$ the integral is finite and the ratio hypothesis in
+Theorem~\ref{thm:dich} holds with $\theta=1/2$. Indeed,
+$(1+\gamma(\lambda))\lambda^{-1/2}$ is nonincreasing on $[1,\infty)$.
+Part~(b) with $\varphi=0$ gives a string solution satisfying
+\eqref{eq:blow}. For each $b>0$ use the power $4b$ in \eqref{eq:data}
+to see that both data belong to $D(A^b)$.
+On each compact interval before its terminal time the constructed
+solution belongs to the uniqueness class of Lemma~\ref{lem:local}.
+Thus a global solution in that class with the same data would contradict
+\eqref{eq:blow} at $q=1/4$ by continuity in $\mathcal D$.
+
+For $1/4\le\sigma\le1/2$ we use Theorem~\ref{thm:global}.
+The actual damping satisfies $0\le\gamma(\lambda)\le\delta(1+\lambda)$
+for every $\lambda\ge0$. On $[1,\infty)$ take $\varphi=0$ and
+$\gamma_*(\lambda)=\delta\sqrt\lambda\le\gamma(\lambda)$.
+The function $\lambda/(1+\delta\sqrt\lambda)$ is increasing, so it
+equals the running maximum $n(\lambda)$. For $L>1$ we obtain
+\begin{equation}\label{eq:power-osgood}
+ \int_1^L\frac{\dd W(\lambda)}{n(\lambda)}
+ =\frac\delta2\int_1^L \frac{1+\delta\sqrt\lambda}{\lambda^{3/2}}\dd\lambda
+ \ge \frac{\delta^2}{2}\log L.
+\end{equation}
+The data condition with $\varphi=0$ follows from membership in
+$\mathcal D$. This gives global existence and uniqueness for all the
+operators and laws in the statement, including at $\sigma=1/2$.
+At that endpoint $\lambda^\theta/(1+\delta\lambda)$ tends to zero
+for every $\theta<1$, so the ratio hypothesis of
+Theorem~\ref{thm:dich} fails.
+
+For the classical string, smooth spectral data keep all their power
+bounds on compact time intervals. Indeed, on such an interval the
+coefficient $c$ is Lipschitz and bounded below by $\mu_0$, and the
+modal energy $e=|v|^2+c|x|^2$ satisfies
+$e(t)\le e(0)\exp(\mu_0^{-1}\int_0^t|c'(s)|\dd s)$.
+Multiplying by arbitrary frequency powers and using dominated
+convergence gives graph continuity of both components in every power
+domain. The equation with $m(s)=1+s$ then gives all time derivatives
+in these domains by induction. The sine expansions and their
+derivatives converge uniformly on compact time intervals up to the
+spatial boundary by Cauchy--Schwarz.
+\end{proof}
+
+\paragraph{A logarithmic change in the damping.}
+Let $p\in\RR$, put $R_p=\exp(4|p|)$, and take
+$\gamma(\lambda)=\sqrt{\lambda}(1+\log\lambda)^{-p}$ on
+$[R_p,\infty)$, extended constantly to the left. The logarithmic
+derivatives of $\gamma$ and $\lambda^{3/4}/\gamma$ with respect to
+$\log\lambda$ on the tail are
+\[
+ \frac12-\frac p{1+\log\lambda},\qquad
+ \frac14+\frac p{1+\log\lambda}.
+\]
+Both are nonnegative. The same monotonicities hold below the cutoff.
+It follows that $(1+\gamma)\lambda^{-3/4}$ is nonincreasing on
+$[1,\infty)$. With $\varphi=0$ the test on the tail is
+$\int_{1+\log R_p}^\infty y^{-2p}\dd y$ after $y=1+\log\lambda$.
+Hence all smooth spectral data for the string give global solutions
+exactly when $p\le1/2$, including equality.
+
+\subsection{One pair of data above the critical Gevrey order}
+
+\begin{proof}[Proof of Corollary~\ref{cor:gevrey}]
+Let $0\le\sigma<1/4$ and write $d=1-2\sigma=1/s_c$.
+The part of $\mathcal I$ independent of $\varphi$ is finite. On
+$[1,\infty)$ we have
+\[
+ \delta\lambda^{2\sigma}\le 1+\gamma(\lambda)
+     \le (1+\delta)\lambda^{2\sigma}.
+\]
+Therefore $\mathcal I$ diverges precisely when
+$\int_1^\infty\varphi(\lambda)\lambda^{2\sigma-2}\dd\lambda$
+diverges. For $\varphi(\lambda)=\lambda^d$ the integrand is
+$1/\lambda$. For a pair of data in $G^{s_c}$, let $r>0$ be the smaller
+of two admissible radii. Since
+$\lambda^3\le C_r\exp(r\lambda^d)$ on $[1,\infty)$, their squared
+exponential norms with weights $\exp(2r\lambda^d)$ control
+\eqref{d-eq:classa} with radius $r$. They also control the graph norms
+on $\lambda<1$, including the displacement at frequency zero.
+Theorem~\ref{thm:dich}(a) applies.
+
+To obtain all the larger orders at once, choose
+\[
+ \varphi(\lambda)=\frac{\lambda^d}{(4+\log\lambda)^2}.
+\]
+It is nondecreasing, since $d(4+\log\lambda)-2\ge0$ for $\lambda\ge1$.
+Its contribution to the reduced test is
+$\int_1^\infty\dd\lambda/(\lambda(4+\log\lambda)^2)=1/4$.
+Take the data and solution of Theorem~\ref{thm:dich}(b) for this one
+weight. For every $s>s_c$ and $r>0$ we have
+$(4+\log\lambda)^2=o(\lambda^{d-1/s})$, hence
+$2r\lambda^{1/s}\le\varphi(\lambda)$ eventually.
+The estimate \eqref{eq:data} with $\Theta=q=1$ controls both squared
+exponential norms above that cutoff. Only the cutoff depends on $s,r$.
+\end{proof}
+
+More generally, for $p\in\RR$ choose $b=\max(4,2p)$ and replace the
+denominator by $(b+\log\lambda)^p$. Monotonicity follows from
+$d(b+\log\lambda)-p\ge0$. The reduced integral is
+$\int_b^\infty y^{-p}\dd y$, so the global side includes $p=1$
+and the finite side consists of $p>1$. This test uses $\sigma<1/4$.
+At $\sigma=1/4$ the damping term alone already gives divergence.
+
+\subsection{The strong solution obstruction for constant friction}
+
+\begin{proof}[Proof of Corollary~\ref{cor:open}]
+Fix $\varepsilon>0$ and set $h=\sqrt{\varepsilon}$.
+Apply the construction just given with $\sigma=0$ and
+$\delta=1/(2h)$. The resulting solution $U$ with lifetime $T$ solves
+\[
+ U''+h^{-1}U'+(1+\norm{A^{1/2}U}^2)AU=0.
+\]
+Set $u(t)=U(t/h)$ on $[0,hT)$. Then $U(t)=u(ht)$ and
+\[
+ \varepsilon u''+u'+(1+\norm{A^{1/2}u}^2)Au=0,\qquad
+ (u(0),u'(0))=(U(0),h^{-1}U'(0)).
+\]
+The constant factor on the velocity preserves all the exponential
+domains just obtained, which imply membership in every power domain.
+For each $q>0$, the quantity in \eqref{eq:blow} for $u$ at $t$ is
+at least $\min(1,h^{-2})$ times that for $U$ at $t/h$, so the full
+left limit is infinite at $hT$. A strong energy limit for $u$ would
+yield one for $U$ by the inverse scaling, contrary to the spectral
+tail estimate \eqref{eq:tailfloor}.
+
+If a global solution $z$ in \eqref{d-eq:friction} existed with these
+data, $Z(t)=z(ht)$ would have the same initial pair as $U$. Projection
+onto each sine mode gives the normalized modal equations for $Z$.
+The graph embeddings give $(Z,Z')\in C([0,\infty);\mathcal D)$.
+Lemma~\ref{lem:local} identifies $Z$ with $U$ on every $[0,T']$
+with $0<T'<T$. One can see uniqueness directly at this regularity.
+Write $w=Z-U$, $c_f=1+\norm{A^{1/2}f}^2$ and
+$Y=\norm{w'}^2+c_Z\norm{A^{1/2}w}^2$. Then
+\[
+ Y'=-2h^{-1}\norm{w'}^2+c_Z'\norm{A^{1/2}w}^2
+        -2(c_Z-c_U)\langle AU,w'\rangle\le C_{T'}Y ,
+\]
+since $c_Z'$ and $AU$ are bounded on $[0,T']$ and
+$|c_Z-c_U|\le C_{T'}\norm{A^{1/2}w}$. Hence $Y(0)=0$ forces $w=0$.
+Continuity of $(Z,Z')$ at $T$ contradicts \eqref{eq:blow} for $q=1/4$.
+\end{proof}
+
+In the setting of \cite[Section~7, Open problem~1]{GGs}, this argument
+uses the strong solution class of formula~(4.3) there. The data are
+chosen after $\varepsilon$ is fixed. For a fixed smooth pair,
+\cite[Theorem~5.1]{GGs} already gives global solvability in that class
+for all sufficiently small positive $\varepsilon$. The argument above
+leaves the question of weaker continuations open.

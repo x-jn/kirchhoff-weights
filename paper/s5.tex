@@ -1,0 +1,933 @@
+\section{Passive modes along tame paths}\label{sec:passive}
+
+Throughout this section paths are tame and $R$ is sufficiently
+large for the fixed family in \eqref{H1}--\eqref{H3}. The estimates
+are uniform in the stage and in the admissible return counts.
+We consider any label $i=(l,d)$ on any interval of edges on which
+it is passive, including when its pair vanishes. We use the reduced
+transfers of \eqref{eq:reduced} and write
+\[
+ O_i(s,t)=T_{i,t-1}\cdots T_{i,s}\quad (s<t),\qquad O_i(s,s)=I
+\]
+for node indices $s,t$. We restore the damping factors when
+constructing the passive solutions. In the Euclidean operator norm
+we use the identity for real two by two matrices
+\begin{equation}\label{eq:adj}
+ \adj A=\mathsf J^{-1}A^t\mathsf J,\qquad
+ \mathsf J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad
+ A^{-1}=\adj A\quad\text{if }\det A=1 .
+\end{equation}
+Thus the adjugate is linear and preserves the norm. In particular,
+inversion preserves both the norm of a reduced product and the
+distance between two reduced products.
+
+\subsection{Far past and far future}
+
+\begin{lemma}[Far past]\label{lem:far}
+There are constants $C_1,K_0$ depending only on the finite chain
+and its fixed neighborhoods such that, for $K\ge K_0$ and $R$
+sufficiently large, the following holds. Let $i=(l,d)$, $l>K$,
+and $s\le t\le s_{4(l-K)}$. Then
+\[
+ \abs{O_i(s,t)}\le C_1\exp\bigl(C_1a^{-K}H_{l-1}\bigr).
+\]
+\end{lemma}
+\begin{proof}
+On each arc put $\rho=\rho_i$, $\vk=\vk_i$, $r=\sqrt{c-\vk^2}$
+and $Y=\upsilon+\vk\xi$ as in \eqref{eq:form}. The shear taking
+$(\xi,\upsilon)$ to $(\xi,Y)$ is the same on every arc for this
+label, and $r$ is bounded above and away from zero. Consider
+\[
+ \mathcal H=r\xi^2+Y^2/r,\qquad
+ \widetilde{\mathcal H}=\mathcal H+\frac{c'}{2\rho r^3}\xi Y .
+\]
+By \eqref{eq:form} and $r'=c'/(2r)$,
+\[
+ \mathcal H'=-\frac{c'}{2\rho r^3}(\xi Y)',\qquad
+ \widetilde{\mathcal H}'=\frac1\rho
+ \left(\frac{c''}{2r^3}-\frac{3(c')^2}{4r^5}\right)\xi Y .
+\]
+Since $2\abs{\xi Y}\le\mathcal H$, Lemma~\ref{lem:arcs} bounds
+$\abs{\widetilde{\mathcal H}'}$ by $C\rho^{-1}\mathcal H$.
+Every step here belongs to a generation $j<l-K$, so
+$\rho_i\ge C^{-1}a^K$ by \eqref{eq:rho}. Take $K_0\ge2$ large
+enough that $\mathcal H/2\le\widetilde{\mathcal H}\le 3\mathcal H/2$.
+The increase of $\widetilde{\mathcal H}$ along an arc is at most
+a factor $\exp(C/\rho_i)$.
+
+At an intermediate node $u$ the endpoint of the arc from $u-1$
+may differ from the prescribed state at $u$. Compare both states
+using the active set and time unit of that step. Denote its source
+and target readings by $+$ and $-$ respectively. By
+Lemma~\ref{lem:arcs}(b), the smooth energy root and
+$F_{u-1}(P_{u-1}^+(\fq);\fq)=P_u^-(\fq)$, the differences of
+the active pairs at the target are bounded by
+\[
+ C\bigl(e_{u-1}+\abs{y_u^- -P_u^-(\fq_u^-)}
+             +\abs{\fq_u^- -\fq_{u-1}^+}\bigr).
+\]
+Here $e_{u-1}$ includes the scale $\vr_{j(u-1)}$ controlling
+the drift of the parameter along the arc. The passive contribution
+to $c$ changes at the join by at most
+$\abs{\fq_u^- -\fq_{u-1}^+}+C\vr_{j(u-1)}$ by \eqref{eq:q}.
+The sum of
+the absolute jumps of $c$ is therefore $O(\kappa(R))$ by
+\eqref{eq:tame} and \eqref{eq:Tframe}. At a middle a change of
+reading leaves $c$ unchanged. The quotient $c'/\rho_i$ is also
+independent of the choice of time unit, since it equals
+$(\partial_t c)/\omega_i$ in the time of \eqref{eq:modal}.
+
+Write $[\,\cdot\,]_u$ for the difference between the outgoing
+and incoming endpoint values at a join. Since $\abs{c'}\le C$
+in the time unit of each arc, the triangle inequality gives
+\[
+ \sum_{s<u<t}\abs{[c'/\rho_i]_u}
+ \le 2C\sum_{s\le u<t}\rho_i(u)^{-1}.
+\]
+Here $\rho_i(u)$ uses the unit of the arc starting at $u$.
+The reduced test vector passes unchanged across a join.
+The corrected form is uniformly positive and Lipschitz in $c$
+and $c'/\rho_i$ on the unit circle. Thus its relative change at
+$u$ is bounded by $C(\abs{[c]_u}+\abs{[c'/\rho_i]_u})$.
+Multiplying this bound in the form $1+x\le\ee^x$ with the arc
+estimates gives a total growth factor at most
+\[
+ \exp\Bigl(C\kappa(R)+C\sum_{s\le u<t}\rho_i(u)^{-1}\Bigr).
+\]
+The first exponential is at most two for large $R$.
+Generation $j$
+has at most $CH_{j+1}$ steps, including the incoming half at
+$4j+4$. This count is uniform in $K$ once $S_0\ge W+1$.
+By \eqref{H1}, $H_{j+1}\le H_{l-1}$ for $j<l-K$. The sum of the
+exponents along the arcs is therefore bounded by
+\[
+ C\sum_{0\le j<l-K}H_{j+1}a^{j-l}
+ \le C\,\frac{a^{-K}}{a-1}H_{l-1}.
+\]
+Comparison of the endpoint forms with $\xi^2+\upsilon^2$
+proves the claim.
+\end{proof}
+
+\begin{lemma}[Old modes]\label{lem:old}
+There are constants $\rho_*,C_2>0$ depending only on the finite
+chain and its fixed neighborhoods with the following properties
+for $i=(l,d)$.
+\begin{steps}{\roman{enumi}}
+\item If $i\notin\act(m)$ and $\rho_i\le\rho_*$ on edge $m$,
+then $\abs{O_i(s,t)}\le C_2$ for any two nodes $s\le t$ of this edge.
+\item Suppose $j_0>l$ and $\rho_i\le\rho_*$ on the edges of
+generation $j_0$. For any two nodes $t\ge s\ge s_{4j_0}$,
+\[
+ \abs{O_i(s,t)}
+ \le C_2\exp\left(C_2\lambda_l\sum_{j\ge j_0}\frac{S_j}{\lambda_j}
+                +C_2\Up_l\sum_{j\ge j_0}\frac{H_j}{\lambda_j}\right).
+\]
+\end{steps}
+\end{lemma}
+The second term in the exponent is $o(1)$ uniformly in $l<j_0$,
+since $\Up_l\le\Up_j$ there and \eqref{H3} applies. In particular
+the contribution of the long stays is bounded independently of
+their lengths and their number. For $\gamma=0$ the second term in
+the exponent can be omitted.
+
+\begin{proof}
+\emph{Invariant forms.}
+At a mark $m$ write $U=U_m(\rho;\fq)$ and let $T$ and $c$ denote
+the period and coefficient of the ideal periodic orbit.
+We use the actual passive frequency $\rho$ in the time unit of $T$
+and the ideal active frequencies for the orbit. For $z=(x,v)^t$ put
+\[
+ \mathcal E_{m,\rho,\fq}(z)=-\frac{\det(z,Uz)}{\rho T}.
+\]
+This form is invariant since $\det(Uz,U^2z)=\det(z,Uz)$.
+Both $U$ and $\rho T$ are unchanged under a change of time unit.
+For small $\rho$ the transfer up to each intermediate time is
+$I+O(\rho)$ by its integral equation. Inserting this bound once
+in that equation gives
+\[
+ U=I+\rho
+ \begin{pmatrix}
+ 0&T\\ -\int_0^T c(\tau)\dd\tau&0
+ \end{pmatrix}
+ +O(\rho^2)
+\]
+uniformly over the parameter and frequency boxes. Hence
+\begin{equation}\label{eq:forms}
+ \mathcal E_{m,\rho,\fq}(z)
+ =\Bigl(\frac1T\int_0^T c(\tau)\dd\tau\Bigr)x^2+v^2
+      +O(\rho)\abs z^2 .
+\end{equation}
+The periods and coefficients are bounded above and away from zero.
+Taking $\rho_*$ small, the forms for $0<\rho\le\rho_*$ are uniformly
+equivalent to $\abs z^2$. We take $\rho_*$ small enough also that
+$\rho_i\le\rho_*$ implies $l\le j$ in generation $j$, by
+\eqref{eq:rho}. The comparison of transfers in Lemma~\ref{lem:arcs},
+applied to the periodic orbits, gives
+$\abs{U_m(\rho;\fq)-U_m(\rho;\tilde\fq)}\le C\rho\abs{\fq-\tilde\fq}$.
+Since $\det(z,Uz)=\det(z,(U-I)z)$ and $T$ is Lipschitz, this gives
+\[
+ \abs{\mathcal E_{m,\rho,\fq}(z)-\mathcal E_{m,\rho,\tilde\fq}(z)}
+ \le C\abs{\fq-\tilde\fq}\abs z^2 .
+\]
+
+A return at mark $m$ starts at $s=(m,k)$ with $k\le-1$, or
+at $s=(m-1,k)$ with $k\ge1$. By \eqref{eq:Tframe} and
+\eqref{eq:Udecay} we have
+\begin{equation}\label{eq:slowstep}
+ T_{i,s}=U_m(\rho_i;\fq_s)
+       +O\bigl(\rho_i(\ee^{-\mu d_s}+e_s)+\dm_{i,s}\bigr).
+\end{equation}
+Both matrices are bounded. For any of our forms and bounded
+matrices $A,B$, polarization gives
+$\abs{\mathcal E(Az)-\mathcal E(Bz)}\le C\abs{A-B}\abs z^2$.
+Invariance and the Lipschitz estimate therefore bound the factor
+of increase of the form, adjusted to $\fq_{s+1}$ after the return,
+by
+\begin{equation}\label{eq:slowfactor}
+ 1+C\rho_i(\ee^{-\mu d_s}+e_s)+C\dm_{i,s}
+    +C\abs{\fq_{s+1}-\fq_s}.
+\end{equation}
+Both endpoints are read on the edge of the step. At a middle
+the additional logarithmic cost of the change of reading is at
+most $C\abs{\fq_s^+-\fq_s^-}$, included in \eqref{eq:tame}.
+
+\emph{One edge.}
+On each half stay the sum of $\ee^{-\mu d_s}$ is bounded by
+$(1-\ee^{-\mu})^{-1}$. The sums of $e_s$ and of the parameter
+changes are $O(\kappa(R))$. By \eqref{eq:dm} the damping terms
+sum to at most $CH_{j+1}\vr_j\le C D_R=o(1)$ on the edge.
+The single flight has bounded transfer by Lemma~\ref{lem:arcs}(a),
+and the two endpoint forms are uniformly equivalent. This proves
+(i), also for a partial edge.
+
+The same argument bounds products of at most $CH_{j+1}$ damped
+passive transfers over ideal periods at moving parameters on this
+edge. Indeed the reduced period transfer differs from $U_m$ by $O(\dm_i)$ by variation of
+constants, and the original one has the additional scalar factor
+$\ee^{-\dm_i T}\le1$. For these products it suffices to have
+bounded total parameter variation and at most one change of mark.
+
+\emph{An interval of later generations.}
+Write $\rho^{(j)}=\omega_i/\lambda_j$ for $j\ge j_0$. On the long
+stays use the invariant forms for the marks $4j$. Elsewhere use
+\[
+ \mathcal E^0_\fq(z)=\bar C(\fq)x^2+v^2 .
+\]
+By \eqref{eq:cbar} this is the same Lipschitz function of $\fq$
+in every generation. At $4j_0$ only the outgoing half can occur.
+For $j>j_0$ the incoming half at $4j$ uses
+$\rho^{(j-1)}=a\rho^{(j)}\le\rho_*$, and the outgoing half uses
+$\rho^{(j)}$. The invariant form at fixed parameter is identical
+in these two units.
+
+By \eqref{eq:slowfactor}, apart from the damping terms, the
+logarithmic cost of the returns on all long stays is at most
+\[
+ C\sum_{j\ge j_0}\rho^{(j)}
+  +C\sup_{j\ge j_0}\rho^{(j)}\sum_s e_s
+  +C\sum_{s\to s'}\abs{\fq_{s'}-\fq_s}
+ \le C\sum_{j\ge j_0}\rho^{(j)}+C\kappa(R).
+\]
+Here the two geometric sums at each stay are bounded independently
+of its length. In particular the rounding and active damping errors
+included in $\sum_s e_s$ through the terms $\vr_{j(s)}$ cost at
+most $C D_R$ by \eqref{eq:sumrho}. By \eqref{eq:forms} and
+\eqref{eq:cbar} a change between the invariant form and
+$\mathcal E^0_\fq$ costs at most $C\rho^{(j)}$ in the logarithm
+at either end of the long stay. There are at most two such changes
+per stay, also if the interval starts or ends within a stay.
+For the damping terms in \eqref{eq:slowfactor}, count each half
+in its own time unit. At $4j$ the outgoing half costs at most
+$C\Up_l n_{4j}^+/\lambda_j$. For $j>j_0$ add the incoming cost
+$C\Up_l n_{4j}^-/\lambda_{j-1}$. Since $S_0\ge W+1$, we have
+\[
+ \sum_{\text{long returns}}\dm_{i,s}
+ \le C(1+a)\Up_l\sum_{j\ge j_0}\frac{H_j}{\lambda_j} .
+\]
+This uses no comparison of adjacent long waits.
+
+All remaining steps satisfy
+$\abs{T_{i,s}-I}\le C\rho^{(j)}$ by Lemma~\ref{lem:arcs}(a).
+The logarithmic cost in $\mathcal E^0$ is at most
+$C\rho^{(j)}+C\abs{\fq_{s+1}-\fq_s}$ per step, with changes
+of reading again bounded by the total parameter variation. In
+generation $j$ there are at most $6\lceil S_j\rceil+3W+4$ such
+steps, counting the returns at the three short stays and the
+four flights. This is at most $CS_j$. Finally
+\[
+ \sum_{j\ge j_0}\rho^{(j)}
+ \le \frac{Ca^{l-j_0}}{1-a^{-1}},\qquad
+ \sum_{j\ge j_0}\rho^{(j)}S_j
+ \le C\lambda_l\sum_{j\ge j_0}\frac{S_j}{\lambda_j}.
+\]
+Comparison of the endpoint forms with $\abs z^2$ and passage to
+square roots prove (ii). The constants $\rho_*,C_2$ are uniform
+over the original factor box and independent of $K$.
+\end{proof}
+
+Take $K$ as in (K1), (K2) of Section~\ref{sec:bands},
+with $K\ge\max(2,K_0)$. For $l\ge2$ we have
+$\max(0,4(l-K))\le4l-5<4l-4=m_{F_l}^{\iin}$.
+The past band of $F_l$ thus includes the incoming half of the
+long stay at $4l-4$. For $l=1$ there is no such incoming edge.
+We use
+\[
+ C_1a^{-K}\le\alpha/64,\qquad
+ C_2\frac{a^{-(1-\theta)(K+1)}}{1-a^{-(1-\theta)}}\le\alpha/32 .
+\]
+
+\begin{corollary}[Far future]\label{cor:cost}
+Let $i=(l,d)$. For $R$ sufficiently large and any nodes
+$t\ge s\ge s_{4(l+K+1)}$,
+\[
+ \abs{O_i(s,t)}\le\ve_l^{-1/4}=\ee^{\alpha S_l/16}.
+\]
+This also bounds the forward transfer in the original variables.
+\end{corollary}
+\begin{proof}
+Apply Lemma~\ref{lem:old}(ii) with $j_0=l+K+1$. By \eqref{H1}
+and (K2),
+\[
+ C_2\lambda_l\sum_{j\ge l+K+1}\frac{S_j}{\lambda_j}
+ \le C_2 S_l\sum_{n\ge K+1}a^{-(1-\theta)n}
+ \le \alpha S_l/32 .
+\]
+The remaining exponent is $o(1)$ as observed after the lemma.
+The prefactor and this error fit within the other $\alpha S_l/32$
+for large $R$, since $S_l\ge(\log R)^2$. All forward damping
+factors are at most one.
+\end{proof}
+
+To control backward propagation in the original variables put
+$L_i(s,t)=\sum_{s\le u<t}\dm_{i,u}D_u$ for any $s\le t$.
+By \eqref{eq:dm}, the duration bound and the node count,
+\begin{equation}\label{eq:damp}
+ 0\le L_i(s,t)\le C\Up_l\sum_j H_{j+1}/\lambda_j
+ \le C S_l D_R,\qquad
+ \ee^{L_i(s,t)}\le\ve_l^{-1/16}=\ee^{\alpha S_l/64}
+\end{equation}
+for large $R$. If all steps belong to the bands of $i$ then
+$\dm_{i,u}\le C_K\vr_{j(u)}$, so $L_i(s,t)\le C_K D_R=o(1)$.
+
+\subsection{Half stays in the bands}
+Fix a label $i$ and a mark $m$ of one of its bands. Put
+$U(\fq)=U_m(\rho_i^0;\fq)$. This ideal matrix is the same
+in either time unit at the mark. By (F2) and finiteness of the
+types in Section~\ref{sec:bands}, the matrices at $\fq^0$ are
+uniformly separated from traces $\pm2$. For $\fq$ near $\fq^0$
+choose determinant-one frames $\mathsf L(\fq)$ such that
+\[
+ \mathsf L(\fq)^{-1}U(\fq)\mathsf L(\fq)=\Lambda(\fq),\qquad
+ \Lambda(\fq)=
+ \begin{cases}
+ \diag(g(\fq),g(\fq)^{-1}) &\text{in the hyperbolic case},\\
+ \Rot(\theta(\fq)) &\text{in the elliptic case}.
+ \end{cases}
+\]
+Here $g(\fq)$ denotes the signed eigenvalue of modulus greater
+than one and $\theta(\fq)$ a local rotation angle. The angle
+function is distinct from the exponent $\theta$ in \eqref{H1}.
+The frames and the eigenvalue or angle are Lipschitz in $\fq$.
+Indeed in the first case take eigenvectors for two simple real
+eigenvalues, with determinant normalized to one. In the second
+take $\cos\theta(\fq)=\tfrac12\operatorname{tr} U(\fq)$, fix a
+nonzero vector $w$, and use the columns
+\[
+ w,\qquad \frac{(U(\fq)-\cos\theta(\fq) I)w}{\sin\theta(\fq)} .
+\]
+They are independent since there is no real eigenline. Choose the
+sign of the sine to make the determinant positive and rescale both
+columns by the same factor. The characteristic equation of $U(\fq)$
+gives the stated conjugacy. The frames and their inverses are
+bounded by $C_K$. We put $\mathsf L=\mathsf L(\fq^0)$ and
+in the hyperbolic case denote the expanding and contracting
+eigenlines of $U(\fq^0)$ by $E^u,E^s$.
+
+Consider the two reduced products
+\[
+ P^-=T_{i,(m-1,n_m^-)}\cdots T_{i,(m-1,1)},\qquad
+ P^+=T_{i,(m,-1)}\cdots T_{i,(m,-n_m^+)},
+\]
+whenever the corresponding edge belongs to the band. The incoming
+half stay goes from the cut $(m-1,1)$ to $C_m$, the outgoing one
+from $C_m$ to the cut $(m,0)$. Parameters at both endpoints are
+read on the edge of the half stay. In products of multipliers and
+sums of angles the index $s$ runs over the source nodes of the
+corresponding steps in chronological order.
+
+\begin{lemma}[Half stays]\label{lem:half}
+\begin{steps}{\roman{enumi}}
+\item In the hyperbolic case every product of consecutive transfers
+in $P^\pm$ is bounded by $C_K$ times the product of
+$\abs{g(\fq_s)}$ over its steps. There are nonzero vectors and
+covectors depending only on the type such that
+\[
+ \frac{P^-}{\prod_s g(\fq_s)}=e^u\otimes\beta^\iin+o(1),\qquad
+ \frac{P^+}{\prod_s g(\fq_s)}=\alpha^\oout\otimes\epsilon^u+o(1).
+\]
+Here $e^u$ spans $E^u$ and $\ker\epsilon^u=E^s$. The kernel of
+$\beta^\iin$ consists of the data at $(m-1,1)$ of solutions along
+the complete ideal connection $m-1$ that tend to zero as
+$\tau\to+\infty$. The vector $\alpha^\oout$ spans the line of
+data at $(m,0)$ of solutions along the complete ideal connection
+$m$ that tend to zero as $\tau\to-\infty$. These solutions use
+\eqref{eq:passive} at $\rho_i^0$ and $\fq^0$.
+\item In the elliptic case every product of consecutive transfers
+is bounded by $C_K$. There are matrices $B^\iin,B^\oout$ of
+determinant one, depending only on the type, such that
+\begin{align*}
+ P^-&=\mathsf L\Rot\Bigl(\sum_s\theta(\fq_s)\Bigr)
+              \mathsf L^{-1}B^\iin+o(1),\\
+ P^+&=B^\oout\mathsf L\Rot\Bigl(\sum_s\theta(\fq_s)\Bigr)
+              \mathsf L^{-1}+o(1).
+\end{align*}
+\end{steps}
+\end{lemma}
+\begin{proof}
+\emph{Incoming half and the errors in the moving frames.}
+Write $n=n_m^-$, $s(k)=(m-1,k)$, $T_k=T_{i,s(k)}$ and
+$\fq_k=\fq_{s(k)}$. For $1\le k\le n$ put
+\[
+ A_k=\mathsf L(\fq_{k+1})^{-1}T_k\mathsf L(\fq_k)
+      =\Lambda(\fq_k)(I+E_k).
+\]
+The reference transfer differs from the period transfer at
+$\rho_i$ by $O_K(\ee^{-\mu k})$ by \eqref{eq:Udecay}. Replacing
+$\rho_i$ in the latter by $\rho_i^0$ costs $O_K(1/\lambda_{j(s(k))})$
+by \eqref{eq:rho} and the transfer comparison in Lemma~\ref{lem:arcs}.
+The reduced transfer error in \eqref{eq:Tframe} includes
+$C\dm_{i,s(k)}\le C_K\vr_{j(s(k))}$ by \eqref{eq:dm}. Thus
+\[
+ \abs{E_k}\le C_K\bigl(\ee^{-\mu k}+e_{s(k)}
+                +\abs{\fq_{k+1}-\fq_k}\bigr),\qquad
+ \sum_{k_0<k\le n}\abs{E_k}\le C_K\ee^{-\mu k_0}+o(1).
+\]
+The last bound follows from \eqref{eq:tame} and \eqref{eq:Tframe}.
+For each fixed $k_0$ the first $k_0$ transfers converge to
+$\Uu_{m-1,k}(\rho_i^0;\fq^0)$, uniformly in the finitely many
+types, since $\sup_s\abs{\fq_s-\fq^0}=o(1)$.
+
+Use $A_k$ in the elliptic case and $A_k/g(\fq_k)$ in the
+hyperbolic case, keeping the sign of $g(\fq_k)$. In both cases
+the factor preceding $I+E_k$ has norm at most one. On any
+consecutive interval $J$, expansion of the product gives an
+upper bound $\exp(\sum_{k\in J}\abs{E_k})$ and a bound
+$\exp(\sum_{k\in J}\abs{E_k})-1$ for the difference from the
+product with all errors set to zero. Restoring the endpoint
+frames proves the partial product bounds. In particular replacing
+the tail $k_0<k\le n$ in frames by its unperturbed product costs
+at most $C_K\ee^{-\mu k_0}+o(1)$, also after multiplication by
+the bounded initial product.
+
+For either type of mark write
+$Q_b=\Uu_{m-1,b}(\rho_i^0;\fq^0)\cdots\Uu_{m-1,1}(\rho_i^0;\fq^0)$
+and $Q_0=I$ for the ideal products.
+
+\emph{Elliptic limit.}
+Put $\theta_0=\theta(\fq^0)$ and set
+\[
+ B_b=\mathsf L\Rot(-b\theta_0)\mathsf L^{-1}Q_b .
+\]
+In the fixed ideal frames the errors are $O_K(\ee^{-\mu k})$.
+The preceding expansion applied to $b<k\le b'$ gives
+$\abs{B_{b'}-B_b}\le C_K\ee^{-\mu b}$ for $b'>b$.
+Thus $B_b$ tends to a determinant-one matrix $B^\iin$. For the
+varying parameters keep all rotations of the tail. For fixed $b$,
+the endpoint frames converge to $\mathsf L$ and the first $b$
+angles tend to $\theta_0$. We obtain
+\[
+ P^-=\mathsf L\Rot\Bigl(\sum_{k=1}^n\theta(\fq_k)\Bigr)
+       \mathsf L^{-1}B_b+O_K(\ee^{-\mu b})+o_b(1),
+\]
+where $o_b(1)\to0$ as $R\to\infty$ at fixed $b$. Sending first $R$
+and then $b$ to infinity proves (ii) for $P^-$. The error involves
+no estimate of the total phase by $n\theta_0$.
+
+\emph{Hyperbolic limit.}
+Write $g_0=g(\fq^0)$ and $D_0=\diag(1,0)$. The normalized diagonal
+tail in the moving frames is
+$\diag(1,\prod_{b<k\le n}g(\fq_k)^{-2})$. It tends to $D_0$
+at fixed $b$, since $\abs{g(\fq_k)}$ is uniformly separated
+from one and $n\ge S_0\to\infty$. Therefore
+\[
+ \frac{P^-}{\prod_{k=1}^n g(\fq_k)}
+   =\mathsf L D_0\mathsf L^{-1}\frac{Q_b}{g_0^b}
+       +O_K(\ee^{-\mu b})+o_b(1).
+\]
+To identify the limit, work in the fixed ideal eigenbasis. Let
+$A_k^0=\mathsf L^{-1}\Uu_{m-1,k}(\rho_i^0;\fq^0)\mathsf L
+      =\diag(g_0,g_0^{-1})(I+E_k^0)$.
+The matrices $V_b=g_0^{-b}A_b^0\cdots A_1^0$, $V_0=I$, are
+bounded. Their first rows converge since consecutive differences
+are $O_K(\abs{E_b^0})$, a summable sequence. Their second rows
+tend to zero by the recursion with contraction factor $g_0^{-2}$
+and a forcing tending to zero. For the product starting after
+index $b$ the same argument gives a limit within
+$\exp(\sum_{k>b}\abs{E_k^0})-1$ of $D_0$. This limit is nonzero
+for large $b$. Restoring the invertible normalized initial product
+shows that $\lim V_b$ has rank one.
+
+We verify that its kernel gives decay of the unscaled solution.
+Choose a solution $v_b$ of $v_{b+1}=A_{b+1}^0v_b$ such that
+$g_0^{-b}v_b$ tends to a nonzero vector. For another solution
+$w_b$ with initial value in the kernel, write
+\[
+ w_b=p_b v_b+d\,v_b^\perp/\abs{v_b}^2,\qquad
+ v_b^\perp=(-(v_b)_2,(v_b)_1)^t .
+\]
+Here $d=\det(v_b,w_b)$ is constant and $p_b\to0$ since
+$g_0^{-b}w_b\to0$. Apply $A_{b+1}^0$ and project onto $v_{b+1}$
+to obtain
+\[
+ \abs{p_{b+1}-p_b}
+ \le\frac{\abs d\abs{A_{b+1}^0}}{\abs{v_b}\abs{v_{b+1}}}
+ =O(\abs{g_0}^{-2b}).
+\]
+Summing to infinity gives $p_b=O(\abs{g_0}^{-2b})$, whence
+$\abs{w_b}=O(\abs{g_0}^{-b})$. Conversely every decaying
+solution has its initial value in the kernel. Uniformly bounded
+transfers within the ideal arcs and their positive lower duration
+bound identify this decay with decay in continuous time. Thus
+$\mathsf L(\lim V_b)\mathsf L^{-1}=e^u\otimes\beta^\iin$ with
+the required kernel. The displayed tail estimate proves (i) for
+$P^-$ by taking $R\to\infty$ and then $b\to\infty$.
+
+\emph{Outgoing half.}
+Start at the cut $(m,0)$ and take the inverse returns in the order
+$T_{-1}^{-1},\dots,T_{-n}^{-1}$, now with $n=n_m^+$ and
+$T_{-r}=T_{i,(m,-r)}$. The forward framed return at $-r$ is
+$\Lambda(\fq_{-r})(I+E_{-r})$ with the same error bound, using
+$\ee^{-\mu r}$ and the change from $\fq_{-r}$ to $\fq_{-r+1}$.
+The backward framed factor is
+\[
+ (I+E_{-r})^{-1}\Lambda(\fq_{-r})^{-1}
+   =\Lambda(\fq_{-r})^{-1}(I+\widehat E_r),\qquad
+ \abs{\widehat E_r}\le C_K\abs{E_{-r}} .
+\]
+Indeed $I+E_{-r}$ and its inverse are uniformly bounded by
+\eqref{eq:adj} and the bounds on the frames and transfers.
+Fixed initial segments of this reversed product tend to the
+inverse ideal returns. In the elliptic case the angles are
+$-\theta(\fq_{-r})$. Applying the preceding limit and inverting
+the bounded determinant-one product puts the inverse of the
+fixed correction on the left, giving $B^\oout$ and the positive
+sum of angles in (ii).
+
+In the hyperbolic case the second axis expands for the reversed
+factors with the same signed multiplier $g(\fq_{-r})$. Interchanging
+the axes in the preceding proof gives a rank-one limit of
+$(P^+)^{-1}/\prod_r g(\fq_{-r})$ with image $E^s$ and kernel
+the cut data decaying as $\tau\to-\infty$. The adjugate is linear
+in dimension two, and for a rank-one matrix its image and kernel
+are the kernel and image of that matrix. Applying \eqref{eq:adj}
+therefore gives exactly $\alpha^\oout\otimes\epsilon^u$ as the
+limit of $P^+/\prod_r g(\fq_{-r})$. Inversion of partial products
+preserves their norms, proving the remaining bounds.
+\end{proof}
+
+Of the path hypotheses the proof uses only determinant one,
+\eqref{eq:Tframe} with $\sum_s e_s=o(1)$,
+$\sup_s\abs{\fq_s-\fq^0}=o(1)$ and $o(1)$ total parameter
+variation on the half stay. It applies in particular to the
+model transfers $\Uu_{m,k}(\rho_i;\fq_s)$ used on a new edge in
+Section~\ref{sec:induct}.
+
+\subsection{Tests}
+Let $h<h'$ be consecutive hyperbolic marks of the same band of
+$i$, so that all intervening marks are elliptic for $i$. Write
+$\mathsf M_i(h,h')$ for the reduced product from the cut $(h,0)$
+to the cut $(h'-1,1)$, and put
+\begin{equation}\label{eq:test}
+ \fc_i(h,h')=\beta^\iin_{h'}\,\mathsf M_i(h,h')\,\alpha^\oout_h .
+\end{equation}
+Only flights and returns at elliptic marks enter this product.
+It consists of at most $C_K$ flights and half stays, so every
+subproduct and its inverse are bounded by $C_K$ by
+Lemma~\ref{lem:half} and \eqref{eq:adj}, independently of any
+lower bound on the tests. These bounds hold also if the last
+edge uses the model transfers just described.
+
+When $h'=h+1$ there is a single flight. By \eqref{eq:Tframe},
+\eqref{eq:dm}, \eqref{eq:rho} and the continuity of the ideal transfer,
+\[
+ \fc_i(h,h+1)
+  =\beta^\iin_{h+1}\Uu_{h,0}(\rho_i^0;\fq^0)\alpha^\oout_h+o(1).
+\]
+The main term cannot vanish. Otherwise Lemma~\ref{lem:half}(i)
+would give a nonzero solution decaying at both ends of the ideal
+connection, contrary to (F3). Choose $\eta_0\in(0,1)$ so small that
+all such main terms have modulus at least $4\eta_0$. We also impose
+\eqref{eq:eta0} below. Both requirements involve only the finite
+list of types. A path up to $C_M$ satisfies the \emph{tests at
+level} $\eta$ if
+\begin{equation}\label{eq:tests}
+ \abs{\fc_i(h,h')}\ge\eta\qquad
+ \text{for all labels $i$ and all such pairs $h<h'\le M$.}
+\end{equation}
+This includes labels yet to be introduced. Only steps before $C_M$
+enter these tests.
+
+\subsection{The prepared lines}\label{sec:lines}
+For $i=(l,d)$ we use the past band when $l\ge1$ and
+$m_i^\iin\le M$. We use the future band when $m_i^\oout+1\le M$,
+truncating it at $C_M$, so its edges satisfy
+\[
+ m_i^\oout<m<\min\bigl(4(l+K+1),M\bigr).
+\]
+Number the arcs of either band from the outer to the inner end
+by $1,\dots,N$. For a past band let $T_k$ be the reduced transfer
+of the $k$-th arc. For a future band let $T_k$ be its inverse.
+Thus $T_N\cdots T_1$ always maps toward the inner end.
+
+Fix a unit vector $e_i$ in $E^u$ for a past band and in $E^s$
+for a future band, at the respective inner mark. These are the
+eigenlines of the external block of the adjacent switch. By
+Lemma~\ref{lem:ref}(iv) that mark is hyperbolic with
+$\abs{g(\fq)}\ge\ee^{2\mu}$ for $\fq\in\mathcal Q$. Fix the
+choice of unit vector separately on each side, using the same
+one for every path and truncation, including empty bands.
+For $0\le k\le k'\le N$ let $D_{k,k'}$ be the product of
+$\abs{g(\fq_s)}$ over the arcs numbered in $(k,k']$ that are
+returns at hyperbolic marks. The parameter is always that at the
+source in chronological order, also for an inverse transfer.
+Set
+\begin{equation}\label{eq:line}
+ P=T_N\cdots T_1,\qquad
+ \zeta_0=\frac{P^te_i}{\abs{P^te_i}^2},\qquad
+ \zeta_k=T_k\cdots T_1\zeta_0 .
+\end{equation}
+Then $e_i\cdot\zeta_N=1$. For $N=0$ the conventions are
+$P=I$, $D_{0,0}=1$ and $\zeta_0=e_i$.
+
+\begin{lemma}[Lines]\label{lem:lines}
+Consider tame paths satisfying the tests at level $\eta_0$.
+\begin{steps}{\roman{enumi}}
+\item $\abs{T_{k'}\cdots T_{k+1}}\le C_K D_{k,k'}$,
+$\abs{P^te_i}\ge C_K^{-1}D_{0,N}$ and $\abs{\zeta_N-e_i}=o(1)$.
+\item $\abs{\zeta_k}\le C_K/D_{k,N}\le C_K$ for all $k$.
+\item For a second such path with the same band nodes, mark
+its objects by a tilde. Then
+\[
+ \abs{\zeta_k-\tilde\zeta_k}
+ \le C_K(D_{k,N}^{-1}+\tilde D_{k,N}^{-1})
+          \sum_{k'=1}^N\abs{T_{k'}-\tilde T_{k'}} .
+\]
+\item Suppose only that the last $n$ arcs agree as nodes and
+are returns at the inner mark. The numbers $N,\tilde N$ and
+the earlier nodes may differ. Write $\delta_r$ for the difference
+of the transfers on the $r$-th arc counted from the inner end,
+$r=1,\dots,n$. Then
+\[
+ \abs{\zeta_N-\tilde\zeta_{\tilde N}}
+ \le C_K\Bigl(\ee^{-4\mu n}
+             +\sum_{r=1}^n\ee^{-4\mu r}\abs{\delta_r}\Bigr).
+\]
+\end{steps}
+\end{lemma}
+\begin{proof}
+\emph{Partial products and the inner direction.}
+Any consecutive product consists of at most $C_K$ flights and
+whole or partial half stays. Lemma~\ref{lem:half} and
+\eqref{eq:adj} give the first upper bound in either direction.
+For an empty band the remaining claims of (i) follow at once.
+For a nonempty band let $C_A,C_B$ be its endpoints in chronological
+order, $A<B$, and let $Q$ be the chronological product from
+$C_A$ to $C_B$. Thus $P=Q$ in the past and $P=Q^{-1}$ in the
+future. Let $h_1<\dots<h_q$ be the hyperbolic marks in $[A,B]$.
+Since the inner mark is hyperbolic, $q\ge1$.
+
+Let $G$ be the product of the signed multipliers on all
+hyperbolic returns, so $\abs G=D_{0,N}$. In $Q/G$ replace every
+normalized hyperbolic half stay by its rank-one term from
+Lemma~\ref{lem:half}(i). The error is $o(1)$, since the number
+of pieces is bounded in terms of $K$ and all normalized pieces
+are bounded. With $u\otimes\nu$ denoting the map $z\mapsto u\,\nu(z)$,
+the resulting identity is
+\[
+ \frac QG=
+ \left(\prod_{r=1}^{q-1}\fc_i(h_r,h_{r+1})\right)
+ \left(\prod_{A<h_r<B}\epsilon^u_{h_r}(e^u_{h_r})\right)
+ (u\otimes\nu)+o(1).
+\]
+Indeed each strictly interior hyperbolic mark contributes both
+halves and hence their pairing $\epsilon^u_{h_r}(e^u_{h_r})$.
+The transfer between successive hyperbolic halves on distinct
+marks gives exactly \eqref{eq:test}. The endpoint factors are as
+follows.
+\begin{points}
+\item If $h_1=A$, put $\nu=\epsilon^u_{h_1}$. Otherwise put
+$\nu=\beta^\iin_{h_1}\mathsf N_-$, where $\mathsf N_-$ maps
+from $C_A$ to the cut $(h_1-1,1)$.
+\item If $h_q=B$, put $u=e^u_{h_q}$. Otherwise put
+$u=\mathsf N_+\alpha^\oout_{h_q}$, where $\mathsf N_+$ maps
+from the cut $(h_q,0)$ to $C_B$.
+\end{points}
+This also covers $q=1$, when there are no tests in the product.
+The two outside products $\mathsf N_\pm$, when present, consist
+only of flights and pieces of elliptic stays. Their norms and
+inverse norms are bounded by $C_K$ even when they contain long
+stays. Thus $\abs u,\abs\nu$ are bounded above and away from zero.
+The interior pairings are nonzero by $E^u\ne E^s$ and have only
+finitely many types. The tests have modulus at least $\eta_0$.
+The rank-one main term therefore has norm bounded below by
+$C_K^{-1}$.
+
+In the past $h_q=B$ and the image of the main term is
+$E^u_B=\RR e_i$. In the future $h_1=A$ and
+$P/G=\adj(Q/G)$ by \eqref{eq:adj}. Its main term has the same
+norm and its image is $\ker\epsilon^u_A=E^s_A=\RR e_i$.
+Thus in both directions
+\[
+ \abs{P^te_i}\ge C_K^{-1}D_{0,N},\qquad
+ \abs{(I-e_i e_i^t)P}=o(1)D_{0,N}.
+\]
+Since $e_i\cdot\zeta_N=1$ and
+$\abs{\zeta_0}=1/\abs{P^te_i}$, projection orthogonal to $e_i$
+now gives $\abs{\zeta_N-e_i}=o(1)$. This proves (i).
+Writing $P_k=T_k\cdots T_1$ with $P_0=I$ gives (ii) directly,
+since $\abs{\zeta_k}\le C_K D_{0,k}/D_{0,N}$.
+
+\emph{Perturbations on a common band.}
+Put $\Sigma=\sum_{k'=1}^N\abs{T_{k'}-\tilde T_{k'}}$.
+For $\Sigma\ge1$, (iii) follows from (ii). For $\Sigma<1$
+expand each factor of $\tilde P_k$ about the corresponding
+factor of $P_k$. A term with $r$ perturbations has at most $r+1$
+unperturbed segments. Their growth factors multiply to at most
+$D_{0,k}$, since each omitted multiplier has modulus at least
+one. By (i) the sum of the norms of terms with $r\ge1$
+perturbations is at most $C_K D_{0,k}(C_K\Sigma)^r/r!$ for each
+$r$. Thus
+\[
+ \abs{\tilde P_k-P_k}
+ \le C_K D_{0,k}\bigl(\exp(C_K\Sigma)-1\bigr)
+ \le C'_K D_{0,k}\Sigma .
+\]
+Exchanging the two paths gives the same bound with $\tilde D_{0,k}$.
+For nonzero vectors $x,\tilde x$ one has
+\[
+ \left|\frac{x}{\abs x^2}-\frac{\tilde x}{\abs{\tilde x}^2}\right|
+ =\frac{\abs{x-\tilde x}}{\abs x\abs{\tilde x}} .
+\]
+Apply this with $x=P^te_i$, $\tilde x=\tilde P^te_i$.
+Using the estimate for $k=N$ with $\tilde D_{0,N}$ on the right
+and the lower bounds in (i) gives
+$\abs{\zeta_0-\tilde\zeta_0}\le C_K\Sigma/D_{0,N}$.
+In the identity
+\[
+ \zeta_k-\tilde\zeta_k
+  =P_k(\zeta_0-\tilde\zeta_0)+(P_k-\tilde P_k)\tilde\zeta_0
+\]
+use the estimate with $\tilde D_{0,k}$ for the second term.
+This proves (iii).
+
+\emph{A common last segment.}
+For the $r$-th arc counted from the inner end write
+$k=N-r+1$, $\tilde k=\tilde N-r+1$ and
+$\delta_r=\tilde T_{\tilde k}-T_k$. Since $\det T_k=1$,
+\[
+ \zeta_k\wedge\tilde\zeta_{\tilde k}
+ =\zeta_{k-1}\wedge\tilde\zeta_{\tilde k-1}
+   +(T_k\zeta_{k-1})\wedge(\delta_r\tilde\zeta_{\tilde k-1}).
+\]
+Before this step both vectors have norm at most $C_K\ee^{-2\mu r}$
+by (ii) and the gap at the inner mark. The individual $T_k$
+are bounded, also for a reversed band. The initial wedge before
+the common segment is at most $C_K\ee^{-4\mu n}$ in modulus, and
+the changes sum to at most
+$C_K\sum_{r=1}^n\ee^{-4\mu r}\abs{\delta_r}$. At the endpoint
+both vectors have component one along the same unit vector $e_i$.
+Their absolute wedge is exactly the norm of their difference,
+proving (iv).
+\end{proof}
+
+\subsection{Normalized passive solutions}
+We now use the original variables. For a label $i=(l,d)$ solve
+\begin{equation}\label{eq:zetad}
+ \zeta_i(s+1)=\ee^{-\dm_{i,s}D_s}T_{i,s}\zeta_i(s)
+\end{equation}
+with value $\zeta_N$ from \eqref{eq:line} at the relevant inner
+node $b$. In the past, for $l\ge1$ and $m_i^\iin\le M$, use
+$b=s_{m_i^\iin}$ and solve backward on $0\le s\le b$. In the
+future, for $m_i^\oout+1\le M$, use $b=s_{m_i^\oout+1}$
+and solve forward on $b\le s\le s_M$, using the band truncated
+at $C_M$. The two domains are disjoint. The \emph{prepared lines}
+\[
+ \ell_i^\iin=\RR\,\zeta_i(s_{m_i^\iin}),\qquad
+ \ell_i^\oout=\RR\,\zeta_i(s_{m_i^\oout+1})
+\]
+depend only on the reduced products. At either inner node
+$e_i\cdot\zeta_i(b)=1$ and $\zeta_i(b)=e_i+o(1)$.
+
+\begin{lemma}[Normalized passive solutions]\label{lem:zeta}
+Let the path up to $C_M$ be tame and satisfy the tests at level
+$\eta_0$. For $i=(l,d)$ the following bounds hold on each side
+where $\zeta_i$ is defined.
+\begin{steps}{\roman{enumi}}
+\item In the past $\abs{\zeta_i(s)}\le C_K$ for
+$0\le s\le s_{m_i^\iin}$. If $i\ne F_1$ then
+\begin{equation}\label{eq:zetafar}
+ \abs{\zeta_i(s)}\le\ee^{-\mu H_{l-1}}\qquad
+ \begin{cases}
+  0\le s\le s_{4(l-K)} &\text{if }l>K,\\
+  s=0 &\text{if }1\le l\le K .
+ \end{cases}
+\end{equation}
+\item In the future $\abs{\zeta_i(s)}\le\ve_l^{-1/2}$ for
+$s_{m_i^\oout+1}\le s\le s_M$.
+\item For two such paths with the same nodes let $\Delta_s$ be
+\eqref{eq:Delta}, taking the larger of the two readings at a middle.
+In the past, with $b=s_{m_i^\iin}$,
+\[
+ \abs{\zeta_i(s)-\tilde\zeta_i(s)}
+   \le\lambda_l^2\sum_{u<b}\Delta_u\qquad (s\le b).
+\]
+In the future, with $b=s_{m_i^\oout+1}$ and $\mathcal B_i$
+the set of nodes of the truncated future band,
+\[
+ \abs{\zeta_i(s)-\tilde\zeta_i(s)}
+   \le\lambda_l^2\ve_l^{-1}\Bigl(
+        \sum_{u\in\mathcal B_i}\Delta_u+
+        \sum_{b\le u<s}\vr_{j(u)}\Delta_u\Bigr)\qquad (s\ge b).
+\]
+\end{steps}
+\end{lemma}
+\begin{proof}
+Let $z_i$ solve the reduced recursion with the same value at $b$.
+On the band its values in the order from outer to inner end are
+exactly the vectors $\zeta_k$ of \eqref{eq:line}. With $L_i$ as
+in \eqref{eq:damp}, the physical values are
+\[
+ \zeta_i(s)=N_i(s)z_i(s),\qquad
+ N_i(s)=
+ \begin{cases}
+ \exp L_i(s,b) &\text{in the past},\\
+ \exp(-L_i(b,s)) &\text{in the future}.
+ \end{cases}
+\]
+The positive sign in the past accounts for inverting the damping
+factor at each step. Within a band $N_i(s)=1+o(1)$, so
+Lemma~\ref{lem:lines}(ii) gives a bound $C_K$ there.
+
+\emph{Initial values and the far past.}
+For $l\ge2$ put $h=4l-4$. Since $K\ge2$,
+$\max(0,4(l-K))\le h-1$. Thus the past bands of both $F_l$
+and $G_l$ contain edge $h-1$ and hence the entire incoming half
+of the long stay at $h$. The band of $G_l$ also contains edge
+$h$ and the outgoing half there. For $l=1$ there is no incoming
+edge at zero. The band of $G_1$ still contains edge zero and
+the entire outgoing half there, while the past band of $F_1$
+is empty. The labels $F_0,G_0$ have no introduction. These
+and $F_1$ are exactly the three exceptions to the initial
+exponential estimate.
+
+For each remaining label put $H=H_{l-1}$. The half stay just
+identified has at least $H$ returns. By \eqref{eq:longhyp},
+$D_{0,N}\ge\ee^{2\mu H}$. At the outer node $s_*$ of the past
+band, Lemma~\ref{lem:lines}(ii) gives
+$\abs{z_i(s_*)}\le C_K\ee^{-2\mu H}$. If $l\le K$ then $s_*=0$.
+If $l>K$ then $s_*=s_{4(l-K)}$, and for $s\le s_*$,
+\[
+ z_i(s)=O_i(s,s_*)^{-1}z_i(s_*),\qquad
+ \abs{O_i(s,s_*)^{-1}}\le C_1\ee^{\alpha H/64}
+\]
+by \eqref{eq:adj}, Lemma~\ref{lem:far} and (K2).
+In both cases, restoring the scalar factor by \eqref{eq:damp}
+gives at the nodes specified in \eqref{eq:zetafar}
+\[
+ \abs{\zeta_i(s)}
+ \le C_K\exp\bigl(-2\mu H+\alpha H/64+\alpha S_l/64\bigr)
+ \le\ee^{-\mu H}.
+\]
+Indeed $S_l\le a^\theta S_{l-1}<2H$ and $H\ge(\log R)^2$.
+This proves (i), including the labels introduced at a short stay.
+
+\emph{Future values.}
+Beyond the outer node of the future band, if such nodes occur,
+the band is complete and its outer node is
+$s_*=s_{4(l+K+1)}$. By Corollary~\ref{cor:cost} the continuation
+of $z_i$ costs at most $\ve_l^{-1/4}$. Since $N_i\le1$ here,
+$\abs{\zeta_i(s)}\le C_K\ve_l^{-1/4}\le\ve_l^{-1/2}$
+for large $R$. This proves (ii).
+
+\emph{Differences on a band and the scalar factor.}
+For two paths, Lemma~\ref{lem:arcs}(d) gives
+\[
+ \abs{T_{i,u}-\tilde T_{i,u}}\le C\rho_i\Delta_u,\qquad
+ \abs{D_u-\tilde D_u}\le C\Delta_u ,
+\]
+using the edge of step $u\to u+1$. By \eqref{eq:adj} the first
+inequality also holds for the inverse reduced matrices. On a band
+$\rho_i\le C_K$. Lemma~\ref{lem:lines}(iii) therefore bounds
+the reduced difference everywhere in the band by $C_K$ times
+the sum of $\Delta_u$ over its chronological step sources.
+At the outer node of a nonexceptional past band the estimate
+has the additional factor $\ee^{-2\mu H}$ from both expansion
+products. For any node on either side let
+$p=\min(s,b)$ and $q=\max(s,b)$. The mean value theorem gives
+\[
+ \abs{N_i(s)-\tilde N_i(s)}
+ \le C\max(N_i(s),\tilde N_i(s))
+          \sum_{p\le u<q}\dm_{i,u}\Delta_u .
+\]
+Here $\dm_{i,u}\le\Up_l/\lambda_{j(u)}
+\le\lambda_l\vr_{j(u)}\le\lambda_l$ for large $R$. Within the
+band the scalar factors and the $\dm_{i,u}$ are bounded by $C_K$.
+Thus the same band sum, with a constant $C_K$, controls the
+physical difference there by
+\[
+ \abs{\zeta_i(s)-\tilde\zeta_i(s)}
+ \le N_i(s)\abs{z_i(s)-\tilde z_i(s)}
+    +\abs{N_i(s)-\tilde N_i(s)}\abs{\tilde z_i(s)}.
+\]
+The empty band gives no difference at its unique node.
+
+\emph{Differences outside a past band.}
+Let $l>K$ and $s\le s_*$. Put $O=O_i(s,s_*)$. Subtraction gives
+\[
+ z_i(s)-\tilde z_i(s)=O^{-1}\bigl(z_i(s_*)-\tilde z_i(s_*)\bigr)
+       +(O^{-1}-\tilde O^{-1})\tilde z_i(s_*).
+\]
+The norm of $O^{-1}-\tilde O^{-1}$ equals that of $O-\tilde O$.
+Telescope the latter product difference, inserting
+$T_{i,u}-\tilde T_{i,u}$ between products from $u+1$ to $s_*$
+and from $s$ to $u$. Each of these two products is bounded by
+$C_1\ee^{\alpha H/64}$, also on the second path. Since
+$\rho_i\le C\lambda_l\vr_{j(u)}\le C\lambda_l$, we obtain
+\begin{align*}
+ \abs{z_i(s)-\tilde z_i(s)}
+ &\le C_K\ee^{-2\mu H+\alpha H/64}\sum_{s_*\le u<b}\Delta_u\\
+ &\quad+C_K\lambda_l\ee^{-2\mu H+2\alpha H/64}
+                 \sum_{s\le u<s_*}\Delta_u .
+\end{align*}
+Now use the scalar difference bound together with
+$\abs{\tilde z_i(s)}\le C_K\ee^{-2\mu H+\alpha H/64}$ and
+\eqref{eq:damp}. The physical difference is at most
+\[
+ C_K\lambda_l\exp\bigl(-2\mu H+2\alpha H/64+\alpha S_l/64\bigr)
+        \sum_{u<b}\Delta_u .
+\]
+As in (i) the exponent is at most $-\mu H$.
+
+\emph{Differences outside a future band.}
+For $s>s_*=s_{4(l+K+1)}$ write
+$z_i(s)=O_i(s_*,s)z_i(s_*)$. Telescoping uses two products
+of norm at most $\ve_l^{-1/4}$ and the one-step bound
+$C\lambda_l\vr_{j(u)}\Delta_u$. Thus
+\[
+ \abs{z_i(s)-\tilde z_i(s)}
+ \le C_K\ve_l^{-1/4}\sum_{u\in\mathcal B_i}\Delta_u
+   +C_K\lambda_l\ve_l^{-1/2}
+               \sum_{s_*\le u<s}\vr_{j(u)}\Delta_u .
+\]
+Both scalar factors are at most one. Their difference multiplied
+by $\abs{\tilde z_i(s)}$ costs at most
+$C_K\lambda_l\ve_l^{-1/4}\sum_{b\le u<s}\vr_{j(u)}\Delta_u$.
+Since $\lambda_l\ge R$ and $\ve_l<1$, the bounds on the bands
+and on both continuations imply (iii) for large $R$.
+\end{proof}
+
+The comparison in (iii) also applies after restriction to a
+common prefix, provided both bands used for the comparison have
+the same endpoints there. In particular restricting the future
+trajectories after a completed band leaves their normalization
+unchanged.

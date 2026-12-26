@@ -1,0 +1,37 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Kirchhoff.Registration.globalThreshold",
+    "Kirchhoff.Registration.spectralModels",
+    "Kirchhoff.Registration.globalStieltjes",
+    "Kirchhoff.Registration.shortStringBlowup",
+    "Kirchhoff.Registration.criterionZero",
+    "Kirchhoff.Registration.undampedStringBlowup",
+    "Kirchhoff.Registration.globalStringThreshold",
+    "Kirchhoff.Registration.carlemanCriteria",
+    "Kirchhoff.Registration.roumieuGlobalThreshold",
+    "Kirchhoff.Registration.roumieuGlobalSmooth",
+    "Kirchhoff.Registration.beurlingBlowup",
+    "Kirchhoff.Registration.dampedStringThreshold",
+    "Kirchhoff.Registration.boundedCarleman",
+    "Kirchhoff.Registration.globalPowerDamping",
+    "Kirchhoff.Registration.powerSmoothing",
+    "Kirchhoff.Registration.singularPowerDamping",
+    "Kirchhoff.Registration.stringModesUnique",
+    "Kirchhoff.Registration.powerStringThreshold",
+    "Kirchhoff.Registration.string_laplacian",
+    "Kirchhoff.Registration.constant_friction_counterexample",
+    "Kirchhoff.Registration.operator_threshold",
+    "Kirchhoff.Registration.undamped_operator_threshold",
+    "Kirchhoff.Registration.euclidean_threshold",
+    "Kirchhoff.Registration.euclidean_representatives",
+    "Kirchhoff.Registration.operator_power_domains",
+    "Kirchhoff.Registration.manifold_operators"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

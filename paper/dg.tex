@@ -1,0 +1,435 @@
+\section{Global solutions}\label{sec:global}
+
+The coefficient can change quickly only if the first frequency
+moment of the energy is large. We estimate this moment by splitting
+the spectrum at a cutoff chosen from the accumulated variation.
+Below the cutoff we combine the energy bound with the dissipation
+integral. Above it the data weight and the damping over a positive
+time interval absorb the growth caused by the varying coefficient.
+
+\subsection{Spectral solutions and a more general criterion}
+We allow any nonnegative self-adjoint $A$. In the spectral model for
+$A^{1/2}$ the frequency is a measurable function $\lambda\ge0$ on a
+measure space $(Y,\nu)$, and $\hat u$ denotes the image of $u$ in
+$L^2(Y,\nu)$. Thus for Borel $B\subset[0,\infty)$,
+$\mu_u(B)=\int_{\{\lambda\in B\}}\abs{\hat u}^2\dd\nu$.
+Set $x=\lambda\hat u$ and write $v$ for the velocity in this model.
+The squared graph norm in $\mathcal D=D(A^{3/4})\times D(A^{1/4})$
+is equivalent to
+\[
+ \int_Y\bigl(\abs{\hat u}^2+(1+\lambda)(\abs x^2+\abs v^2)\bigr)\dd\nu .
+\]
+We omit $Y$ when integrating over the whole space.
+
+A \emph{spectral solution} of \eqref{eq:main} on a forward interval
+$J$ starting at zero has $(u,u')\in C(J;\mathcal D)$.
+It admits representatives $(\hat u,v)$ such that, outside a single
+$\nu$-null set, the following equations hold classically throughout
+$J$, with one-sided derivatives at included endpoints.
+\begin{equation}\label{d-eq:modal}
+ \begin{aligned}
+  \hat u'&=v,\qquad x'=\lambda v,\qquad
+  v'=-\lambda c\,x-2\gamma(\lambda)v,\\
+  c(t)&=m(S(t)),\qquad
+  S(t)=\norm{A^{1/2}u(t)}^2=\int\abs{x(t)}^2\dd\nu,\\
+  \hat u(0)&=\hat u_0,\qquad v(0)=\hat u_1 .
+ \end{aligned}
+\end{equation}
+At $\lambda=0$, $x$ vanishes, $v(t)=\ee^{-2\gamma(0)t}\hat u_1$
+and $\hat u(t)=\hat u_0+\int_0^t v(s)\dd s$.
+
+\begin{theorem}\label{thm:global}
+Let $m\colon[0,\infty)\to[\mu_0,\infty)$ be locally Lipschitz with
+$\mu_0>0$. Let $\gamma\colon[0,\infty)\to[0,\infty)$ be Borel with
+$\gamma(\lambda)\le G(1+\lambda)$. On $[1,\infty)$ let
+$\gamma_*,\varphi$ be continuous, nonnegative and nondecreasing,
+with $\gamma_*\le\gamma$. Put
+\[
+ W=\varphi+\gamma_*,\qquad
+ n(\lambda)=\max_{1\le\mu\le\lambda}\frac{\mu}{1+\gamma_*(\mu)} .
+\]
+Suppose that the Lebesgue--Stieltjes integral satisfies
+\begin{equation}\label{eq:osgood}
+ \int_{(1,\infty)}\frac{\dd W(\lambda)}{n(\lambda)}=\infty .
+\end{equation}
+For all $(u_0,u_1)\in\mathcal D$ such that
+\[
+ \int_{\{\lambda\ge1\}}\lambda\,\ee^{\varphi(\lambda)}
+  \bigl(\lambda^2\abs{\hat u_0}^2+\abs{\hat u_1}^2\bigr)\dd\nu<\infty ,
+\]
+equation \eqref{eq:main} has a unique spectral solution on $[0,\infty)$.
+
+If in addition the spectrum of $A$ is contained in $[1,\infty)$ and
+$\gamma_*\ge\gamma_1>0$, one may choose
+$\kappa_1=\kappa_1(\mu_0,G)>0$ so that, for each such solution,
+there exists $C>0$ with the following bound for almost every
+point of $Y$ and all $t\ge0$
+\begin{equation}\label{eq:decay}
+ \abs{x(t)}^2+\abs{v(t)}^2\le C\,\ee^{-\kappa_1\gamma(\lambda)t}
+ \bigl(\abs{x(0)}^2+\abs{v(0)}^2\bigr).
+\end{equation}
+\end{theorem}
+
+\begin{proof}[Deduction of Theorem~\ref{thm:dich}(a)]
+Fix a radius $r>0$ in \eqref{d-eq:classa}. The hypothesis on
+$\lambda^\theta/(1+\gamma(\lambda))$ makes
+$\lambda/(1+\gamma(\lambda))$ nondecreasing. Thus for $1\le x\le z$,
+\[
+ 0\le\gamma(z)-\gamma(x)
+ \le\frac{1+\gamma(x)}x(z-x)
+ \le (1+\gamma(1))(z-x).
+\]
+In particular $\gamma$ is continuous on $[1,\infty)$, and monotonicity
+on $[0,1]$ gives the required global linear bound. Take
+$\gamma_*=\gamma$ on $[1,\infty)$, so $n(x)=x/(1+\gamma(x))$.
+For the continuous weight in Theorem~\ref{thm:global} take
+\[
+ \psi(x)=r\int_{x-1}^x\varphi(\max\{1,t\})\dd t,\qquad x\ge1 .
+\]
+This difference of continuous primitives is nondecreasing by translation
+of the interval. We have $0\le\psi(x)\le r\varphi(x)$ and
+$\psi(2x)\ge r\varphi(x)$, including when $\varphi(1)=0$.
+The first bound gives the data condition, including any atom at $1$.
+The second gives $W(2x)\ge\min\{r,1\}(\varphi(x)+\gamma(x))$ for
+$W=\psi+\gamma$. Dilation and monotonicity of $\gamma$ now give
+\[
+ \int_2^\infty \frac{(1+\gamma(z))W(z)}{z^2}\dd z
+ \ge \frac{\min\{r,1\}}2\,\mathcal I=\infty .
+\]
+
+Write $x_j=2^j$, $p_j=1/n(x_j)$ and $b_j=p_jW(x_j)$.
+On $(x_j,x_{j+1}]$ for $j\ge1$ the last integral contributes at most
+$b_{j+1}$ since $\int_{x_j}^{x_{j+1}}x^{-2}\dd x=1/x_{j+1}$.
+Hence $\sum b_j=\infty$. The ratio hypothesis gives
+$p_{j+1}\le 2^{\theta-1}p_j$, so
+\[
+ b_{j+1}\le 2^{\theta-1}b_j+
+ p_{j+1}\bigl(W(x_{j+1})-W(x_j)\bigr).
+\]
+Since $2^{\theta-1}<1$, summation shows that the last terms have
+divergent sum. They are lower bounds for the corresponding contributions
+to \eqref{eq:osgood}, proving the claim.
+\end{proof}
+
+\subsection{Local existence and continuation}
+
+Apply the spectral theorem to $A^{1/2}$
+\cite[Theorems~2.3.16 and 2.3.19]{Fackler}. For a real space, first
+complexify. Conjugation commutes with each spectral projection by
+uniqueness of the resolution, so the projections restrict to the real
+space. In either case one can take the disjoint union of the scalar
+spectral models of a maximal orthogonal family of cyclic subspaces.
+For a unit generator $h$, the map $\mathbf1_B\mapsto E(B)h$
+extends from simple functions to an isometry from
+$L^2([0,\infty),\mu_h)$ onto its cyclic subspace. It intertwines
+the projections with multiplication by indicators.
+The orthogonal complement of the closed sum is invariant under every
+projection, hence zero by maximality. The frequency variable on each copy is
+nonnegative, and each pair of data has nonzero components in at most
+countably many copies. A mode initially at rest at zero displacement
+stays there by linear uniqueness for the given coefficient. Hence we can
+restrict all space--time integrations to a countable union of finite
+measure spaces, even if $H$ is nonseparable.
+
+For the rest of this section suppose $\gamma(\lambda)\le G(1+\lambda)$.
+On a compact time interval, abbreviate $\gamma(\lambda)$
+to $\gamma$ and put $e=\abs v^2+c\abs x^2$. We have
+\[
+ S'=2\int\lambda\,\mathrm{Re}(x\bar v)\dd\nu,\qquad
+ \frac{\mathrm d}{\mathrm dt}\int\abs v^2\dd\nu
+   =-c S'-4\int\gamma\abs v^2\dd\nu .
+\]
+Indeed, representatives measurable in the spectral variable and
+continuous in time off a common null set are jointly measurable after
+setting them to zero on that set. First restrict to $\lambda\le N$,
+where the evolution matrices are bounded uniformly in the spectral
+variable and time. The equations
+hold there in $L^2$, by the integrated modal equations and continuity
+in $L^2$. When $N\to\infty$, the discarded parts of the derivatives
+are bounded by a constant times
+$\int_{\lambda>N}(1+\lambda)(\abs x^2+\abs v^2)\dd\nu$.
+These tails vanish uniformly because the trajectory is compact in
+$\mathcal D$ and the tail projections are contractions in the graph
+norm and converge strongly to zero. This proves both differentiation
+formulas with continuous right sides. The same truncation, or the
+integrated equation for $\hat u$, gives $u'=v$ in spectral coordinates
+in the graph norm of $D(A^{1/4})$, since the velocity is continuous in
+that norm. This includes the kernel. Consequently $c=m(S)$ is locally
+Lipschitz. At each time where $c$ is differentiable,
+\begin{equation}\label{eq:eprime}
+ e'=c'\abs x^2-4\gamma\abs v^2 .
+\end{equation}
+
+The equation in this class also holds in
+$V'=D(A^{1/4})'$ with pivot $H$. For duality we use the underlying
+real Hilbert spaces and the norm $\norm{z}_V^2=\norm z^2+\norm{A^{1/4}z}^2$.
+In spectral coordinates the squared dual norm is the integral of the
+squared modulus divided by
+$1+\lambda$. On any compact time interval the bound
+$\gamma(\lambda)\le G(1+\lambda)$ therefore gives continuity of
+$-\lambda cx-2\gamma v$ in $V'$. First integrating on
+$\{\lambda\le N\}$ and then letting $N\to\infty$ yields the velocity
+equation in $V'$. Conversely, for a trajectory in the same graph
+class satisfying the equation in $V'$, the cutoffs give bounded linear
+systems in $L^2$ for the given $c$. Their solutions agree by uniqueness
+with the modewise evolution of the cutoff data. Taking integer cutoffs
+and a countable exhaustion by compact time intervals gives the spectral
+representatives in \eqref{d-eq:modal}.
+
+\begin{lemma}\label{lem:local}
+Under the assumptions on $m$ and $\gamma$ in Theorem~\ref{thm:global},
+each pair of data in $\mathcal D$ has a unique maximal spectral
+solution on $[0,T_*)$ with $T_*>0$. If $T_*<\infty$, then
+$\int_0^{T_*}\abs{S'(t)}\dd t=\infty$.
+\end{lemma}
+\begin{proof}
+\emph{Linear equations.}
+Write $B\ge1$ for an upper bound on
+$\int Q\dd\nu$, where $Q=(1+\lambda)D_0$,
+$D_0=\abs{x(0)}^2+\abs{v(0)}^2$, and put $c_0=m(S(0))$.
+On $[0,T]$ use the closed subset of $C([0,T])$ consisting of the
+functions $c\ge\mu_0$ with $c(0)=c_0$ and Lipschitz constant at most
+$k$. This subset is nonempty and complete in the uniform metric.
+
+For each such $c$, the linear equations for $(\hat u,v)$ with
+$x=\lambda\hat u$ have a unique solution for every mode on this
+interval. The solution depends continuously on the independent parameters
+$(\lambda,\gamma,\hat u_0,\hat u_1)$ and time, as follows by subtracting
+the integral equations and using Gronwall's inequality on bounded
+parameter sets. Composing with the measurable parameters gives jointly
+measurable representatives even when $\gamma(\cdot)$ is merely Borel.
+The function $e$ is absolutely continuous and \eqref{eq:eprime} holds
+almost everywhere. If $T\le1$ and $kT\le\mu_0$, then
+\[
+ e(t)\le e(0)\exp(kt/\mu_0),\qquad
+ \abs{x(t)}^2+\abs{v(t)}^2\le C D_0,\qquad
+ \abs{\hat u(t)}^2\le 2\abs{\hat u_0}^2+2CT^2D_0 ,
+\]
+where $C$ depends only on $m,\mu_0,B$ since $S(0)\le B$. The last estimate uses
+$\hat u(t)=\hat u_0+\int_0^t v(s)\dd s$. Dominated convergence in
+the squared graph norm now gives continuity in $\mathcal D$. The
+differentiation argument above applies to the prescribed coefficient as
+well. Thus $0\le S_c\le CB$ and $\abs{S_c'}\le CB$. Let $L\ge 1$
+be a Lipschitz constant of $m$ on $[0,CB]$. Choosing $k=1+LCB$
+makes $\Psi(c)=m(S_c)$ a self-map.
+
+\emph{A difference estimate.}
+For two prescribed coefficients $c,d$ and the same data, use subscripts
+for the corresponding solutions and $\Delta$ for their difference. Put
+\[
+ F(t)=\int_0^t\abs{c(s)-d(s)}^2\dd s,\qquad
+ N(t)=\frac{\abs{\Delta v(t)}^2+c(t)\abs{\Delta x(t)}^2}{1+\lambda} .
+\]
+The extra force in the velocity equation is $-\lambda(c-d)x_d$.
+Young's inequality gives, almost everywhere in time,
+\[
+ N'\le (k/\mu_0+1)N+\frac{\lambda^2\abs{x_d}^2}{1+\lambda}F'
+ \le (k/\mu_0+1)N+CQF' .
+\]
+As $N(0)=0$ and $(k/\mu_0+1)T\le2$, we have $N(t)\le C_1QF(t)$.
+Since
+$\mu_0(\abs{x_c}^2-\abs{x_d}^2)^2\le4CQN$,
+taking square roots before integration yields
+\[
+ \abs{S_c(t)-S_d(t)}
+ \le C_2\left(\int Q\dd\nu\right)\sqrt{F(t)}
+ \le C_2 B\sqrt{T}\,\norm{c-d}_\infty .
+\]
+The constants are independent of $k,T$ under the two restrictions.
+Decreasing $T>0$ until $LC_2B\sqrt T<1$ gives a contraction in the
+uniform metric. The fixed point provides a spectral solution on an
+interval of length depending only on $m,\mu_0,B$.
+
+\emph{Uniqueness and continuation.}
+For two solutions on any common compact interval $[0,b]$ the
+coefficients are Lipschitz. The same estimate applies with constants
+depending also on $b$ and the Lipschitz constants of the two coefficients.
+Indeed, \eqref{eq:eprime} gives a common bound $C D_0$ by retaining the
+factor $\exp(kb/\mu_0)$ with $k$ a common Lipschitz bound.
+As $m$ is Lipschitz on the compact range of both strains,
+$F'=\abs{m(S_c)-m(S_d)}^2\le C F$. Thus $F=0$, and linear uniqueness
+identifies both $\hat u$ and $v$ outside one null set for all
+times in the interval, including on the kernel of $A$.
+
+Take $T_*$ to be the supremum of the right endpoints attained by
+solutions starting at zero. A countable cofinal family of these
+intervals gives a solution on $[0,T_*)$ by uniqueness, since the union
+of the exceptional sets on pairwise overlaps is null.
+If $T_*<\infty$ and $\int_0^{T_*}\abs{S'}<\infty$,
+then $S$ is bounded and $\abs{c'}\le C\abs{S'}$ almost everywhere.
+Integrating \eqref{eq:eprime} gives
+$e(t)\le e(0)\exp(\mu_0^{-1}\int_0^t\abs{c'})\le C e(0)$.
+Hence the same bound $B$ in the existence argument, enlarged by a
+fixed factor, works at every restart time $t<T_*$. Also
+$\norm{u(t)}\le\norm{u_0}+T_*\sup_{s<T_*}\norm{u'(s)}<\infty$.
+Restarting closer to $T_*$ than the uniform existence time and using
+uniqueness on the overlap contradicts maximality.
+\end{proof}
+
+\subsection{Proof of Theorem~\ref{thm:global}}
+
+Consider the solution of Lemma~\ref{lem:local}. By the differentiation
+formulas above and the chain rule,
+$\mathcal E(t)=\norm{u'(t)}^2+\int_0^{S(t)}m(s)\dd s$ satisfies
+\begin{equation}\label{eq:energy}
+ \mathcal E'(t)=-4\int\gamma\abs v^2\dd\nu\le0 .
+\end{equation}
+One may extend $m$ constantly to negative arguments when differentiating
+its primitive at zero. Hence $S\le\mathcal E(0)/\mu_0$, $c$ is bounded
+and $\int e\dd\nu\le C$. Here constants $C$ may depend on the profiles
+and data, and are independent of time and the maximal lifetime.
+Fix a Lipschitz constant $L\ge1$ of $m$ on $[0,\mathcal E(0)/\mu_0]$.
+The function
+\[
+ y(t)=L\int_0^t\abs{S'(s)}\dd s
+ \quad\text{satisfies}\quad
+ \abs{c'}\le y'\le2L\int\lambda\abs x\abs v\dd\nu
+       \le\frac L{\sqrt{\mu_0}}\int\lambda e\dd\nu
+\]
+almost everywhere, with the upper bounds for $y'$ holding everywhere.
+
+\emph{Step 1. A single frequency.}
+For $\lambda\ge1$ put $X=(\gamma/\lambda)\mathrm{Re}(x\bar v)$
+and $G_1=2G$, so $0\le\gamma/\lambda\le G_1$.
+By \eqref{d-eq:modal},
+\begin{equation}\label{eq:xv}
+ X'=\gamma\abs v^2-\gamma c\abs x^2
+        -\frac{2\gamma^2}\lambda\mathrm{Re}(x\bar v).
+\end{equation}
+The last term is at most
+$\tfrac12\gamma c\abs x^2+(2G_1^2/\mu_0)\gamma\abs v^2$.
+Rearranging gives the bound
+\[
+ \gamma e\le R_1\gamma\abs v^2-2X',
+ \qquad R_1=3+4G_1^2/\mu_0 .
+\]
+Choose $\kappa\in(0,1]$ with
+$\kappa G_1\le\tfrac12\sqrt{\mu_0}$ and $\kappa R_1\le4$.
+For example, $\min\{1,\sqrt{\mu_0}/(2+2G_1),4/R_1\}$
+depends only on $\mu_0$ and $G$.
+Since $2\abs x\abs v\le e/\sqrt{\mu_0}$, the modified energy
+$\mathcal F=e+2\kappa X$ lies between $e/2$ and $3e/2$.
+Almost everywhere, by \eqref{eq:eprime},
+\[
+ \mathcal F'\le\frac{y'}{\mu_0}e
+   -(4-\kappa R_1)\gamma\abs v^2-\kappa\gamma e
+ \le\left(\frac{2}{\mu_0}y'-\frac{2\kappa}{3}\gamma\right)\mathcal F .
+\]
+Local absolute continuity gives, with $C_1=2/\mu_0$ and $\kappa_1=2\kappa/3$,
+\begin{equation}\label{eq:onefreq}
+ e(t)\le 3e(0)\exp\bigl(C_1 y(t)-\kappa_1\gamma(\lambda)t\bigr)
+ \qquad(\lambda\ge1).
+\end{equation}
+
+Equivalently one can use a right upper bound at each fixed time $t$.
+In $\mathcal F(s)$ alone replace $c(s)$ by $c(t)+y(s)-y(t)$ for
+$s\ge t$, keeping the true trajectory $x,v$. This gives an upper
+support with equality at $t$ and coefficient derivative $y'(t)$ there.
+The same cancellation gives the differential inequality at $t$ for
+the support. Applying the integrating factor to $\mathcal F$ then
+gives a continuous function with nonpositive upper right derivative.
+
+\emph{Step 2. Dissipation of the full modal energy.}
+Write $D(t)=\int_{\{\lambda\ge1\}}\gamma e\dd\nu$.
+Integrate the bound for $\gamma e$ in Step 1 over this same set
+and $[0,b]$ for $b<T_*$. The integrands, including $X'$, are
+bounded in absolute value by a constant times the graph density
+$(1+\lambda)(\abs x^2+\abs v^2)$, integrable on every such product.
+By \eqref{eq:energy},
+\[
+ \int_0^b D(t)\dd t
+ \le \tfrac14R_1\mathcal E(0)
+    +2\int_{\{\lambda\ge1\}}\bigl(\abs{X(b)}+\abs{X(0)}\bigr)\dd\nu
+ \le C ,
+\]
+because $\abs X\le G_1 e/(2\sqrt{\mu_0})$.
+Thus $\int_0^{T_*}D(t)\dd t\le C$ even when $T_*=\infty$.
+
+\emph{Step 3. Controlling the variation.}
+We use a partition argument to allow $W$ to be constant on intervals.
+For $1\le x\le z\le 2x$ we have $n(x)\le n(z)\le 2n(x)$.
+Indeed, for $x\le u\le z$,
+$u/(1+\gamma_*(u))\le 2x/(1+\gamma_*(x))$.
+Consequently the Stieltjes integral over $(2^i,2^{i+1}]$ lies between
+\[
+ \frac{W(2^{i+1})-W(2^i)}{n(2^{i+1})}
+ \quad\text{and}\quad
+ 2\,\frac{W(2^{i+1})-W(2^i)}{n(2^{i+1})}.
+\]
+In particular, \eqref{eq:osgood} is equivalent to unboundedness of the sums
+$\sum_{i<N}(W(p_{i+1})-W(p_i))/n(p_{i+1})$ over finite partitions
+$1=p_0\le\dots\le p_N$. Each such sum is bounded above by the integral
+because $1/n$ is nonincreasing.
+
+Suppose $T_*<\infty$. Set $a=T_*/2$, $k=\min\{1,\kappa_1a\}$ and
+$z(p)=k(W(p)-W(1))/C_1$. For every $t\in[a,T_*)$ and $p\ge1$ such that
+$y(t)\le z(p)$, split the integral of $\lambda e$ at $1$ and $p$.
+The part below $1$ is bounded by $C$. On $[1,p]$ use
+$\lambda\le n(p)(1+\gamma(\lambda))$ to bound the contribution by
+$n(p)(C+D(t))$. For $\lambda>p$,
+\[
+ C_1y(t)\le kW(p)\le kW(\lambda)\le
+ \varphi(\lambda)+\kappa_1a\gamma(\lambda).
+\]
+By \eqref{eq:onefreq} the last part is at most
+$3\int_{\{\lambda\ge1\}}\lambda e(0)\exp(\varphi)\dd\nu$.
+As $n(p)\ge n(1)>0$, we have proved
+\begin{equation}\label{eq:yode}
+ y(t)\le z(p)\quad\Longrightarrow\quad
+ y'(t)\le n(p)g(t),\qquad g(t)=C(1+D(t)).
+\end{equation}
+
+If $y$ were unbounded, fix any partition as above and put
+$z_i=z(p_i)$. Let $t_i$ be the first time in $[a,T_*)$ at which $y$
+reaches $\max\{y(a),z_i\}$. Continuity and monotonicity of $y$ give
+$a=t_0\le\dots\le t_N<T_*$. If $t_i<t_{i+1}$, then $y\le z_{i+1}$
+on $[t_i,t_{i+1}]$, so \eqref{eq:yode} gives
+$(y(t_{i+1})-y(t_i))/n(p_{i+1})\le\int_{t_i}^{t_{i+1}}g$.
+This inequality also holds for coincident times.
+Since $z_i=y(t_i)-y(a)+\min\{y(a),z_i\}$, summing yields
+\[
+ \frac{k}{C_1}\sum_{i<N}\frac{W(p_{i+1})-W(p_i)}{n(p_{i+1})}
+ \le \frac{y(a)}{n(1)}+\int_a^{T_*}g(t)\dd t<\infty,
+\]
+uniformly in the partition. This contradicts \eqref{eq:osgood}.
+Thus $y$ is bounded, contrary to Lemma~\ref{lem:local}, since $L\ge1$.
+This proves global existence.
+
+\emph{Step 4. Uniform decay.}
+Suppose now that $\sigma(A)\subset[1,\infty)$ and
+$\gamma_*\ge\gamma_1>0$. The spectral projection $\mathsf E([0,1))$
+vanishes. Both data therefore vanish almost everywhere on
+$\{\lambda<1\}$, and uniqueness for the linear modal equations keeps
+these modes zero for all time. We can restrict the estimates to
+$\lambda\ge1$. Use $a=1$ and $k=\min\{1,\kappa_1\}$ in the
+preceding argument. On $[1,p]$ the
+bound $1+\gamma\le(1+\gamma_1^{-1})\gamma$ gives a contribution at most
+$C n(p) D(t)$. For $\lambda>p$ we retain the factor
+$\exp(-\kappa_1\gamma(\lambda)(t-1))\le\exp(-\kappa_1\gamma_1(t-1))$.
+Thus \eqref{eq:yode} holds with
+$g(t)=C(D(t)+\exp(-\kappa_1\gamma_1(t-1)))$, whose integral over
+$[1,\infty)$ is finite by Step 2. The same partition estimate bounds $y$
+on $[1,\infty)$. Since $c$ is bounded above and below by positive
+constants, \eqref{eq:onefreq} now implies \eqref{eq:decay}. \qed
+
+\begin{corollary}\label{cor:decay}
+Let $m$ be as in Theorem~\ref{thm:global}. Suppose that the
+spectrum of $A$ lies in $[1,\infty)$, $\delta>0$ and
+$\tfrac14\le\sigma\le\tfrac12$. For all data in $\mathcal D$
+the solution of
+\[
+ u''+2\delta A^\sigma u'+m(\norm{A^{1/2}u}^2)Au=0
+\]
+exists for all $t\ge0$ and satisfies \eqref{eq:decay} with
+$\gamma(\lambda)=\delta\lambda^{2\sigma}$. In particular,
+$u(t),u'(t)\in D(A^q)$ for every real $q$ and every $t>0$.
+\end{corollary}
+\begin{proof}
+Apply Theorem~\ref{thm:global} with $\varphi=0$ and the minorant
+$\gamma_*(\lambda)=\delta\sqrt\lambda\ge\delta$ on $[1,\infty)$.
+The integral diverges by \eqref{eq:power-osgood}. For fixed $t>0$
+and $q\in\RR$, $\lambda^{4q}\exp(-\kappa_1\delta t\lambda^{2\sigma})$
+is bounded on $[1,\infty)$ because $2\sigma>0$. Multiply
+\eqref{eq:decay} by $\lambda^{4q}$ and integrate, using
+$\abs{\hat u(t)}\le\abs{x(t)}$ on this spectral support.
+\end{proof}

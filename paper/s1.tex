@@ -1,0 +1,677 @@
+\section{Results and proof strategy}\label{sec:intro}\label{sec:results}
+
+\subsection{The equation and the integral test}
+In Kirchhoff's model the tension of the entire string responds to its
+elongation \cite[Lecture~XXIX, \S7, (23)]{K}. The total energy bounds
+the wave speed but allows energy to move to high frequencies.
+We ask how the decay of the initial Fourier coefficients and the
+damping at those frequencies jointly constrain this transfer.
+We first give the integral criterion. We then identify its consequences
+for power damping, constant friction and quasi-analyticity.
+
+Let $A$ be a nonnegative self-adjoint operator on a Hilbert space $H$.
+We consider the unforced equation
+\begin{equation}\label{eq:main}
+ u''+2\gamma(A^{1/2})u'+m\bigl(\norm{A^{1/2}u}^2\bigr)Au=0,\qquad
+ (u(0),u'(0))=(u_0,u_1).
+\end{equation}
+Here $m:[0,\infty)\to[\mu_0,\infty)$ is locally Lipschitz,
+$\mu_0>0$ and $\gamma:[0,\infty)\to[0,\infty)$ is Borel.
+The frequency $\lambda$ is the spectral variable of $A^{1/2}$.
+Write $\mathsf E$ for its projection-valued measure and
+$\mu_z(B)=\norm{\mathsf E(B)z}^2$. All power domains carry graph
+norms. By a solution we mean a spectral solution in the sense of
+Section~\ref{sec:global}. In particular, with
+$\mathcal D=D(A^{3/4})\times D(A^{1/4})$, the pair $(u,u')$ is
+continuous into $\mathcal D$ and satisfies the modal equations,
+including the displacement equation at frequency zero.
+At $t=0$ derivatives are taken from the right.
+
+For the \emph{classical string}, $m(s)=1+s$ and $A=-\partial_{xx}$
+is the Dirichlet Laplacian in real $L^2(0,\pi)$.
+The basis $e_n(x)=\sqrt{2/\pi}\sin(nx)$ gives the frequencies $n\ge1$
+and coefficients $\hat f(n)=\int_0^\pi f(x)e_n(x)\dd x$.
+With $\gamma=0$ the problem is
+\begin{equation}\label{eq:string}
+ \begin{aligned}
+ u_{tt}-\Bigl(1+\int_0^\pi u_x(t,x)^2\dd x\Bigr)u_{xx}&=0,
+ & u(t,0)=u(t,\pi)&=0,\\
+ u(0,x)&=u_0(x),&u_t(0,x)&=u_1(x).
+ \end{aligned}
+\end{equation}
+The doubled energy $\norm{u'}^2+\norm{A^{1/2}u}^2+
+\frac12\norm{A^{1/2}u}^4$ is conserved for \eqref{eq:string}
+and nonincreasing with damping.
+In this paper \emph{blow-up} means that at some $0<T<\infty$ we have
+\begin{equation}\label{eq:blow}
+ \lim_{t\uparrow T}\bigl(\norm{A^{1/2+q}u(t)}^2
+       +\norm{A^q u'(t)}^2\bigr)=+\infty
+ \qquad\text{for every }q>0 .
+\end{equation}
+We ask separately whether $(u,u')$ has a strong limit in the
+energy space $D(A^{1/2})\times H$.
+
+Throughout, $\varphi:[1,\infty)\to[0,\infty)$ is nondecreasing.
+We allow bounded weights, flat intervals and jumps of arbitrary size.
+Set
+\begin{equation}\label{eq:dini}
+ \mathcal I=\int_1^\infty
+ \frac{(1+\gamma(\lambda))(\varphi(\lambda)+\gamma(\lambda))}
+      {\lambda^2}\dd\lambda,\qquad
+ J(\varphi)=\int_1^\infty\frac{\varphi(\lambda)}{\lambda^2}\dd\lambda .
+\end{equation}
+Both integrals take values in $[0,\infty]$.
+
+\begin{theorem}[Integral criterion]\label{thm:dich}
+Suppose that $\gamma$ is nondecreasing on $[0,\infty)$ and that
+$\lambda^\theta/(1+\gamma(\lambda))$ is nondecreasing on
+$[1,\infty)$ for some $\theta<1$.
+\begin{steps}{\alph{enumi}}
+\item If $\mathcal I=\infty$, then for every $A$ and $m$ as above,
+all data $(u_0,u_1)\in\mathcal D$ satisfying
+\begin{equation}\label{d-eq:classa}
+ \int_{[1,\infty)}\ee^{r\varphi(\lambda)}
+ \bigl(\lambda^3\dd\mu_{u_0}(\lambda)+\lambda\dd\mu_{u_1}(\lambda)\bigr)
+ <\infty
+ \qquad\text{for some }r>0
+\end{equation}
+give a unique global solution of \eqref{eq:main}.
+\item If $\mathcal I<\infty$, the classical string with this $\gamma$
+admits, for some $0<T<\infty$, a real solution
+$u\in C^\infty([0,T)\times[0,\pi])$ whose initial pair satisfies
+\begin{equation}\label{eq:data}
+ \sum_{n\ge1}\ee^{\Theta\varphi(n)}\,n^q
+   \bigl(\abs{\hat u_0(n)}^2+\abs{\hat u_1(n)}^2\bigr)<\infty
+ \qquad\text{for all }\Theta,q>0 .
+\end{equation}
+This solution satisfies \eqref{eq:blow}, and $(u,u')$ has no strong
+limit in the energy space as $t\uparrow T$.
+Given any $\tau,\eta>0$, we may require $T<\tau$ and a total
+decrease of the doubled energy less than $\eta$.
+\end{steps}
+\end{theorem}
+
+The ratio hypothesis says that $1+\gamma(b\lambda)\le
+b^\theta(1+\gamma(\lambda))$ for $b,\lambda\ge1$.
+It implies continuity of $\gamma$ on $[1,\infty)$.
+Theorem~\ref{thm:global} in Section~\ref{sec:global} gives a more
+general sufficient condition for part~(a) using a lower bound on the
+damping. Part~(b) gives \emph{one} pair, time and solution for
+all the exponents in \eqref{eq:data} and \eqref{eq:blow}.
+By local uniqueness (Lemma~\ref{lem:local}) this rules out a
+global spectral solution with the same data. We make no claim about
+continuation in a weaker class.
+
+\subsection{The undamped string}
+For $\gamma=0$ we have $\mathcal I=J(\varphi)$. It is useful to
+spell out the two assertions in Fourier coordinates.
+
+\begin{theorem}\label{thm:main}
+For the Dirichlet problem \eqref{eq:string} the assertions are as follows.
+\begin{steps}{\alph{enumi}}
+\item \textup{(Known global direction.)}
+If $J(\varphi)=\infty$, all real initial pairs in $L^2(0,\pi)^2$ with
+\begin{equation}\label{eq:classa}
+ \sum_{n\ge1}\ee^{r\varphi(n)}\,n
+   \bigl(n^2\abs{\hat u_0(n)}^2+\abs{\hat u_1(n)}^2\bigr)<\infty
+ \qquad\text{for some }r>0
+\end{equation}
+give global solutions in
+$C^0([0,\infty);D(A^{3/4}))\cap C^1([0,\infty);D(A^{1/4}))$.
+The equation holds in the dual of $D(A^{1/4})$ with pivot $L^2$.
+\item \textup{(Converse.)}
+If $J(\varphi)<\infty$, a single real pair satisfying
+\eqref{eq:data} gives a real solution
+$u\in C^\infty([0,T)\times[0,\pi])$ for some $0<T<\infty$
+with the blow-up property \eqref{eq:blow}.
+The pair $(u,u_t)$ has no strong limit in $D(A^{1/2})\times L^2$
+as $t\uparrow T$.
+\end{steps}
+\end{theorem}
+
+\paragraph{The global direction.}
+Bernstein treated string data with analytic odd periodic extensions
+\cite{Bernstein}.
+Poho\v{z}aev studied an abstract problem and Dirichlet problems
+\cite{Pohozaev}, and Nishihara obtained global existence beyond
+analyticity \cite[Theorem~3, (46) and Remark~3]{N}.
+Part~(a) follows from Ghisi and Gobbino
+\cite[Theorem~2.1 and its proof]{GG}.
+For the order of the time regularities see also
+\cite[Definition~2.4 and Theorem~B(1)]{GGagain}.
+Their squared norm at index $\alpha$ has the polynomial factor
+$n^{4\alpha}$, which gives precisely \eqref{eq:classa} at indices
+$3/4$ and $1/4$.
+
+We give the weight reduction, including $\varphi(1)=0$.
+Extend $\varphi$ by zero to the left of $1$, calling the extension $b$.
+Take $\rho\in C_c^\infty(0,1)$ nonnegative with integral one and set
+\[
+ g(x)=\frac{x}{1+x}+\int_0^1\rho(s)b(x-s)\dd s\qquad (x\ge0).
+\]
+The convolution is smooth and nondecreasing since $b$ is locally
+bounded and nondecreasing. Thus $g(0)=0$ and $g$ is strictly increasing.
+For $x\ge1$ we have $g(x)\le1+\varphi(x)$, while for $x\ge2$ we have
+$g(x)\ge\varphi(x/2)$. It follows that
+\[
+ J(g)\ge\tfrac12 J(\varphi),\qquad
+ \ee^{rg(n)}\le\ee^r\ee^{r\varphi(n)}.
+\]
+Apply the cited theorem with $g$ and the same radius $r$, using the
+smooth law $m(s)=1+s\ge1$.
+
+The stronger requirement with $n^3$ on \emph{both} components
+can exclude data even if one allows a smaller radius. For instance,
+let $N_1=2$, $N_{j+1}=\lceil\ee^{N_j}\rceil$ and take $\varphi=\log N_1$
+on $[1,N_1]$ and $\varphi=\log N_{j+1}$ on $(N_j,N_{j+1}]$.
+Each of the latter intervals contributes at least $1-N_j/N_{j+1}$
+to $J(\varphi)$, so $J(\varphi)=\infty$.
+Set $u_0=0$ and take the only nonzero velocity coefficients to be
+$\hat u_1(N_j)=N_j^{-3/2}$. Then \eqref{eq:classa} at $r=1$
+is $\sum_j N_j^{-1}<\infty$, whereas the stronger sum contains
+$N_j^r$ for each $j$ and every $r>0$.
+
+For $p\in\RR$ take $\varphi(x)=x/(\log x\,(\log\log x)^p)$
+for $x\ge b_p=\exp(\exp(\max\{1,p\}))$ and extend it by a constant
+below $b_p$. On the tail its logarithmic derivative with respect to
+$\log x$ is $1-(1+p/\log\log x)/\log x\ge 1-2/\ee>0$.
+With $y=\log\log x$ the tail integral is
+$\int_{\max\{1,p\}}^\infty y^{-p}\dd y$.
+Thus $p\le1$ gives global existence for all data in \eqref{eq:classa},
+while each $p>1$ gives a blow-up example satisfying \eqref{eq:data}.
+
+\subsection{Power damping and constant friction}
+Write $D(A^\infty)=\bigcap_{q\ge0}D(A^q)$. We call a pair of data
+\emph{spectrally smooth} if both components belong to $D(A^\infty)$.
+For $\delta>0$ set $\gamma(\lambda)=\delta\lambda^{2\sigma}$, with
+$\gamma\equiv\delta$ for $\sigma=0$. Thus the damping term in
+\eqref{eq:main} is $2\delta A^\sigma u'$.
+
+\begin{corollary}[Power threshold]\label{cor:thr}
+For $0\le\sigma\le1/2$ the classical string with this damping has
+global solutions for all spectrally smooth data if and only if
+$\sigma\ge1/4$. For $1/4\le\sigma\le1/2$ there is a unique global
+solution of \eqref{eq:main} for every $A$ and $m$ as above and all
+data in $\mathcal D$.
+\end{corollary}
+
+The endpoint $\sigma=1/2$ lies outside the ratio hypothesis of
+Theorem~\ref{thm:dich}. The lower bound $\gamma(\lambda)\ge
+\delta\sqrt{\lambda}$ for $\lambda\ge1$ suffices in
+Theorem~\ref{thm:global}. When $A\ge I$, Corollary~\ref{cor:decay}
+also addresses decay at each frequency.
+
+For $s\ge1$ put $G^s=\bigcup_{r>0}D(\ee^{rA^{1/(2s)}})$.
+On the string this is precisely the requirement
+$\sum_{n\ge1}\ee^{2rn^{1/s}}\abs{\hat f(n)}^2<\infty$ for some $r>0$,
+or Gevrey regularity of order $s$ of the odd $2\pi$-periodic extension
+\cite[\S8, (8.7)]{X2}. For $0\le\sigma<1/4$ write
+$s_c=s_c(\sigma)=1/(1-2\sigma)$.
+
+\begin{corollary}[Gevrey threshold]\label{cor:gevrey}
+Let $\delta>0$ and $0\le\sigma<1/4$. Then
+$\mathcal I=\infty$ if and only if
+$\int_1^\infty\varphi(\lambda)\lambda^{2\sigma-2}\dd\lambda=\infty$.
+For every $A$ and $m$ as above all data in $G^{s_c}\times G^{s_c}$
+give global solutions of \eqref{eq:main}. For the classical string
+one real pair, both components in
+$\bigcap_{s>s_c}\bigcap_{r>0}D(\ee^{rA^{1/(2s)}})$,
+gives a smooth solution satisfying \eqref{eq:blow} with no strong
+limit of $(u,u')$ in the energy space.
+\end{corollary}
+
+\paragraph{Constant friction.}
+Ghisi and Gobbino \cite[\S7, Open problem~1]{GGs} ask whether
+$\varepsilon u''+u'+m(\norm{A^{1/2}u}^2)Au=0$ has a global solution
+for every $\varepsilon>0$. They assume a separable real Hilbert
+space, $m\in C^\infty$ with $m\ge1$ and spectrally smooth data.
+The question does not specify a separate solution class. We use
+the one in \cite[Theorem~5.1, (4.3)]{GGs}, namely
+\begin{equation}\label{d-eq:friction}
+ C^2([0,\infty);H)\cap C^1([0,\infty);D(A^{1/2}))
+    \cap C^0([0,\infty);D(A)).
+\end{equation}
+For each fixed pair of these data that theorem gives a unique global
+solution in this class for all sufficiently small $\varepsilon>0$.
+
+\begin{corollary}[Constant friction]\label{cor:open}
+For each $\varepsilon>0$ there is a real pair, depending on
+$\varepsilon$, with both components in
+$\bigcap_{s>1}\bigcap_{r>0}D(\ee^{rA^{1/(2s)}})$, for which
+\[
+ \varepsilon u''+u'+(1+\norm{A^{1/2}u}^2)Au=0,\qquad
+ A=-\partial_{xx}\quad\text{on }(0,\pi)
+\]
+with Dirichlet conditions has a smooth solution satisfying
+\eqref{eq:blow}. The pair $(u,u')$ has no strong limit in the
+energy space. There is no global solution in \eqref{d-eq:friction}
+for these data.
+\end{corollary}
+
+Section~\ref{sec:powers} derives these three corollaries and considers
+two logarithmic examples. With appropriate low-frequency extensions,
+$\gamma(\lambda)=\sqrt\lambda/(1+\log\lambda)^p$ and $\varphi=0$
+give divergence precisely for $p\le1/2$. For the powers in
+Corollary~\ref{cor:gevrey}, the weight
+$\lambda^{1-2\sigma}/(b+\log\lambda)^p$ with $b=\max\{4,2p\}$
+gives divergence precisely for $p\le1$.
+
+\subsection{Undamped Gevrey and Denjoy--Carleman classes}
+Return to \eqref{eq:string}. For $s=1$ a decrease of radius absorbs
+the powers of $n$ in \eqref{eq:classa} with $\varphi(\lambda)=\lambda$,
+so analytic data in the above sense give global solutions.
+
+\begin{corollary}[Known Gevrey cases {\cite[Theorem~1]{X2}}]\label{cor:G}
+\textup{(G1)} For every $s>1$ there are data in $G^s\times G^s$
+whose smooth solution satisfies \eqref{eq:blow} at a finite positive time.
+\textup{(G2)} A single pair in $\bigcap_{s>1}(G^s\times G^s)$
+has this property.
+\end{corollary}
+
+In fact one pair works for every $s>1$ at every radius $r>0$
+\cite[(1.4)]{X2}. We include these cases as checks on the argument.
+
+For Denjoy--Carleman classes fix $M_0=1$, $M_k>0$ with
+$M_k^2\le M_{k-1}M_{k+1}$ for $k\ge1$ and $M_k^{1/k}\to\infty$.
+A function $f:[0,\pi]\to\RR$ belongs to the Roumieu class
+$\mathcal E\{M\}$ if it has a smooth odd $2\pi$-periodic extension
+$\tilde f$ and there are $B,C>0$ such that
+\[
+ \sup_{x\in\RR}\abs{\tilde f^{(k)}(x)}\le CB^kM_k\qquad(k\ge0).
+\]
+The Beurling class $\mathcal E(M)$ requires this bound for every $B>0$
+with some $C=C(f,B)>0$ independent of $k$.
+The class $\mathcal E\{M\}$ is \emph{quasi-analytic} if simultaneous
+vanishing of all derivatives of $\tilde f$ at one point, including
+the derivative of order zero, forces $f=0$. For this odd periodic
+subspace the criterion is again $\sum_{k\ge1}M_{k-1}/M_k=\infty$.
+Section~\ref{sec:data} gives the reduction to the full-line criterion
+\cite[Theorems~19.10 and~19.11]{R}.
+
+\begin{corollary}[Denjoy--Carleman consequence of Theorem~\ref{thm:main}]\label{cor:DC}
+If $\mathcal E\{M\}$ is quasi-analytic, every initial pair in
+$\mathcal E\{M\}\times\mathcal E\{M\}$ gives a global solution of
+\eqref{eq:string}. Otherwise there is one pair in
+$\mathcal E(M)\times\mathcal E(M)$ with a smooth real solution on
+$[0,T)\times[0,\pi]$, $0<T<\infty$, satisfying \eqref{eq:blow}.
+The pair $(u,u_t)$ has no strong limit in $D(A^{1/2})\times L^2$
+as $t\uparrow T$.
+\end{corollary}
+
+The deduction from Theorem~\ref{thm:main}(b) uses a single weight
+that dominates all integer dilates of the associated function up to
+additive constants. Section~\ref{sec:data} treats those constants
+uniformly in the derivative order.
+
+For bounded $\gamma$ satisfying the hypotheses of Theorem~\ref{thm:dich},
+$\mathcal I=\infty$ if and only if $J(\varphi)=\infty$.
+Section~\ref{sec:data} also explains how the same argument applies
+to such damping, including constant friction.
+
+\subsection{Operators and domains}
+We next fix $m(s)=1+s$ and take $H$ real. The equation is
+\begin{equation}\label{eq:abstract}
+ u''+2\gamma(A^{1/2})u'+\bigl(1+\norm{A^{1/2}u}^2\bigr)Au=0,\qquad
+ (u(0),u'(0))=(u_0,u_1).
+\end{equation}
+We call the spectrum of $A^{1/2}$ \emph{relatively dense at high
+frequencies} if there are $C_0,\lambda_0>0$ such that
+\[
+ [\lambda-C_0,\lambda+C_0]\cap\operatorname{spec}(A^{1/2})
+ \ne\varnothing\qquad(\lambda\ge\lambda_0).
+\]
+This allows purely continuous spectrum.
+
+\begin{theorem}[Relatively dense spectra]\label{thm:ops}\label{thm:opsd}
+Suppose that the spectrum of $A^{1/2}$ is relatively dense at high
+frequencies, $\gamma$ and $\varphi$ satisfy the assumptions of
+Theorem~\ref{thm:dich} and $\mathcal I<\infty$. There are
+$u_0,u_1\in\mathsf E([1,\infty))H$, a time $0<T<\infty$ and a solution
+$u\in\bigcap_{q\ge0}C^\infty([0,T);D(A^q))$ of \eqref{eq:abstract}
+such that
+\begin{equation}\label{eq:dataops}
+ \int_{[1,\infty)}\ee^{\Theta\varphi(\lambda)}\lambda^q
+   \bigl(\dd\mu_{u_0}(\lambda)+\dd\mu_{u_1}(\lambda)\bigr)<\infty
+ \qquad\text{for all }\Theta,q>0 .
+\end{equation}
+The same solution satisfies \eqref{eq:blow} and $(u,u')$ has no
+strong limit in $D(A^{1/2})\times H$ as $t\uparrow T$.
+The total decrease of the doubled energy can be made less than
+any prescribed $\eta>0$.
+\end{theorem}
+
+In particular this includes the undamped problem for every weight
+with $J(\varphi)<\infty$. Conversely, \eqref{eq:dataops} with
+$\Theta=1$ and $q=3,1$ implies \eqref{d-eq:classa}. If the
+integral diverges, Theorem~\ref{thm:dich}(a) and uniqueness
+therefore rule out such a solution. This direction needs no
+density assumption.
+
+\begin{corollary}[Laplacians on open sets and manifolds]\label{cor:domains}
+Let $\Omega$ be a nonempty open subset of $\RR^d$, $d\ge1$, or a
+nonempty smooth Riemannian manifold without boundary of fixed
+finite dimension $d\ge1$. We take manifolds to be Hausdorff and
+second countable. Write $\dd V$ for volume. Let $A$ be the nonnegative
+self-adjoint operator in $H=L^2(\Omega;\RR)$ associated with the form
+$\int_\Omega\abs{\nabla z}^2\dd V$ on either $H^1_0(\Omega)$ or
+$H^1(\Omega)$. These are the Dirichlet and variational Neumann
+realizations, respectively. The same convention applies on
+incomplete manifolds.
+
+For each such $A$ and each $\gamma,\varphi$ as in
+Theorem~\ref{thm:ops} with $\mathcal I<\infty$, there are real data
+in $\mathsf E([1,\infty))H$ satisfying \eqref{eq:dataops} for which
+\[
+ u_{tt}+2\gamma(A^{1/2})u_t-
+ \Bigl(1+\int_\Omega\abs{\nabla u}^2\dd V\Bigr)\Delta u=0
+\]
+has a solution in
+$C^\infty([0,T)\times\Omega)\cap
+ \bigcap_{q\ge0}C^\infty([0,T);D(A^q))$
+for some $0<T<\infty$. It satisfies \eqref{eq:blow}, and
+$(u,u_t)$ has no strong limit in $D(A^{1/2})\times L^2(\Omega)$
+as $t\uparrow T$. On a bounded Euclidean domain with smooth boundary
+the solution is smooth on $[0,T)\times\overline\Omega$.
+
+In particular, for $\gamma(\lambda)=\delta\lambda^{2\sigma}$,
+$0\le\sigma<1/4$ and $\delta\ge0$, including zero damping,
+one pair for each realization and damping can be chosen with both
+components in
+$\bigcap_{s>1/(1-2\sigma)}\bigcap_{r>0}D(\ee^{rA^{1/(2s)}})$.
+When $\delta=0$ one can take all $s>1$ and $r>0$ simultaneously.
+\end{corollary}
+
+For the undamped Dirichlet problem on smooth bounded Euclidean
+domains, Theorem~D of \cite{Xv2} gives blow-up from data in
+$\bigcap_{k\ge0}D(A^k)$. Its abstract counterpart
+\cite[Theorem~5]{Xv2} assumes an orthonormal eigenfamily whose
+positive frequencies are relatively dense. Section~\ref{sec:domains}
+adapts the interior plane-wave test of \cite[\S7]{Xv2} to spectral
+measures. The step from eigenvectors to narrow spectral intervals
+in Section~\ref{sec:clusters} is needed even for $\Omega=\RR^d$.
+
+\subsection{Related work and scope}
+\paragraph{Previously known undamped examples.}
+For $\varphi(\lambda)=\log\lambda$, \eqref{eq:data} asks for all
+polynomial moments. The smooth example of \cite[Theorem~1]{X}
+already gives this case. For
+$\varphi_p(\lambda)=\lambda/\log^p(\ee+\lambda)$, $p>1$,
+one can modify the weight on a bounded initial interval to make it
+nondecreasing. Theorem~1 and Corollary~2 of \cite{X2} give a solution
+with a positive \emph{finite} radius at the prescribed logarithmic
+order $p$ and determine the critical order. They also give a two-sided
+growth estimate for the logarithm of the expression in \eqref{eq:blow}.
+
+To deduce \eqref{eq:data} for a given $p>1$ from that result, fix
+$1<p'<p$ once and take its data for $p'$. For some $r>0$ the
+modal energies $n^2\abs{\hat u_0(n)}^2+\abs{\hat u_1(n)}^2$ are
+summable with weight $\ee^{2r\varphi_{p'}(n)}$. For every $\Theta,q>0$,
+\[
+ \Theta\varphi_p(n)+q\log n=o(\varphi_{p'}(n)).
+\]
+This gives all the required weights on the same pair.
+
+The related paper \cite{XR} studies the rate of blow-up at prescribed
+spectral regularity. Its Theorems~5 and~12 also cover every fixed
+finite depth of iterated logarithms. In particular, for
+$\varphi(x)=x/(\log x\,(\log\log x)^2)$ at large $x$, one may first
+replace the exponent $2$ by any fixed $p'\in(1,2)$ in those theorems
+and then use the same comparison. Theorem~22 of \cite{XR} also gives
+the necessity of $J(\varphi)<\infty$ for a smooth singular string
+with a positive initial radius at an eventually positive nondecreasing
+weight. Our aim here is sufficiency for every nondecreasing weight.
+For example, the increasing Lipschitz weight in
+\cite[Proposition~10]{XR} has finite $J$ but fails the quadratic
+phase test there. Theorem~\ref{thm:main}(b) gives a singular solution
+for that weight. We make no claim about a prescribed finite radius
+or an optimal growth rate.
+
+\paragraph{A weight with sparse jumps.}\label{par:sparse}
+The distinction persists even if one tries to dominate the desired
+weight by a larger one from \cite{XR}. For $k\ge0$ set
+$N_k=2^{2^k}$ and put
+\[
+ \varphi(x)=\sum_{N_k\le x}\frac{N_k}{2^k}.
+\]
+This is a nonnegative nondecreasing step function. By Tonelli,
+\[
+ J(\varphi)=\sum_{k\ge0}\frac{N_k}{2^k}
+             \int_{N_k}^\infty\frac{\dd x}{x^2}=2,
+ \qquad
+ \frac{\varphi(N_k)\log N_k}{N_k}\ge\log 2.
+\]
+For any positive weight $\psi$ satisfying the realization criterion
+of \cite[Theorem~6 and Corollary~8]{XR}, fixing $x=1$ in
+\cite[(2.9)]{XR} gives $\psi(y)\log y/y\to0$. Hence even on the
+integer spectrum no fixed multiple of such a $\psi$ dominates
+$\varphi$ eventually. Theorem~\ref{thm:main}(b) applies directly.
+
+\paragraph{Energy transfer.}
+Ghisi and Gobbino \cite[Theorem~2.3]{GGforce} showed how to concatenate
+pieces of a two-mode heteroclinic orbit in the presence of an external
+force. Their Remark~2.5 already connects the length of the passages
+with the integral $J$ for weights on the force, under the extra
+requirement that $\varphi(\lambda)/\lambda^2$ be nonincreasing.
+Their Remark~2.8 discusses multiplication operators with a prescribed
+geometric sequence in the spectral support.
+A smooth strictly positive law realizing the required connection is
+constructed in \cite[Theorem~1.1, Corollary~8.1]{GGbilliards}.
+The application there uses an external force and gives an infinite
+upper limit of each higher energy norm.
+For \eqref{eq:string} the law and spectrum are fixed, and an
+initially absent mode stays absent. The infinite cascade therefore
+has to amplify modes present in one pair of initial data.
+
+\paragraph{Structural damping.}
+Ghisi and Gobbino \cite[Theorems~2.1 and~2.2, Remarks~2.3 and~2.7]{GG16}
+consider $\delta>0$ on separable real Hilbert spaces. For
+$\sigma>1/2$ they obtain a global solution for every energy datum,
+even for continuous $m\ge0$. The linear equation along such a
+solution also propagates higher regularity, in particular in
+$D(A^{q+1/2})\times D(A^q)$ for $q\ge0$.
+For $0<\sigma\le1/2$ they relate the
+data space to a modulus of continuity of $m$. For the strictly positive
+locally Lipschitz laws considered here, their result gives local
+existence and small-data global existence in
+$D(A^{1/2+\alpha})\times D(A^\alpha)$, $\alpha=(1-2\sigma)/4$.
+Their Theorem~D treats smoothing for the linear equation with
+a prescribed coefficient.
+
+There is also a large-data weak theory at $\sigma=1/2$.
+For positive operators with compactly embedded form domain,
+Medeiros and Milla Miranda
+\cite[Theorems~1.1 and~1.2, Corollary~1.1]{MM}
+obtain global weak solutions for $0<\sigma\le1$, $2\delta=1$,
+continuous $m\ge\mu_0>0$ and data in
+$(D(A^{1/2})\cap D(A^\sigma))\times H$.
+For $m\in C^1$ they obtain uniqueness when $1/2\le\sigma\le1$.
+At the endpoint the embedding
+$D(A^{\sigma/2})\subseteq D(A^{(1-\sigma)/2})$
+used in their uniqueness proof \cite[p.~222, argument leading to (27)]{MM}
+becomes an equality.
+For smooth bounded Dirichlet domains in dimension $N\ge3$,
+Li and Yang \cite[Assumption~2.1 and Theorem~2.6]{LY}
+allow a state-dependent damping coefficient. With constant positive
+coefficient, zero forcing and zero reaction, they obtain a unique
+weak solution continuous in the energy space for $1/2\le\sigma<1$
+under their $C^1$ assumptions on the stiffness.
+Zhou and Yang \cite[Assumption~2.4 and Theorem~3.9]{ZY}
+treat damping proportional to a power of the energy. For stiffness
+$a+bs^r$ with $a,b>0$ and $r\ge1$, their weak uniqueness theorem
+assumes $1/2\le\sigma<1$. The loss of regularity below $1/4$
+is compatible with weak existence in \cite{MM}.
+
+\paragraph{Linear friction.}
+For constant positive friction, $m(s)=1+s$ and positive $A$ with
+compact inverse on a separable real Hilbert space, Nishihara \cite[Theorems~1--3]{N89} recalls a
+global result for a class of quasi-analytic data and proves stability
+in $D(A)\times D(A^{1/2})$ near reference solutions decaying
+exponentially in $D(A^{3/2})\times D(A)$. For affine stiffness with positive
+slope and a restricted range of damping, Panizzi
+\cite[Theorem~3.1]{Panizzi} gives a criterion involving the initial
+energy, a weighted spectral tail and a gap in the occupied frequencies. On $\RR^N$ with $m\in C^1$ bounded
+below by a positive constant, Manfrin
+\cite[Theorem~1.2 and the paragraph following Corollary~1.4]{M10}
+identifies an open dense subset of
+$H^{3/2}(\RR^N)\times H^{1/2}(\RR^N)$ giving global solutions.
+This set concerns the whole-space problem.
+
+\paragraph{Other undamped global results and lifespan bounds.}
+Other global existence criteria impose additional smallness on
+frequency tails along a subsequence of cutoffs. Examples include
+Hirosawa's classes on $\RR^d$ \cite[Definition~2.4, Theorem~2.1]{Hirosawa}
+and the energy-conserving weak solutions for spectral-gap data in
+\cite[Definition~2.2, Theorem~2.4]{GGgap}.
+Our question concerns \emph{all} pairs subject only to \eqref{eq:classa}.
+
+Matsuyama and Ruzhansky \cite[Theorem~1]{MRshort} give a
+whole-space existence theorem up to a prescribed $T>0$.
+The same conditions appear in \cite[arXiv v3, Theorem~1.1]{MR}.
+For $L^2$-Gevrey data of order $s>1$ they require that,
+for some $M>2$ and $R>0$, the initial doubled energy is less than
+$M^2/4-1$ and
+\[
+ \int_{\RR^d}\ee^{\eta|\xi|^{1/s}}
+  \bigl(|\xi|^3\abs{\hat u_0(\xi)}^2+|\xi|\abs{\hat u_1(\xi)}^2\bigr)
+  \dd\xi\le R,\qquad
+ \eta>4M^2+2sM^2\ee^{4M^2}RT^{1+1/s}.
+\]
+Here the hats denote the unitary Fourier transform. For nonzero
+$L^2$ data some set $|\xi|\ge b>0$ contributes at least
+$c\ee^{\eta b^{1/s}}$ with $c>0$. Hence
+$T^{1+1/s}\le C\eta\ee^{-\eta b^{1/s}}$, uniformly in $M>2$.
+The right-hand side is bounded as $\eta$ varies. Thus even infinite
+Gevrey radius does not suffice for these conditions at arbitrarily
+large $T$.
+The boundary results in \cite[arXiv v3, Theorems~4.1 and~4.2]{MR}
+are stated on an infinite time interval under $T$-dependent
+hypotheses. We do not invoke those results.
+Matsuyama and Neyt \cite[Theorem~1.1]{MN} give another lifespan bound.
+Their separate preprint claiming global solvability for Sobolev data
+was withdrawn because of an error in the proof of its Theorem~2.2
+\cite{MNwithdrawn}.
+
+For small data, Baldi, Giuliani, Guardia and Haus
+\cite[Theorem~1.1 and Remark~1.2]{BGGH} obtain timed oscillations on
+four Fourier radii over long finite intervals on tori.
+Liu and Xiang \cite[Theorems~1.1 and~1.2]{LX} prove long-time stability
+on sets of asymptotically full measure for the Dirichlet string.
+The construction has fixed positive energy and does not
+address the small-amplitude question discussed in \cite[\S1]{BGGH}.
+
+\subsection{How the integral enters the argument}
+For a given coefficient $c(t)=m(\norm{A^{1/2}u(t)}^2)$ each
+frequency solves a linear oscillator equation. In the argument of
+Section~\ref{sec:global} the energy at frequency $\lambda\ge1$
+is bounded by its initial value times
+$C\exp(C\int_0^t\abs{c'(s)}\dd s-\kappa\gamma(\lambda)t)$.
+A second estimate controls the time integral of the modal energy
+weighted by $\gamma$. The frequency splitting and inverse function
+argument of \cite[Lemmas~3.1--3.2 and Proposition~3.3]{GG}
+then lead to an Osgood estimate involving both the initial weight
+and the damping.
+
+To understand the converse, let $\lambda_j=Ra^j$ with $a>1$.
+Over $H_j$ periods near frequency $\lambda_j$, an unstable mode
+can grow by an exponential factor in $H_j$. The time needed is of
+order $H_j/\lambda_j$. At the frequency $\lambda_j$ the loss per
+unit of energy is at most of order $\gamma(\lambda_j)H_j/\lambda_j$. The initial weight and
+the damping experienced before activation suggest a growth exponent
+of order $\varphi(\lambda_j)+\gamma(\lambda_j)$. Put
+$F=(1+\gamma)(\varphi+\gamma)$. Monotonicity gives
+\[
+ (1-a^{-1})\frac{F(\lambda_j)}{\lambda_j}
+ \le\int_{\lambda_j}^{\lambda_{j+1}}\frac{F(\lambda)}{\lambda^2}
+       \dd\lambda
+ \le (a-1)\frac{F(\lambda_{j+1})}{\lambda_{j+1}}.
+\]
+Thus $\mathcal I<\infty$ is equivalent to summability of
+$F(\lambda_j)/\lambda_j$. To reach all radii at once,
+Section~\ref{sec:data} enlarges the weight while preserving
+integrability. A fixed index shift accommodates rounding of
+frequencies and jumps anywhere in a spectral interval.
+
+\subsection{The cascade}\label{sec:new}
+Proposition~\ref{prop:chain} recalls the four transverse connections
+of \cite[Propositions~2 and~3, Appendix~A]{X}. One circuit moves the
+active frequencies from $(f,g)$ to $(af,ag)$, with $a=1+\varepsilon^2$.
+The corresponding Lean theorem in \cite{X} is
+\texttt{Kirchhoff.Slow.\allowbreak Chain.Pattern.\allowbreak certified\_connections}.
+Its statement does not include the three additional passive-oscillator
+properties in Lemma~\ref{lem:slow}. We need these properties on the
+\emph{same} orbits and use the interval enclosures in the proof of
+\cite[Proposition~2]{X} for that purpose.
+
+The construction uses the three sequences in
+\eqref{H1}--\eqref{H3}. Here $\Up_j$ bounds one plus the damping at
+the active frequencies, and $S_j\le H_j$ are the short and long waits.
+The perturbation scale is $\vr_j=\Up_j/\lambda_j$. The time scale
+remains $1/\lambda_j$. The sum $\sum_j H_j\vr_j$ tends to zero as
+$R\to\infty$ without a bound on $H_{j+1}/H_j$.
+Four issues arise.
+\begin{overview}
+\item \emph{Drift.}
+A variation of order $\vr_j$ per return can produce a cumulative
+phase error of order $H_j^2\vr_j$, which may be large.
+The reference orbit in Lemma~\ref{lem:ref} follows two parameters,
+the effective stiffness and the available energy.
+Section~\ref{sec:induct} tracks the energy $\cT$ and the loss along
+each arc when choosing phases.
+
+\item \emph{Chronological choices.}
+Later phases depend on earlier motion. We extend a finite solution
+one edge at a time and choose the next return count from the
+previous solution. A localized inverse in Section~\ref{sec:inverse}
+and summable bounds on the changes to earlier edges are needed to
+preserve the tests in Proposition~\ref{prop:extend}.
+
+\item \emph{Old modes.}
+The estimate in \cite[(6.2)]{X2} relies on
+$\sum_{j>l}\min\{1,\lambda_l H_j/\lambda_j\}$ being small
+compared with $H_l$. For $H_j/\lambda_j\sim1/(j(\log j)^2)$
+at fixed $R$, splitting at $j\asymp\lambda_l/(\log\lambda_l)^2$
+gives a sum of order $\lambda_l/\log\lambda_l$, too large as
+$l\to\infty$. The quadratic phase estimate in \cite[(2.2),
+Theorem~12]{XR} overcomes this difficulty for the iterated logarithms.
+Here only mark $4j$ has a long wait. The other
+three have waits on the scale $S_j$. The fixed ratio of the two
+ideal active frequencies makes the periodic mean at all long
+waits the same function of the parameters. The invariant quadratic
+forms for a slow mode then agree to leading order.
+We factor out the scalar decay due to the damping $\dm_i$.
+The quotient $\vk_i=\dm_i/\rho_i$ is independent of the generation.
+The required exponent in Lemma~\ref{lem:old} is at most
+\[
+ C\lambda_l\sum_{j\ge j_0}\frac{S_j}{\lambda_j}
+ +C\Up_l\sum_{j\ge j_0}\frac{H_j}{\lambda_j}.
+\]
+The second term is $o(S_l)$ by $\Up_l\le S_l$ and \eqref{H3}.
+
+\item \emph{New modes.}
+The mode $G_l$ is introduced after a short wait. It is already
+hyperbolic during the preceding long wait at mark $4l-4$.
+The prepared lines in Section~\ref{sec:lines} are used to obtain
+exponential smallness at the earlier end of that wait.
+The initial labels and the exceptional $F_1$ are handled separately.
+\end{overview}
+
+Section~\ref{sec:limit} passes from finite stages to a common solution
+and tests the high-frequency energy throughout each generation.
+For continuous spectrum, Section~\ref{sec:clusters} reconstructs
+the variation inside each spectral interval from the history of
+its central coordinates. The fixed point still uses only finitely
+many real coordinates at each stage.
+
+\paragraph{Conventions.}
+In the cascade estimates in Sections~\ref{sec:input}--\ref{sec:limit},
+unless otherwise indicated, constants $C$ depend on the finite chain
+and the neighborhoods $\mathcal Q,\mathcal X$ in Lemma~\ref{lem:ref}.
+Constants $C_K$ may
+also depend on the band width $K$ and the frequency factors fixed in
+Section~\ref{sec:setup}. Both may vary from line to line.
+For a fixed family of waits, $o(1)$ refers to $R\to\infty$ uniformly
+in the number of edges, the labels and admissible return counts.
+The scale at which the time sum is small may depend on the family.
+We write $\Rot(\theta)$ for the rotation of the plane by $\theta$.
+Where the bibliography lists an arXiv version, numbered citations
+refer to that version.

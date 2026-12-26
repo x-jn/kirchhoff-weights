@@ -1,0 +1,116 @@
+module
+
+public import Damping.SparseCertified
+public import Unified.StageCertifiedSurvey
+public import Unified.RestoreCertified
+public import Unified.RestoreHistory
+public import Unified.OldCertified
+public import Unified.InverseMeasured
+
+@[expose] public section
+
+/-! # One family of stopped orbits for the transfer and loss estimates -/
+
+noncomputable section
+namespace Damping.Clusters.Certified
+
+open Kirchhoff Kirchhoff.Cascade Kirchhoff.Cascade.Factors Kirchhoff.Cascade.EdgeTypes
+open Kirchhoff.Weights.Inverse (Energy)
+open Kirchhoff.Weights.Coupled (Param factors itinerary)
+open Kirchhoff.Weights.Phase
+open Kirchhoff.Unified Kirchhoff.Unified.Stage Kirchhoff.Unified.Stage.Restore
+open Kirchhoff.Unified.Forecast (Parameter Orbit)
+open Kirchhoff.Unified.Select (candidateStart transfers readings)
+open Kirchhoff.Unified.Stage.Bootstrap (EdgeDrift pureWeight)
+open Metric
+
+variable {γ φ : ℝ → ℝ} {s : Certified γ φ} {c : ClockBounds s}
+    {b : BandBounds c} {μ R : ℝ} {p K M k : ℕ} [NeZero p] {z : Param p}
+    {u : Plan b μ K z} {ω : Label → ℝ} {e out : ℕ → ℕ}
+    {v₀ : Forecast.State Label}
+    {W₁ : Label → ℕ → Directions.Pair} {loss : ℕ → ℝ}
+    {U₀ : Label → ℕ → Directions.Op} {r : Run}
+
+local notation "β₁" => (1/2000 : ℝ)
+local notation "E₁" => (1001/2000 : ℝ)
+local notation "δ₁" => dragOf β₁ ω γ
+local notation "b₁" => factors z
+local notation "S₀" => s.trialS R
+local notation "H₁" => s.trialH R
+local notation "V₁" => s.trialU R
+local notation "cl₀" => signedClock s.P p (M+1) S₀ H₁ out
+local notation "ref₁" => signedTable (Restore.Clock.m cl₀) b₁ s.X s.frame
+local notation "basis₁" => localFreq s.a 1 (18/5) b₁
+local notation "route₀" => itinerary s.P b₁
+local notation "updated" => Kirchhoff.Weights.Phase.schedule S₀ H₁ e M k
+local notation "fees" => u.levels.charges s.a R (μ/4) V₁ S₀ H₁ K u.Z
+local notation "A₀" => Forecast.Native.physical s.m s.a 1 (18/5) ω R
+local notation "prop₀" => transfers s.X b₁ ω R M (middle S₀ H₁ e M) U₀
+  (Select.readings s.a R β₁ ω γ K M (A₀ M) (A₀ (M+1)) v₀)
+local notation "start₀" => candidateStart s.a R β₁ ω γ K M (A₀ M) (A₀ (M+1)) v₀
+local notation "samples₀" => Forecast.Start.samples cl₀ start₀ W₁ E₁ loss
+local notation "φ₀" => (fun e => signedValue (factors z) s.X s.frame
+  (UniformInverse.Layout.kind (Clock.m cl₀) e))
+local notation "box₁" => Clock.forecastBox cl₀ start₀ W₁ φ₀ s.a R (μ/4) μ
+  u.κ.leading u.q.J E₁ V₁ K loss
+local notation "prior₀" => Sparse.runTrace (Restore.Clock.before cl₀) β₁ ω γ r
+
+set_option maxRecDepth 4096 in
+set_option maxHeartbeats 1600000 in
+theorem Plan.AtScale.flights (hw : u.AtScale R)
+    (hω : ∀ i, |ω i - R * Ω s.a 1 (18/5) b₁ i| ≤ 1)
+    (hm₀ : Forecast.Model s.a R (μ/4) β₁ E₁ b.Z (b.N*b.N) u.ξ V₁ S₀ H₁ ω γ K
+      (width K) M (closedBall (β₁,E₁) s.δ) (A₀ M) (A₀ (M+1)) v₀)
+    (hs : Select.Selected route₀ S₀ H₁ e K M U₀ prop₀ u.levels.η
+      (reserve u.levels.η fees M) k)
+    (hprot : Protected route₀ s.a R (μ/4) V₁ S₀ H₁ e K M k U₀ (prop₀ k) u.levels.η fees
+      u.levels.C u.levels.q u.α₀ u.levels.A u.levels.G u.levels.c u.θ μ u.Z)
+    (hp : Allowed S₀ H₁ (width K) out)
+    (he : Weights.Phase.outgoing S₀ H₁ updated = out)
+    (hmodel : (cl₀).BoxModel s.a R (μ/4) β₁ u.radii.B₁ u.D V₁ K box₁ samples₀ ref₁
+      (closedBall (β₁,E₁) (u.ν/2)))
+    (hdrift : EdgeDrift (Restore.Clock.forecast (c := cl₀) β₁ samples₀)
+      (pureWeight (cl₀).m s.a R V₁ S₀ H₁ out) b.drift)
+    (hearlier : ∀ τ, (cl₀).Centers s.P b₁ s.frame τ →
+      (cl₀).EarlierShot s.a R (μ/4) μ β₁ E₁ s.d c.T c.H c.T c.d c.v ω γ V₁ 1 τ W₁ loss prior₀)
+    (hold : 0 < M → ∃ y : (cl₀).before.Shot s.a R β₁ (μ/4) μ E₁ s.d c.T ω δ₁,
+      r = y.r ∧ U₀ = (cl₀).before.reduced s.a R β₁ ω δ₁ y.r) :
+    ∃ (τ : ℕ → ℝ) (runs : (box₁).box → Run), (cl₀).Centers s.P b₁ s.frame τ ∧
+      (cl₀).BoxInputs s.a R (μ/4) β₁ E₁ s.d c.H c.T c.d c.v s.d u.ψ ω δ₁ basis₁
+        V₁ 1 τ box₁ (fun e i => signedPath s.P b₁ s.frame ((cl₀).m.kind e) i.val) ∧
+      (∀ t : (box₁).box, ∀ j ≤ (cl₀).N, 0 ≤ (cl₀).margin β₁ t.val j) ∧
+      (cl₀).Paired s.a R β₁ c.H E₁ ω δ₁ basis₁ V₁ 1 (fun _ => c.T)
+        τ (fun _ => c.d) (fun _ => c.v) (fun t : (box₁).box => t.val) runs ∧
+      (∀ t, (cl₀).Measurements start₀ u.κ u.j s.a R (μ/4) μ V₁ K
+        ((cl₀).center M + out M) (Sparse.runTrace cl₀ β₁ ω γ (runs t)) prior₀) ∧
+      ∃ w : ∀ t, Passive.PreparedTrial u.q s.a R (μ/4) μ V₁ S₀ H₁ updated K (width K) (M+1)
+        (Sparse.runTrace cl₀ β₁ ω γ (runs t)) ((cl₀).reduced s.a R β₁ ω δ₁ (runs t)) route₀,
+      ∀ t, StepClose s.a R (μ/4) V₁ S₀ H₁ updated K M (prop₀ k)
+          ((cl₀).reduced s.a R β₁ ω δ₁ (runs t)) u.Z ∧
+        (w t).t = u.θ ∧ (w t).B = max s.A s.L := by
+  let Y := (start₀).centerY cl₀ ((cl₀).prefixValues W₁) φ₀
+  let Z := (start₀).centerZ cl₀ W₁
+  let E₀ := (start₀).centerE cl₀ E₁ loss
+  obtain ⟨τ,runs,hτ,hy,hx,hpos,hH,_,hη,hm⟩ :=
+    c.open_trial (X₁ := samples₀) (Y := Y) (Z := Z) (E₀ := E₀)
+      u.band.chosen u.fits hw.data hp (hw.frequencies ω hω) hω hmodel
+  have hsurvey := hw.survey (X := W₁) (loss := loss) hω hp hτ hm₀ hmodel.readings
+    (hearlier τ hτ) hy.toPassage hH hm
+  have hprior : ∀ t, Bootstrap.OldTransfers s.a R (μ/4) β₁ u.j.L u.j.J (u.κ.radius s.a μ)
+      V₁ S₀ H₁ updated K M ω (fun i => γ (ω i)) (runs t).D r.D U₀
+      ((cl₀).reduced s.a R β₁ ω δ₁ (runs t)) := by
+    by_cases hM : 0 < M
+    · obtain ⟨y,hr,hu⟩ := hold hM
+      subst r
+      rw [hu]
+      exact hw.hold (cl := cl₀) (e := updated) hω he hy.toPassage hsurvey y.launch y.stop
+    · intro t i m hi
+      have hlt := (mem_retained.mp hi).2
+      omega
+  obtain ⟨w,hw'⟩ := hw.readings (M := M) (out := out) (Y := Y) (Z := Z)
+    (E₀ := E₀) (W₁ := W₁) (loss := loss)
+    hω hm₀ hs hprot hp he hmodel hdrift hτ hy hH hη hprior
+  refine ⟨τ,runs,hτ,hx,fun t j hj => (hpos t j hj).le,hy,hsurvey,w,?_⟩
+  exact fun t => ⟨(hw' t).1,(hw' t).2.1,(hw' t).2.2.1⟩
+
+end Damping.Clusters.Certified

@@ -1,0 +1,1150 @@
+\section{Other operators}\label{sec:ops}\label{sec:opsd}
+
+\subsection{Domains and manifolds}\label{sec:domains}
+We first deduce Corollary~\ref{cor:domains} from Theorem~\ref{thm:ops}.
+Let $\mathcal V$ be $H^1_0(\Omega)$ or $H^1(\Omega)$, where $H^1$ uses
+the weak gradient and $H^1_0$ is the closure of $C_c^\infty(\Omega)$
+in $H^1$. Testing against smooth compactly supported vector fields
+shows that the weak gradient is closed. Thus both form domains
+are complete in the $H^1$ norm. In either case the realization is specified by
+\[
+ Az=f\quad\Longleftrightarrow\quad
+ z\in\mathcal V,\quad f\in L^2,\quad
+ \int_\Omega\langle\nabla z,\nabla h\rangle\dd V
+ =\langle f,h\rangle_{L^2}\quad(h\in\mathcal V).
+\]
+Interior integration by parts gives $C_c^\infty(\Omega)\subset D(A)$,
+and $Az=-\Delta z$ distributionally on $\Omega$. This densely defined
+nonnegative symmetric operator is self-adjoint since $I+A$ is onto,
+by Riesz representation in $\mathcal V$ with its $H^1$ norm. For
+$z\in D(A)$,
+$\norm{A^{1/2}z}^2=\langle Az,z\rangle=\int_\Omega\abs{\nabla z}^2\dd V$.
+This construction also works on incomplete manifolds.
+
+We adapt the interior test of \cite{Xv2}. Choose a patch supporting a
+smooth real phase $\psi$ with $\abs{\nabla\psi}=1$. Use $\psi=x_1$
+in Euclidean space. On a manifold take a patch in a punctured normal
+ball about $p$ and use $\psi(x)=\abs{\exp_p^{-1}x}$, by the Gauss
+lemma \cite[Corollary~4.44]{HS}. Choose a nonzero real
+$\chi\in C_c^\infty$ supported in this patch. The two real functions
+$f=\chi\cos(\lambda\psi)$ and $g=\chi\sin(\lambda\psi)$, extended
+by zero, belong to $D(A)$. For
+$L=2\langle\nabla\chi,\nabla\psi\rangle+\chi\Delta\psi$ we have
+\[
+ \begin{pmatrix}(A-\lambda^2)f\\ (A-\lambda^2)g\end{pmatrix}
+ =
+ \begin{pmatrix}\cos(\lambda\psi)&\sin(\lambda\psi)\\
+ \sin(\lambda\psi)&-\cos(\lambda\psi)\end{pmatrix}
+ \begin{pmatrix}-\Delta\chi\\ \lambda L\end{pmatrix}.
+\]
+The matrix is orthogonal. The sum $\mu_f+\mu_g$ of the spectral
+measures for $A^{1/2}$ has mass $\norm\chi^2$, and for $\lambda\ge1$,
+\[
+ \int(\kappa^2-\lambda^2)^2\dd(\mu_f+\mu_g)(\kappa)
+ =\norm{\Delta\chi}^2+\lambda^2\norm L^2
+ < C^2\lambda^2\norm\chi^2
+\]
+with a fixed $C>0$. Since
+$\abs{\kappa^2-\lambda^2}\ge\lambda\abs{\kappa-\lambda}$ for
+$\kappa\ge0$, the interval $[\lambda-C,\lambda+C]$ has nonzero
+spectral projection. This proves relative density over the reals.
+
+Theorem~\ref{thm:ops} now applies to each $\gamma,\varphi$ as
+in that theorem with finite integral \eqref{eq:dini}. In the case
+$\gamma(\lambda)=\delta\lambda^{2\sigma}$,
+$0\le\sigma<1/4$, $\delta\ge0$, take
+\[
+ \varphi(\lambda)=\frac{\lambda^{1-2\sigma}}{(4+\log\lambda)^2}
+ \qquad(\lambda\ge1).
+\]
+This is nondecreasing since
+$1-2\sigma-2/(4+\log\lambda)\ge0$. In \eqref{eq:dini} the weight
+term is bounded by $(1+\delta)/(\lambda(4+\log\lambda)^2)$,
+and the remaining terms are integrable since $4\sigma<1$.
+For every $s>1/(1-2\sigma)$ and $r>0$,
+$2r\lambda^{1/s}\le\varphi(\lambda)+C_{r,s}$. By spectral calculus
+\eqref{eq:dataops} with $\Theta=q=1$ therefore gives the asserted
+regularity for a single pair of data. For $\delta=0$ the damping
+vanishes regardless of $\sigma$, so we may take $\sigma=0$ and
+obtain all $s>1$ and $r>0$ simultaneously.
+
+On a coordinate ball $U$ with closure compact in the chart,
+interior elliptic regularity on nested larger balls gives
+\[
+ \norm z_{H^{2m}(U)}
+ \le C_{U,m}\sum_{k=0}^m\norm{A^kz}_{L^2(\Omega)}
+ \qquad (z\in D(A^m),\ m\ge1).
+\]
+Indeed apply \cite[Proposition~2.22 and Remark~2.23]{Salo} recursively
+to $\Delta z=-Az$, using $\norm{\nabla h}^2=\langle Ah,h\rangle$
+for $h=A^kz$, $k<m$. For smooth bounded Euclidean domains the
+estimate holds on all of $\Omega$ with either boundary condition.
+The strong $H^2$ realizations are self-adjoint \cite[Section~1]{BHT}
+and agree with the variational ones by Green's identity. Apply
+\cite[Theorem~2.2]{Grubb} to the invertible operator $I+A$ with $p=2$
+to obtain $D(A^m)=D((I+A)^m)\hookrightarrow H^{2m}(\Omega)$.
+For each integer $k\ge0$ choose $2m>k+\dim(\Omega)/2$.
+Sobolev embedding now gives continuity of the solution and all its
+time derivatives into $C^k$ on smaller closed balls, or on
+$\overline\Omega$ in the smooth bounded case. This proves joint
+smoothness, including right derivatives at zero. Since
+$\gamma(\lambda)\le C(1+\lambda)$, the damping term also has this
+regularity. The form identity identifies the coefficient in
+Corollary~\ref{cor:domains}. Both limiting assertions follow from
+Theorem~\ref{thm:ops}. \qed
+
+\subsection{Normalization and eigenvalues}
+To prove Theorem~\ref{thm:ops}, first reduce to covering radius
+$C_0\le1/4$. Put $D=\max(1,4C_0)$ and
+\[
+ B=D^{-2}A,\qquad \widetilde\varphi(r)=\varphi(Dr)\quad(r\ge1),
+ \qquad\widetilde\gamma(r)=D^{-1}\gamma(Dr)\quad(r\ge0).
+\]
+The covering radius for $B^{1/2}$ is $C_0/D$ above $\lambda_0/D$.
+Taking $\theta$ nonnegative, for $b,r\ge1$ we have
+\[
+ 1+\widetilde\gamma(br)
+ \le 1-D^{-1}+b^\theta D^{-1}(1+\gamma(Dr))
+ \le b^\theta(1+\widetilde\gamma(r)).
+\]
+Both functions are nondecreasing, and after $\lambda=Dr$ the
+integral \eqref{eq:dini} for the transformed functions is at most
+$D\mathcal I$.
+
+Given the asserted solution $v$ for $B,\widetilde\gamma$, let
+$u(t)=D^{-1}v(Dt)$. Then $u'(t)=v'(Dt)$,
+$A^{1/2}u(t)=B^{1/2}v(Dt)$ and
+$\gamma(A^{1/2})=D\widetilde\gamma(B^{1/2})$. Thus $u$ solves
+\eqref{eq:abstract} with lifetime $T_B/D$. The squared higher norms
+in \eqref{eq:blow} at order $\sigma>0$ acquire the common factor
+$D^{4\sigma}$. The change of variables is an isomorphism of the
+respective energy spaces and preserves smoothness into all power
+domains. For the spectral projections of the square roots,
+$\mathsf E_A(S)=\mathsf E_B(D^{-1}S)$. Hence the data lie in
+$\mathsf E_A([D,\infty))H$ and the integral in \eqref{eq:dataops}
+is at most $D^q$ times that for $B,\widetilde\varphi$.
+We resume the notation $A,\varphi,\gamma$ with $C_0\le1/4$.
+
+Choose spectral points $\bar\omega_i$ of $A^{1/2}$ with
+$\abs{\bar\omega_i-R\Omega_i}\le1/4$ for every label $i=(l,d)$.
+Since $\inf_i\Omega_i>0$, take $R$ so large that
+$R\Omega_i\ge\lambda_0$ and $\bar\omega_i\ge2$ for all $i$.
+Any choices $\abs{\omega_i-\bar\omega_i}\le1/4$ then satisfy
+\eqref{eq:rho} with the original rounding bound and, by \textup{(F1)},
+$\abs{\omega_i-\omega_{i'}}\ge c_K R\Omega_i-1$ for $i\ne i'$.
+These are the properties of the rounding used in the modal
+construction. The margin in the choice of $C_a$ in
+Section~\ref{sec:waits} gives $\bar\omega_i+1\le C_a\lambda_l$,
+and also $\bar\omega_i+1\le C_a\lambda_j$ for every label active
+in generation $j$, uniformly in $R$ and the factors.
+We fix $C_a$, then the shift $j_1\ge1$ with $C_a\le a^{j_1-1}$
+and the family of waits of Lemma~\ref{lem:adm}, before taking
+$R$ sufficiently large. The lower bound for $R$ may depend on
+$\gamma$ and on the rate in \eqref{H3} for this fixed family.
+It is uniform in all labels, stages and admissible return counts.
+
+Suppose first that the covering condition holds with eigenvalues
+and take $\omega_i=\bar\omega_i$ of this kind. Pick real unit
+eigenvectors $\mathsf e_i$ at these frequencies. They are
+orthonormal and their closed span reduces $A$, since every
+spectral projection acts by $0$ or $1$ on each vector. Put
+\[
+ w(t)=\sum_i\omega_i^{-1}x_i(t)\mathsf e_i,\qquad
+ w'(t)=\sum_i v_i(t)\mathsf e_i
+\]
+using the pairs of Section~\ref{sec:limit}. The tail estimates there
+give locally uniform convergence in every power domain, also after
+time differentiation by the modal equations and
+$\gamma(\omega_i)\le\Up_l\le\lambda_l$. Thus
+$\norm{A^{1/2}w}^2=\sum_i x_i^2$ and
+\[
+ w''+2\sqrt\beta\,\gamma(A^{1/2})w'
+       +(\beta+\norm{A^{1/2}w}^2)Aw=0 .
+\]
+Rescaling by $\beta$ as in Section~\ref{sec:limit} gives
+\eqref{eq:abstract}. Spectral integrals on this span are sums over
+the $\omega_i$, so the initial estimate, blow-up and exclusion
+of a strong limit follow as in that section. In the spectral
+model of Section~\ref{sec:global}, each $\mathsf e_i$ has a
+representative supported on $\{\lambda=\omega_i\}$. These sets
+are disjoint, so the series give representatives satisfying
+\eqref{d-eq:modal} after rescaling, on a common set of full
+measure for all times. The orthogonal complement is unrestricted.
+
+\subsection{Spectral clusters}\label{sec:clusters}
+For general spectrum take the full closed intervals
+\[
+ \omega_i=\bar\omega_i,\qquad b_i=\ee^{-\lambda_l^2},\qquad
+ B_i=[\omega_i-b_i,\omega_i+b_i]\qquad(i=(l,d)).
+\]
+They are disjoint by \textup{(F1)} for large $R$, and
+$\mathsf E(B_i)\ne0$. Indeed every open neighbourhood of a
+spectral point has nonzero projection, since a gap in the
+spectral measure would give a bounded inverse of
+$A^{1/2}-\omega_i$ by spectral calculus. The bounds above give
+\[
+ B_i\subset[1,C_a\lambda_l],\qquad
+ B_i\subset[1,C_a\lambda_j]\quad
+     \text{if $i$ is active in generation $j$}.
+\]
+For $1\le\lambda\le\lambda'$ we have
+\[
+ \begin{aligned}
+ 0\le\gamma(\lambda')-\gamma(\lambda)
+   &\le \bigl((\lambda'/\lambda)^\theta-1\bigr)(1+\gamma(\lambda))\\
+   &\le \frac{1+\gamma(\lambda)}{\lambda}(\lambda'-\lambda)
+     \le (1+\gamma(1))(\lambda'-\lambda).
+ \end{aligned}
+\]
+Here $(1+\gamma(\lambda))\lambda^{-\theta}$ is nonincreasing
+and $0\le\theta<1$. Thus $\gamma$ is Lipschitz on $[1,\infty)$
+and its oscillation on $B_i$ is at most $2(1+\gamma(1))b_i$.
+
+The cluster argument itself also works for nonnegative Borel
+damping with a fixed family satisfying \eqref{H1}--\eqref{H3}.
+Without the ratio bound start with the interval of radius $b_i/2$
+about $\bar\omega_i$. The damping is bounded there by \eqref{H2}.
+Partition a bounded interval containing its range into finitely
+many Borel intervals of length at most $b_i$. At least one
+preimage in the frequency interval has nonzero projection.
+Take this preimage as $B_i$ and choose $\omega_i$ in its intersection
+with the spectrum, which supports $\mathsf E$. This gives the same
+rounding and containment bounds, with both oscillations at most $b_i$.
+
+For either construction put
+\[
+ \mathfrak b_i=\ee^{-3\lambda_l^2/4},\qquad
+ \mathfrak h_l=\ee^{-\lambda_l^2/2}.
+\]
+Increasing the lower bound on $R$ for the fixed damping gives
+\[
+ \abs{\omega-\bar\omega_i}\le1/4,\qquad
+ \abs{\omega-\omega_i}\le\mathfrak b_i,\qquad
+ \abs{\gamma(\omega)-\gamma(\omega_i)}\le\mathfrak b_i
+ \qquad(\omega\in B_i).
+\]
+This leaves the full radius $b_i$ in the Lipschitz case and
+allows us to absorb constants uniformly in the transfer estimates.
+
+Pick a real unit vector $g_i\in\mathsf E(B_i)H$ and let
+$\nu_i(S)=\norm{\mathsf E(S)g_i}^2$. These are probability
+measures concentrated on the respective sets. For bounded Borel
+$f$ on $B_i$ we have
+$\norm{f(A^{1/2})g_i}^2=\int_{B_i}f^2\dd\nu_i$, using zero
+extension, and different sets give orthogonal ranges.
+
+Write $Y_i(t,\omega)=(x_i(t,\omega),v_i(t,\omega))$ for the pair
+of multipliers of $A^{1/2}w,w'$ on $B_i$. In physical time we solve
+\begin{equation}\label{eq:cluster}
+ \begin{aligned}
+ \partial_t x_i&=\omega v_i,\qquad
+ \partial_t v_i=-\omega c x_i-2\sqrt\beta\,\gamma(\omega)v_i,\\
+ c&=\beta+\sum_i\int_{B_i}x_i(t,\omega)^2\dd\nu_i(\omega).
+ \end{aligned}
+\end{equation}
+We work pointwise in $C(B_i,\RR^2)$ for the closed intervals above,
+or in the Banach space of bounded Borel maps with the supremum norm
+for the partition construction. In either case the central pair
+$Z_i(t)=(x_i(t),v_i(t))=Y_i(t,\omega_i)$ makes sense even if
+$\nu_i(\{\omega_i\})=0$. Put
+\[
+ h_i(t,\omega)=Y_i(t,\omega)-Z_i(t),\qquad
+ \norm{h_i(t)}=\sup_{\omega\in B_i}\abs{h_i(t,\omega)} .
+\]
+The initial pair $Y_i(0,\omega)$ will be constant on $B_i$, so the
+initial displacement multiplier is $x_i(0)/\omega$.
+
+At each stage use the finite set of labels of that stage and zero
+states elsewhere. The vector field on this finite product of Banach
+spaces is smooth since both multipliers are bounded on each $B_i$.
+On generation $j$ use $\tau=\lambda_j t$ and put
+\[
+ \rho_\omega=\omega/\lambda_j,\qquad
+ \dm_\omega=\sqrt\beta\,\gamma(\omega)/\lambda_j,\qquad
+ \vk_\omega=\dm_\omega/\rho_\omega .
+\]
+These satisfy the bounds of \eqref{eq:dm} uniformly in $\omega\in B_i$,
+in particular $\dm_\omega\le C\vr_j$ on active clusters and
+$\vk_\omega\le C\vr_l=o(1)$ on all clusters. We write the integrals
+over $B_i$ without the domain when the measure is specified.
+Differentiation gives
+\begin{align*}
+ \cT&=\sum_i\int v_i(\omega)^2\dd\nu_i+
+ M_\beta\Bigl(\sum_i\int x_i(\omega)^2\dd\nu_i\Bigr),\\
+ \cT'&=-p,\qquad
+ p=4\sum_i\int\dm_\omega v_i(\omega)^2\dd\nu_i .
+\end{align*}
+Here a prime denotes differentiation in $\tau$. The nonincreasing
+energy bounds $c$. Hence the pointwise linear equations bound the
+product norm on finite time intervals for each fixed truncation and
+give continuation. We next prove estimates uniform in the truncation.
+
+\paragraph{Sections and parameters.}
+At a node on edge $m$ a state consists of the central pairs, the
+energy $\cT$ and the functions $h_i$ with $h_i(\omega_i)=0$ and $\norm{h_i}\le\mathfrak h_l$,
+subject to this energy and the central section condition. In
+\eqref{eq:q} replace $X,V$ by
+\begin{align*}
+ X&=\sum_i\int (x_i+h_i^x)^2\dd\nu_i-\sum_{i\in\act(m)}x_i^2,\\
+ V&=\sum_i\int (v_i+h_i^v)^2\dd\nu_i-\sum_{i\in\act(m)}v_i^2.
+\end{align*}
+Thus $c=\beta+X+\sum_{i\in\act(m)}x_i^2$, and the active central
+pairs satisfy the energy identity in \eqref{eq:ideal} with
+$\fq=(\beta+X,\cT-V-M_\beta(X))$. The corrections $X,V$ can
+have either sign. The identity for the polynomial $M_\beta$
+holds for all real $X$, and the bounds below keep $\beta+X$
+near $\beta$.
+
+At the low label $i_0$ we have $x_{i_0}=0$. Define
+\begin{align*}
+ R_x&=\sum_i\int (x_i+h_i^x)^2\dd\nu_i,\qquad
+ \bar h_v=\int h_{i_0}^v\dd\nu_{i_0},\\
+ R_v&=\sum_{i\ne i_0}\int (v_i+h_i^v)^2\dd\nu_i
+          +\int (h_{i_0}^v)^2\dd\nu_{i_0}.
+\end{align*}
+With $\vartheta$ the sign of the reference low velocity, the root is
+\[
+ v_{i_0}=-\bar h_v+\vartheta\sqrt{\cT-M_\beta(R_x)-R_v+(\bar h_v)^2}.
+\]
+The reference low velocities are uniformly separated from zero by
+transversality, convergence at both ends and the finite number of
+types. The derivative of the energy in $v_{i_0}$ is
+$2(v_{i_0}+\bar h_v)$ and stays bounded away from zero on the chosen
+branch. The root is smooth on a fixed small neighbourhood.
+Both readings at a middle use the same low label and sign and
+the same full sums $R_x,R_v,\bar h_v$. Thus they give the same root.
+
+\paragraph{Arc estimates.}
+In \eqref{eq:near} use the central coordinates and the full energy,
+with last condition
+\[
+ N_4(\bZ)+\sum_{i=(l,d)}\lambda_l^2\norm{h_i}\le r_0^2.
+\]
+Here $N_p(\bZ)$ still sums over passive central pairs, whereas
+the deviation sum includes all labels. In \eqref{eq:q} use
+\[
+ \sigma(\bZ)=\sum_{\rm pas}\rho_i\abs{Z_i}^2+
+              \sum_i\rho_i(\norm{h_i}+\mathfrak b_i).
+\]
+The second sum is bounded by $C\mathcal H_R/\lambda_j=o(1)\vr_j$,
+where
+\[
+ \mathcal H_R=\sum_{i=(l,d)}\lambda_l^2(\mathfrak h_l+\mathfrak b_i)=o(1)
+\]
+since each summand is bounded by $C\lambda_l^{-2}$ for large $R$.
+
+An arc ends when the central coordinates reach the target section.
+Its loss is $\loss(\bZ)=\int_0^D p(\tau)\dd\tau$. In
+Lemma~\ref{lem:arcs}(c) keep all initial deviations fixed, along
+with the passive central pairs and initial energy, and replace
+$N_2(\bZ)$ by $N_2(\bZ)+\sum_{i=(l,d)}\lambda_l^2\norm{h_i}$.
+For (d) and (e), writing $\delta$ for the difference of two states
+at the same node, use
+\begin{equation}\label{eq:Deltah}
+ \begin{aligned}
+ \Delta={}&\abs{\delta y}+\abs{\delta\cT}
+       +\sum_i\norm{\delta h_i}\\
+ &+\sum_{i=(l,d)\notin\act(m)}
+   \lambda_l(\abs{Z_i}+\abs{\tilde Z_i}+\mathfrak h_l)
+          \abs{\delta Z_i}.
+ \end{aligned}
+\end{equation}
+We verify the lemma with these changes.
+
+Take a common interval $[0,D_*]$ longer than all reference arcs.
+The derivatives $c',c''$ are sums of integrals of
+\[
+ 2\rho_\omega x_i(\omega)v_i(\omega),\qquad
+ 2\rho_\omega^2(v_i(\omega)^2-cx_i(\omega)^2)
+ -4\rho_\omega\dm_\omega x_i(\omega)v_i(\omega),
+\]
+respectively. The active terms are bounded by the energy since
+their $\rho_\omega$ are bounded. The initial suprema on passive
+clusters are at most $\abs{Z_i}+\mathfrak h_l$. Under a provisional
+bound on $\abs{c'}$, the identity
+$(cx^2+v^2)'=c'x^2-4\dm_\omega v^2$ bounds all forward transfers by
+a fixed constant. The passive contributions to
+$\abs{c'}+\abs{c''}$ are therefore at most
+\[
+ C\sum_{i\notin\act(m)}\lambda_l^2(\abs{Z_i}^2+\mathfrak h_l^2)
+ \le Cr_0^2+o(1).
+\]
+This closes the bound on $\abs{c'}$ for small $r_0$ and large $R$,
+as in part (a), and also bounds $\abs{c''}$. The form
+\eqref{eq:form} controls the reduced transfers in both directions.
+All these bounds hold even at frequencies of zero spectral mass.
+
+For active labels the initial central norm is bounded by the
+$L^2(\nu_i)$ norm plus $\mathfrak h_l$. At any label both
+$\rho_\omega-\rho_i$ and $\dm_\omega-\dm_i$ are $O(\mathfrak b_i/\lambda_j)$.
+Taking time zero at the start of the arc, variation of constants
+with the common coefficient $c$ therefore gives
+\[
+ \sup_{\tau\in[0,D_*],\,\omega\in B_i}
+ \abs{Y_i(\tau,\omega)-Z_i(\tau)}
+ \le C(\norm{h_i(0)}+\mathfrak b_i/\lambda_j)
+ \le C(\mathfrak h_l+\mathfrak b_i/\lambda_j).
+\]
+In particular the active terms of $X'$ are differences of integrals
+of $2\rho_\omega x_i(\omega)v_i(\omega)$ and their central values.
+Combining with the passive estimate gives
+\[
+ \abs{X'}\le\frac C{\lambda_j}
+ \left(\sum_{i\notin\act(m)}\lambda_l\abs{Z_i(0)}^2+\mathcal H_R\right).
+\]
+Put $p_c=4\sum_{i\in\act(m)}\dm_i v_i^2$ using central velocities.
+The exact identities are
+\[
+ V'=-cX'-p+p_c,\qquad
+ \fq_2'=X'\sum_{i\in\act(m)}x_i^2-p_c .
+\]
+Both $p$ and $p_c$ are $O(\vr_j)$, since
+$\dm_\omega\le C\vr_j$ on active clusters and
+$\dm_\omega\le C\lambda_l/\lambda_j$ on passive ones.
+Thus the full loss and parameter drift are $O(\vr_j)$. The
+central active pairs start with the exact energy at parameter
+$\fq(0)$. Freezing $X$ at its initial value, the frequency errors
+and the active damping perturb the ideal system by $O(\vr_j)$.
+Gronwall's inequality and transversality give the comparison of
+coefficients, durations and outputs in (b). For a passive central
+transfer the reduced generator differs from the ideal one at the
+same frequency by $O(\rho_i\abs{\delta c}+\dm_i)$, giving the
+same transfer estimate as in (b).
+
+For two states the root formula gives
+$\abs{\delta v_{i_0}(0)}\le C\Delta$. At a common time $\tau$,
+variation of constants bounds the difference in cluster $i$ by
+\[
+ C(\abs{\delta Z_i(0)}+\norm{\delta h_i(0)})
+ +C\rho_i(\abs{\tilde Z_i(0)}+\mathfrak h_l)
+           \int_0^\tau\abs{\delta c(r)}\dd r .
+\]
+Multiply by the sum of the two amplitudes, integrate and sum.
+The first terms cost $C\Delta$, and the coefficient of the integral
+is bounded. Gronwall gives $\sup\abs{\delta c}\le C\Delta$, hence
+$\abs{\delta D}\le C\Delta$ and the transfer estimates of (d).
+Expanding the squares in $X,V$ gives the sharper initial estimate
+\begin{align*}
+ \abs{\delta\fq}\le\abs{\delta\cT}+C\Bigl(&
+ \sum_{i\notin\act(m)}
+   (\abs{Z_i}+\abs{\tilde Z_i}+\mathfrak h_l)\abs{\delta Z_i}\\
+ &+\sum_i\norm{\delta h_i}
+     +\Delta\sum_{i\in\act(m)}\mathfrak h_l\Bigr).
+\end{align*}
+The last factor occurs because the active central squares cancel.
+The coefficient of $\abs{\delta\cT}$ outside the parentheses is one.
+
+To compare losses, the active rates differ by $O(\vr_j\Delta)$.
+Writing $A_i=\abs{Z_i(0)}+\abs{\tilde Z_i(0)}+2\mathfrak h_l$,
+the passive part of the rate difference is bounded by
+\[
+ \frac C{\lambda_j}\sum_{i\notin\act(m)}\lambda_l A_i
+  \bigl(\abs{\delta Z_i(0)}+\norm{\delta h_i(0)}
+                      +\rho_i A_i\Delta\bigr)
+ \le C\vr_j\Delta .
+\]
+Indeed $\sum_{i\notin\act(m)}\lambda_l^2 A_i^2$ is bounded, so
+$\lambda_l A_i\le C$ for every passive label. This is why the
+unweighted sum of deviation differences suffices in \eqref{eq:Deltah}.
+The extra interval due to the difference of durations costs at most
+$C\vr_j\abs{\delta D}$. This proves (e).
+
+The correction to the rate summed over \emph{all} central labels,
+including passive ones, is
+\[
+ p-4\sum_i\dm_i v_i^2
+ =4\sum_i\int\bigl((\dm_\omega-\dm_i)v_i(\omega)^2
+          +\dm_i(v_i(\omega)^2-v_i^2)\bigr)\dd\nu_i.
+\]
+Its absolute value, and that of its integral over the arc, are at most
+\[
+ \frac C{\lambda_j}\sum_{i=(l,d)}
+            \lambda_l(\mathfrak h_l+\mathfrak b_i)
+ \le\frac C{\lambda_j}\sum_l\lambda_l\mathfrak h_l .
+\]
+Indeed the first term uses the oscillation of $\gamma$, the second
+the deviation estimate and $\dm_i\le C\lambda_l/\lambda_j$.
+The preceding comparison of losses also holds with every evaluation
+at $\omega_i$ in place of the integral over $B_i$, along the same
+two coefficient paths. Subtracting gives $C\vr_j\Delta$ for
+the change in the integrated correction between states.
+When $\gamma=0$ both rates vanish and $\cT$ is constant.
+
+For (c) vary $y$ at fixed initial energy, passive central pairs and
+deviations. The preceding comparison bounds $\partial_y c$ uniformly.
+The passive derivatives have size
+$O(\rho_i(\abs{Z_i(0)}+\norm{h_i(0)}))$, since the passive
+initial functions are fixed. For an active label subtract the
+variational equations at $\omega$ and $\omega_i$. The initial
+difference is zero, including at the low label. The generator
+difference is $O(\mathfrak b_i/\lambda_j)$, and the difference
+of the terms containing $\partial_y c$ costs
+$O(\norm{h_i(0)}+\mathfrak b_i/\lambda_j)$ by the active estimate
+above. Hence the active derivative difference satisfies the latter
+bound as well. Differentiating the squares and cancelling the active
+central terms gives
+\[
+ \abs{\partial_y X}\le C\Bigl(
+ N_2(\bZ)+\sum_{i=(l,d)}\lambda_l^2\norm{h_i(0)}
+             +\lambda_j^{-1}\mathcal H_R\Bigr)
+\]
+throughout the arc, with $N_2$ taken at its start. The derivative
+of the initial low root differs from the ideal derivative at
+$\fq^0$ by at most this bound plus $C\abs{\cT(0)-E}$, by the
+root formula. Since $\lambda_j^{-1}\le\vr_j$, comparison of the
+central variational equations and differentiation of the transverse
+hitting time give (c) with the stated error, including the external
+transfer on returns. In particular $\partial_y\fq(0)$ need not
+vanish, but the terms from the active corrections carry a factor
+$\norm{h_i(0)}$.
+
+\paragraph{Estimates for the histories.}
+Use the \emph{full} damped transfers $W_{\omega,s}$ for the
+histories. On a passive central label
+$W_{\omega_i,s}=\ee^{-\dm_{i,s}D_s}T_{i,s}$, where $T_{i,s}$ is
+the reduced matrix used in the tests. For one arc, omitting $s$,
+we claim
+\begin{equation}\label{eq:Tomega}
+\begin{aligned}
+ \abs{W_\omega}&\le\ee^{C\lambda_l/\lambda_j},\\
+ \abs{W_\omega-W_{\omega_i}}&\le C \mathfrak b_i\lambda_j^{-1}
+                                   \ee^{C\lambda_l/\lambda_j},\\
+ \abs{W_\omega-\tilde W_\omega}
+   &\le C\lambda_l\lambda_j^{-1}\ee^{C\lambda_l/\lambda_j}\Delta,\\
+ \abs{(W_\omega-W_{\omega_i})-(\tilde W_\omega-\tilde W_{\omega_i})}
+   &\le C \mathfrak b_i\lambda_j^{-1}\ee^{C\lambda_l/\lambda_j}\Delta .
+\end{aligned}
+\end{equation}
+We prove the estimates for concatenations as well.
+For a step issuing from $s$ the physical time unit is
+$\ell_s=1/\lambda_{j(s)}$, so the elapsed time is
+$\ell_s D_s\le C\ell_s\le Cr_s$ with $r_s=\vr_{j(s)}$.
+At a middle $s_m$ with $m\ge1$ the step arriving there uses
+$\ell_{s_m-1}=1/\lambda_{j(m-1)}$ and the step leaving it uses
+$\ell_{s_m}=1/\lambda_{j(m)}$. The ratio is at most $a$.
+After parametrizing each step on a unit interval the matrix is
+\[
+ L_\omega(s+z)=\ell_s D_s
+ \begin{pmatrix}0&\omega\\
+ -\omega c_s(D_sz)&-2\sqrt\beta\,\gamma(\omega)
+ \end{pmatrix},\qquad 0\le z<1 .
+\]
+Let $a_s$ bound the differences of the two scaled durations and
+of the two functions $c_s(D_s\,\cdot)$ on the unit interval.
+For two trial paths on the same nodes we can take $a_s=C\Delta_s$
+by the arc estimates, including the bound on $c_s'$. Here
+$\Delta_s$ is \eqref{eq:Deltah} at the source of the step in
+its outgoing reading.
+
+Write $\partial$ for subtraction of the value at $\omega_i$,
+and $\delta$ for subtraction of the value on the other path.
+Entry by entry, using both oscillation bounds on $B_i$, we have
+\[
+ \begin{aligned}
+ \abs{L_\omega}&\le C\lambda_l\ell_s,&
+ \abs{\partial L_\omega}&\le C \mathfrak b_i\ell_s,\\
+ \abs{\delta L_\omega}&\le C\lambda_l\ell_s a_s,&
+ \abs{\delta\partial L_\omega}&\le C \mathfrak b_i\ell_s a_s .
+ \end{aligned}
+\]
+In particular the change of duration in the damping entry costs
+$2\sqrt\beta\,\ell_s\abs{\delta D_s}
+ \abs{\gamma(\omega)-\gamma(\omega_i)}$ in the last estimate.
+
+For any finite string of steps put $B_\Sigma=\sum_s\ell_s$ and
+$A_\Sigma=\sum_s\ell_s a_s$. Let $U_\omega$ be the fundamental matrix
+for this concatenation starting at $I$. Each subtransfer is bounded
+by $\ee^{C\lambda_l B_\Sigma}$. Variation of constants for
+$\partial U_\omega$ and $\delta U_\omega$ gives the bounds
+$C \mathfrak b_i B_\Sigma\ee^{C\lambda_l B_\Sigma}$ and
+$C\lambda_l A_\Sigma\ee^{C\lambda_l B_\Sigma}$, respectively. Indeed their
+forcings are $(\partial L_\omega)U_{\omega_i}$ and
+$(\delta L_\omega)\tilde U_\omega$. On subtracting the equations
+for $\partial U_\omega$ along the two paths the forcing becomes
+\[
+ (\delta L_\omega)\partial\tilde U_\omega
+ +(\delta\partial L_\omega)\tilde U_{\omega_i}
+ +(\partial L_\omega)\delta U_{\omega_i}.
+\]
+All three differences have zero initial value. The mixed difference
+is therefore bounded by
+\[
+ C\mathfrak b_i(1+\lambda_l B_\Sigma)A_\Sigma\ee^{C\lambda_l B_\Sigma}
+ \le C\mathfrak b_i A_\Sigma\ee^{C'\lambda_l B_\Sigma}.
+\]
+This proves \eqref{eq:Tomega} on one step and the corresponding
+bounds for any prefix.
+
+\paragraph{Recovery from a central path.}
+We now use $s$ as a node index in $Y_i,Z_i,h_i$ and set
+$h_i(0,\cdot)=0$. Given the states through
+node $s$, compute the arc at $s$ and its transfers $W_{\omega,s}$
+for all $\omega\in B_i$. Write
+$\mathsf T_\omega(s+1)=W_{\omega,s}\cdots W_{\omega,0}$ and put
+\begin{equation}\label{eq:hist}
+ h_i(s+1,\omega)=
+ \bigl(\mathsf T_\omega(s+1)-\mathsf T_{\omega_i}(s+1)\bigr)Z_i(0).
+\end{equation}
+All labels use the same history of coefficients and durations,
+regardless of their changes of role. The prescription determines
+every deviation at $s+1$ before the low velocity there is known.
+Now use the prescribed section coordinates, passive central pairs
+and energy at $s+1$ to recover that velocity by the root formula.
+At a middle this produces one state for both readings. The
+construction applies also to trial paths whose nodes may fail to
+match the arc endpoints.
+Suppose that the central section coordinates and passive central
+pairs match at each step and the energies satisfy
+$\cT_{s+1}=\cT_s-\loss(\bZ_s)$. Then
+\begin{equation}\label{eq:orbith}
+ Z_i(s)=\mathsf T_{\omega_i}(s)Z_i(0),\qquad
+ Y_i(s,\omega)=\mathsf T_\omega(s)Z_i(0)
+\end{equation}
+for every $i$, every $s$ and all $\omega\in B_i$, with identity
+products at zero.
+Assume \eqref{eq:orbith} at $s$. For every label, active or
+passive, the actual endpoint is $\mathsf T_\omega(s+1)Z_i(0)$
+on $B_i$. Subtracting its own value at $\omega_i$ gives precisely
+\eqref{eq:hist}, also for the low label of the target section.
+Thus the two states already agree in all deviations. Both have
+zero central low displacement and agree in all other central pairs
+by the matching conditions. Integration of $\cT'=-p$ gives the
+same energy at the endpoint as at the prescribed node. Hence
+$R_x,R_v,\bar h_v$ and the quadratic equation for the low velocity
+coincide. Transversality selects the same branch near the reference
+crossing, so the low velocities agree as well. This proves
+\eqref{eq:orbith} by induction and gives a solution of
+\eqref{eq:cluster}.
+
+On any history we have
+$B_\Sigma=\sum_s\ell_s\le\sum_s\vr_{j(s)}=O(D_R)=o(1)$
+by \eqref{eq:sumrho}. Hence for
+bounded initial central pairs, \eqref{eq:hist} gives
+\begin{equation}\label{eq:hsmall}
+ \norm{h_i(s)}\le C\mathfrak b_i\ee^{C\lambda_l}\le\mathfrak h_l .
+\end{equation}
+For two histories on the same nodes the mixed bound gives
+\begin{equation}\label{eq:hdiff}
+ \norm{h_i(s)-\tilde h_i(s)}
+ \le\mathfrak h_l\Bigl(\abs{Z_i(0)-\tilde Z_i(0)}
+       +\sum_{s'<s}\ell_{s'}\Delta_{s'}\Bigr),
+\end{equation}
+after increasing the lower bound on $R$. The prefix ending at $s$
+uses the errors $\ell_{s'}\Delta_{s'}$ of the steps starting at
+$s'<s$, including the last incoming step when $s$ is a middle.
+There is no term from a step starting at $s$. The estimates are
+uniform in the number of steps, since the factor $\mathfrak b_i$
+is retained before summing and
+$C\mathfrak b_i\ee^{C\lambda_l}\le\mathfrak h_l$ for large $R$.
+
+\paragraph{Passage through Sections~\ref{sec:arcs}--\ref{sec:inverse}.}
+For paths satisfying \eqref{eq:small}, the augmented quantities
+still obey \eqref{eq:sigma}. Indeed $\mathfrak h_l\le\ve_l^4$
+for large $R$ by $S_l\le\lambda_l$, so
+\[
+ \sum_i(1+\rho_i)^2\norm{h_i}=o(1),\qquad
+ \sum_i\rho_i(\norm{h_i}+\mathfrak b_i)
+  \le\frac C{\lambda_j}\sum_l\lambda_l\mathfrak h_l=o(1)\vr_j .
+\]
+The terms added to $X'$ by the differences between integrated
+and central products cost $O(\mathcal H_R/\lambda_j)$ by the
+pointwise deviation estimate. The same bound holds in $V'$ since
+$\abs{\dm_\omega-\dm_i}\le C\mathfrak b_i/\lambda_j$. In particular
+\eqref{eq:qdrift} holds on orbits and \eqref{eq:Tframe} holds on
+tame paths for the central pairs and reduced transfers. At a middle
+$\cT$ and the full integrated squares in $X,V$ agree in the two
+readings. The difference of parameters
+therefore comes only from the central squares changing roles.
+To apply Lemma~\ref{lem:far}, compare the values of $c$ at a join
+using the same active labels on both sides. The central active
+squares satisfy the estimate in that proof. The remaining term
+$\beta+X$ is the first component of $\fq$ at a node. It varies by
+$O(\vr_j)$ along the incoming arc by the estimate on $X'$ above.
+Thus the sum of the absolute jumps of $c$ is $O(\kappa(R))$ by
+\eqref{eq:tame}. For the derivative term, the uniform bound on
+$\abs{c'}$ in each arc's own time unit gives the same sum of
+reciprocal frequencies as in Lemma~\ref{lem:far}.
+The invariant forms of Lemma~\ref{lem:old} and the inverse of
+Section~\ref{sec:inverse} concern unchanged ideal systems.
+All tests and prepared lines use the reduced central transfers.
+The solutions $\zeta_i$ use the physical factors in \eqref{eq:zetad},
+including their reciprocals going backwards. The comparison of
+these factors uses only the duration bound with \eqref{eq:Deltah}.
+
+\paragraph{The model for the added edge.}
+Impose the stage conditions of Section~\ref{sec:induct} on the
+central pairs, using the full $\cT$ and the modified $\fq$.
+In Lemma~\ref{lem:linearize} take equal passive central pairs,
+energy and initial deviations in both states. Keep the coordinate
+bounds in that lemma and impose
+\[
+ \vr_j+\abs{\cT-E}+N_2(\bZ)+
+          \sum_{i=(l,d)}\lambda_l^2\norm{h_i}\le\kappa' .
+\]
+Here $N_2(\bZ)\le R^{-2}r_0^2$ by the augmented neighbourhood
+condition and the last sum is at most $\mathcal H_R=o(1)$.
+The arc estimates then give the same linearization. Summing
+the losses from $\cT_0=E$ gives $0\le E-\cT_s\le C D_R$ on a
+stage orbit. Together with the parameter drift estimate this
+gives the same a priori improvement as in Lemma~\ref{lem:apriori}.
+For later use we record Lemma~\ref{lem:weights}(iii) in the form
+\begin{equation}\label{eq:wmono}
+ \ww^M_{s'}\le a^2\ww^M_s,\qquad
+ \sum_{r<s}\ell_r\ww^M_r\le C D_R\ww^M_s
+ \qquad(s'\le s\le s_{M+1}),
+\end{equation}
+since $\ell_r\le\vr_{j(r)}$.
+
+In Step~1 of Proposition~\ref{prop:extend} put $j=j(M)$ and retain
+all frequencies of the old labels
+$i\in\mathcal O=\{(l,d):l\le j-K-3\}$.
+Initialize $\hat Y_i(s_M,\omega)$ for $i\in\mathcal O$ and
+$\hat\cT_{s_M}$ by their values on the old orbit. If $M=0$,
+$\mathcal O$ is empty and the initial energy is $E$. For each node
+$s=(M,k)$ of the added edge put
+\[
+ X=\sum_{i\in\mathcal O}\int(\hat Y_i^x)^2\dd\nu_i,\quad
+ V=\sum_{i\in\mathcal O}\int(\hat Y_i^v)^2\dd\nu_i,\quad
+ \hat\fq_s=(\beta+X,\hat\cT_s-V-M_\beta(X)).
+\]
+For $s<s_{M+1}$ put $m_*=M$ if $k<0$ and $m_*=M+1$ otherwise.
+Use the ideal periodic orbit at $P_{m_*}(\hat\fq_s)$ for one period
+$T_*$ in the time unit of edge $M$, even if $M+1$ changes
+generation. Along its coefficient let
+$Y^\circ_{i,s}(\tau,\omega)$ evolve from $\hat Y_i(s,\omega)$ by the
+full damped passive equation at $\rho_\omega,\dm_\omega$.
+Take the end values as $\hat Y_i(s+1,\omega)$ and put
+\begin{align*}
+ \hat\cT_{s+1}&=\hat\cT_s-\hat L^\circ_s,\\
+ \hat L^\circ_s&=4\int_0^{T_*}
+   \left(\sum_{i\in\mathcal I_{m_*}^\circ}\dm_i(v_i^*)^2+
+   \sum_{i\in\mathcal O}\int\dm_\omega
+           (Y^{\circ,v}_{i,s}(\tau,\omega))^2\dd\nu_i\right)\dd\tau ,
+\end{align*}
+where $\mathcal I_{m_*}^\circ$ denotes both labels of the full periodic
+solution. In particular the first sum includes the low velocity, recovered
+at the section from the signed energy root and then evolved over the period.
+The vanishing of the low displacement at the section does not remove its
+dissipation. Thus the old
+clusters enter the model loss with their actual damping. The
+auxiliary evolution uses the target period already at the flight
+$k=0$, whereas the tests use the ideal flight itself. Define
+$\hat Z_i,\hat h_i$ for $i\in\mathcal O$ by central evaluation
+and subtraction. For $i\notin\mathcal O$ take zero deviations in the new
+model. Use zero central pairs for the remaining passive labels and
+$\hat y_s=P_{M,k}(\hat\fq_s)$ for the active coordinates.
+The active deviations are zero, so the ideal energy at $\hat\fq_s$
+gives exactly the signed root for $\hat\cT_s$.
+For $M\ge1$ the incoming model at $s_M$ is still the old orbit.
+
+Prepare one list of $n_M^-+W$ updates with the source period,
+writing $\fq^\natural(r)$ for the parameter after $r$ updates.
+For the candidate $n=n_M^+$ retain just its first $n$ steps.
+With $r=s-s_M$ and $k=r-n$, the actual split in the auxiliary
+evolution is
+\[
+ \begin{array}{ll}
+  0\le r<n & \text{source period at mark } M,\\
+  n\le r<n+1+n_{M+1}^- & \text{target period at mark } M+1 .
+ \end{array}
+\]
+Thus $\hat\fq_{(M,-n+r)}=\fq^\natural(r)$ for $0\le r\le n$.
+The update starting at $r=n$ and the next $n_{M+1}^-$ updates
+use the target period. Only the retained list and this finite
+continuation enter the model for that candidate.
+
+For $i\in\mathcal O$ the
+initial sup norm on the new edge is $O(\ve_l^{7/2}+\mathfrak h_l)$
+by \eqref{eq:oldsize} and \eqref{eq:hsmall}. The bound
+$\rho_\omega\le\rho_*$ holds throughout $B_i$ by \textup{(K2)},
+since $j\ge l+K+3$ and $1+\mathfrak b_i/\omega_i\le a^2$ for large $R$.
+As long as the sup norms remain at most $\ve_l^2$ and the
+parameters stay in $\mathcal Q$, one step changes the model
+energy by $O(\vr_j)$ and $X,V$ by at most
+$C\lambda_j^{-1}\sum_l\lambda_l\ve_l^4$. Indeed each old
+transfer differs from $I$ by $O(\rho_\omega)$. The total
+variation of the model parameters is $O(H_{j+1}\vr_j)=o(1)$.
+At each old frequency the full transfer differs from
+$\ee^{-\dm_\omega T_*}U_{m_*}(\rho_\omega;\hat\fq_s)$ by
+$O(\dm_\omega)$, by variation of constants in the reduced equation.
+The sum of these errors is $O(H_{j+1}\vr_j)=o(1)$ for each old
+label, uniformly on its cluster. The invariant forms of
+Lemma~\ref{lem:old} thus give a uniform product bound, with
+only one change of mark. This improves the sup norm bound to
+$\ve_l^3$ and rules out a first exit, since the initial parameter
+is $o(1)$ from $\fq^0$ by smallness of the old labels and the
+total loss bound on the old orbit.
+
+For $M\ge1$ the two models at $s_M$ have the same energy
+and the same full pairs on $\mathcal O$. The outgoing model
+omits the other incoming passive squares and the signed corrections
+to the incoming active squares. The former are bounded by
+$C(\ve_l^2+\mathfrak h_l^2)$ per label and the latter by
+$C\mathfrak h_l$, since the central active pairs are bounded.
+The parameter jump therefore costs at most
+\[
+ C\sum_{i=(l,d)\notin\mathcal O}(\ve_l^2+\mathfrak h_l)
+ \le C\delta_M\sum_l\ve_l^{7/4}=o(1)\delta_M,
+\]
+using $\mathfrak h_l\le\ve_l^4$ and $\ve_l^{1/4}\le\delta_M$ on
+this set by Lemma~\ref{lem:weights}(iv). This proves
+\eqref{eq:modelsize}. The list $\fq^\natural(r)$ is independent
+of $n_M^+$, so the phase argument of Step~2 applies.
+
+\paragraph{The box and the history error.}
+In Step~3 fix the support $\mathcal L_{M+1}$ and impose
+\eqref{eq:box1}, \eqref{eq:box2} on the central coordinates and
+\eqref{eq:box3} on the energies. At each node use one energy and all
+the central pairs except the low pair. The energy and the pairs
+identified by label have a single value at a middle. This gives the
+same finite-dimensional compact convex box. For nonemptiness take
+the independent coordinates of the old orbit through $s_M$ and
+those of the model thereafter, or just the model if $M=0$.
+At $s_M$ for $M\ge1$ use \eqref{eq:modeljump} in the
+outgoing reading with the parameter jump just proved. The
+newly introduced pair, if present, vanishes on the old orbit,
+and the removal bound \eqref{eq:zends} applies to any newly
+passive pair. The pairs in $\mathcal O$ and the energy agree
+exactly. Thus the same choice $\hat C\ge C_*+1$ suffices.
+Recompute the deviations and low velocities from these coordinates
+as for every point of the box. This recovers the old orbit through
+$s_M$ when $M\ge1$, since the reconstruction up to a node uses only
+the prescribed coordinates up to that node. The new model itself
+need not be a history.
+
+This reconstruction is well defined by induction. Initially the
+deviations vanish. At each successive node \eqref{eq:hsmall} for
+the prefix already constructed, the box bounds and
+$\abs{\hat\cT_s-E}=O(D_R)$ give the augmented \eqref{eq:near}
+and a uniformly positive radicand. In fact
+\[
+ N_4(\bZ_s)+\sum_i\lambda_l^2\norm{h_i(s)}
+ \le 2\sum_l\lambda_l^4\ve_l^2+\mathcal H_R=o(1).
+\]
+The root, the next transverse arc and
+the transfers are continuous functions of the inputs, using sup
+norms on the finitely many clusters. Thus the deviations given
+by \eqref{eq:hist} are continuous functions of the independent
+coordinates. They impose no further constraints on the box.
+
+For $i\in\mathcal O$ let $\hat{\mathsf T}_\omega(s)$ be the product
+of full transfers up to $s$, first on the old orbit through
+$s_M$, then on the auxiliary periodic steps. By \eqref{eq:orbith}
+on the old orbit, for all $s\ge s_M$ the model deviations satisfy
+\[
+ \hat h_i(s,\omega)=
+   \bigl(\hat{\mathsf T}_\omega(s)-\hat{\mathsf T}_{\omega_i}(s)\bigr)
+       \hat Z_i(0)\qquad(i\in\mathcal O).
+\]
+Thus \eqref{eq:hsmall} applies also to these deviations. This
+identity only uses the auxiliary evolution on $\mathcal O$.
+
+At $s_M$ for $M\ge1$ the trial state uses one history, while the
+comparison model depends on the reading. On edge $M-1$ it uses the
+old orbit for every label, extended by zero on newly added labels.
+On edge $M$ it retains the old deviations on $\mathcal O$ alone.
+At earlier middles both model readings use the old orbit.
+We now prove, in each reading, that
+\begin{equation}\label{eq:hbox}
+ \sum_{i=(l,d)}\lambda_l\norm{h_i(s)-\hat h_i(s)}\le o(1)\ww_s^M
+ \qquad(0\le s\le s_{M+1}).
+\end{equation}
+Write $\ww_s=\ww_s^M$. As $\lambda_l\ge1$, the left side
+controls the unweighted sum in \eqref{eq:Deltah}.
+Assume the weaker bound $\ww_r$ at all earlier nodes $r<s$,
+in both readings where applicable. Then \eqref{eq:Deltah} and
+the box inequalities give $\Delta_r\le C'\ww_r$ there, with
+$C'$ fixed after $C_4,\hat C$. At a middle the larger of the
+two applicable distances is also an upper bound.
+For $M\ge1$ the initial differences of all central pairs are
+bounded by $C'\ww_0$ by the root formula at zero.
+For $s<s_M$, and for $s=s_M$ on edge $M-1$ when $M\ge1$,
+use \eqref{eq:hdiff},
+\eqref{eq:wmono} and Lemma~\ref{lem:weights}(iii) to get the bound
+\[
+ C'\sum_i\lambda_l\mathfrak h_l
+    \Bigl(\ww_0+\sum_{r<s}\ell_r\ww_r\Bigr)
+ \le o(1)\ww_s .
+\]
+In the new reading at $s_M$ and subsequently, the model
+deviations for $i\notin\mathcal O$ vanish. The corresponding
+weighted norms on the trial path sum to at most
+$\sum_{i\notin\mathcal O}\lambda_l\mathfrak h_l=o(1)\delta_M$
+by Lemma~\ref{lem:weights}(iv). For $i\in\mathcal O$ the two model
+deviations at $s_M$ agree. This takes care of both readings
+there and of all labels if $M=0$.
+
+It remains to consider $s>s_M$ and $i\in\mathcal O$. For
+$s_M\le r<s$ compare the actual step issuing from $r$ with the
+model period for that step. Use $d_r$ on edge $M$, including its
+outgoing value at $s_M$. We can take $a_r$ to be the bound in
+Step~5,
+\[
+ \mathcal E_r=C\ee^{-\mu d_r}+C'\ww_r ,
+\]
+with $C$ independent of $C_4,\hat C$. On a return compare the
+coefficient, duration and active central pairs first with the
+reference arc at $\hat\fq_r$. The arc estimates, $\vr_j\le\ww_r$,
+the box and the induction hypothesis give errors $O(C'\ww_r)$.
+Comparison with the corresponding periodic orbit then costs
+$O(\ee^{-\mu d_r})$ by \eqref{eq:refdecay} and smooth dependence of
+the return. Extend the periodic orbit by zero in the missing active
+label on a switch. The uniform time derivative bounds give the
+same errors after changing the intervals to unit length. On the
+flight $d_r=0$ and boundedness suffices.
+Geometric summation and Lemma~\ref{lem:weights}(ii) give
+\[
+ \sum_{s_M\le r<s_{M+1}}\mathcal E_r\le C+C'B_M,\qquad
+ \sum_{s_M\le r<s}\ell_r\mathcal E_r\le C/\lambda_j
+\]
+for sufficiently large $R$ since $B_M=o(1)$ uniformly in $M$.
+The mixed estimate for the two concatenations therefore gives
+\[
+ \norm{h_i(s)-\hat h_i(s)}
+ \le C'\mathfrak h_l\Bigl(\ww_0+
+      \sum_{r<s_M}\ell_r\ww_r+\lambda_j^{-1}\Bigr)
+ \le C''\mathfrak h_l\ww_s ,
+\]
+by \eqref{eq:wmono} and $\lambda_j^{-1}\le\vr_j\le a\ww_s$
+on the added edge. The factor $a$ allows for the terminal middle
+$s_{M+1}$, where $j(s_{M+1})$ may be $j+1$.
+Multiplication by $\lambda_l$ and summation
+close the induction with the stronger bound \eqref{eq:hbox}.
+
+In \eqref{eq:Deltah} the passive central differences now cost
+$C\sum_l\lambda_l\ve_l^{3/2}\ww_s=o(1)\ww_s$. The sharper
+parameter comparison retains the coefficient one of the energy
+difference, and the active central changes in the corrections
+carry $\mathfrak h_l$. We obtain
+\[
+ \Delta(\bZ_s,\hat\bZ_s)\le(2\hat C+C_4+1)\ww_s,\qquad
+ \abs{\fq_s-\hat\fq_s}\le(C_4+o(1))\ww_s .
+\]
+This gives \eqref{eq:close} and hence \eqref{eq:That} for the
+reduced central transfers in the ranges used there. Thus every
+path passes the tests with the loss of margin allowed in Step~3.
+
+\paragraph{Loss and the fixed point.}
+Use the map of Step~4 with the full cluster losses in
+\eqref{eq:Tsharp}. For $M\ge1$ the old model up to $s_M$ is an
+orbit. By the comparison of losses in part (e) and
+Lemma~\ref{lem:weights}(iii), for $s\le s_M$ we have
+\[
+ \abs{\cT_s^\sharp-\hat\cT_s}
+ \le C'\sum_{r<s}\vr_{j(r)}\ww_r=o(1)\ww_s .
+\]
+For $M=0$ this is just equality of the initial energies.
+For each new step $s=(M,k)$ compare the loss with $\hat L^\circ_s$.
+On the common time interval the active central velocities differ
+from the periodic ones by at most $\mathcal E_s$ as above, and the
+difference of durations is at most $\mathcal E_s$. Hence the active
+central loss differs by at most $C\vr_j \mathcal E_s$, including the extra
+part of the longer interval. On each active cluster the change
+in passing from the central rate to the integral is at most
+\[
+ C\dm_i(\mathfrak h_l+\mathfrak b_i/\lambda_j)+C \mathfrak b_i/\lambda_j
+ \le C\lambda_j^{-1}\lambda_l(\mathfrak h_l+\mathfrak b_i).
+\]
+Here the last summand on the left uses the oscillation of the
+damping itself.
+
+For each $i\in\mathcal O$ compare the two full damped evolutions
+at the same $\omega$. Their initial difference is at most
+$\ve_l^{1/2}\ww_s+\norm{h_i(s)-\hat h_i(s)}$, and each velocity
+is $O(\ve_l)$. On the common interval variation of constants adds
+at most $C\rho_i\ve_l \mathcal E_s$ to a constant times this initial bound.
+Since $\dm_\omega\le C\vr_j$ here, the total difference for the
+old labels, including the extra time interval, is bounded by
+\[
+ C\vr_j\sum_{i\in\mathcal O}\left(
+ \ve_l^{3/2}\ww_s+\ve_l\norm{h_i(s)-\hat h_i(s)}
+ +(1+\rho_i)\ve_l^2 \mathcal E_s\right).
+\]
+All remaining passive labels have $l\ge j-K-2$ and contribute at
+most $C\lambda_l\ve_l^2/\lambda_j$ each by the forward transfer
+bound. The active labels are also in this high range. Thus by
+\eqref{eq:hbox},
+\[
+ \abs{\loss(\bZ_s)-\hat L^\circ_s}\le
+ C\vr_j\ee^{-\mu d_s}+C'\vr_j\ww_s+
+ \frac C{\lambda_j}\sum_{i=(l,d),\,l\ge j-K-2}
+          \lambda_l(\ve_l^2+\mathfrak h_l+\mathfrak b_i).
+\]
+The first term sums to at most $C\vr_j$ over the edge and
+the second to at most $C'\vr_j B_M=o(1)\vr_j$ by
+Lemma~\ref{lem:weights}(ii). In the last sum use
+$H_{j+1}\le\lambda_{j+1}\le C_K\lambda_l$ for the indicated
+labels. Multiplying by the number of steps thus costs at most
+$C_K\lambda_j^{-1}\sum_i\lambda_l^2(\ve_l^2+\mathfrak h_l+\mathfrak b_i)
+=o(1)\vr_j$. For every node on the added edge this gives
+\[
+ \abs{\cT_s^\sharp-\hat\cT_s}\le o(1)\ww_{s_M}+C_5\vr_j
+ \le (a+1)(C_5+1)\ww_s ,
+\]
+since $\ww_{s_M}\le2\vr_j$ and $\vr_j\le a\ww_s$ there.
+The constant $C_5$ is independent of $C_4,\hat C$. Thus we
+fix $C_5$, then $C_4$, then $\hat C$ as in Step~5, and choose
+the lower bound on $R$ last for the fixed family of waits.
+
+On the old steps give the intermediate state $\bZ'_s$ the
+coordinate $y_s$ of the trial path and the deviations, energy
+and passive central pairs of $\hat\bZ_s$.
+Then $\Delta(\bZ_s,\bZ'_s)\le(C_4+o(1))\ww_s$ by
+\eqref{eq:box2}, \eqref{eq:box3} and \eqref{eq:hbox}.
+The comparison with $\hat\bZ_s$ varies $y$ at fixed deviations
+and energy as required by the linearization. On returns the full
+central external transfer acts on the central external input,
+retaining the extra decay in the residual estimates. On new steps
+the four terms of the active residual in Step~5 have the same
+weighted bounds by the arc, parameter and model estimates.
+The comparison of the prepared lines at the external boundaries
+uses only the reduced central transfers.
+For the last passive comparison on the added edge the two physical
+central transfers differ by $O(\rho_i \mathcal E_s)$ for $i\in\mathcal O$,
+by the common damping and the duration estimate. Products of the
+input transfers forward in time satisfy the bound of
+Corollary~\ref{cor:cost} since each physical factor
+$\ee^{-\dm_{i,s}D_s}$ is at most one. This proves invariance of
+the box with the same order of constants as in Step~5.
+
+The map is continuous since the reconstruction and losses are
+continuous, the normalized lines depend continuously on the
+transfers and the finite linear problem has a unique solution.
+Brouwer's theorem applies to the finite-dimensional box. At a
+fixed point Step~6 gives matching central coordinates, passive
+central pairs and energies, so \eqref{eq:orbith} follows by the
+low-root argument. This proves the cluster version of
+Proposition~\ref{prop:extend} and hence of Corollary~\ref{cor:stages}.
+
+\subsection{The limit in the power domains}
+As in Section~\ref{sec:limit}, take a diagonal subsequence of
+the finite-stage crossing times. The step duration in physical time
+is $D_s/\lambda_{j(s)}$, so
+\[
+ t(s+1)-t(s)\ge C^{-1}\ell_s>0,\qquad
+ 0<T_w=\lim_s t(s)\le C\sum_j H_{j+1}/\lambda_j<\infty
+\]
+by \eqref{eq:time}.
+The initial central coordinates converge by
+Proposition~\ref{prop:extend} and Lemma~\ref{lem:weights}(ii),
+including the low velocity by its root formula and dominated
+convergence of the passive sums. The proof of \eqref{eq:initial}
+uses just the central transfers, the prepared lines and the
+switch endpoint bounds. It therefore gives the same estimate
+for these limiting initial pairs.
+
+For $[0,t_*]\subset[0,T_w)$ choose a node $s$ with $t(s)>t_*$.
+Eventually $t^{(M)}(s)>t_*$. The arc estimates up to this fixed
+node bound $c^{(M)}$ and its physical time derivative independently
+of $M$. Along a further diagonal subsequence $c^{(M)}$ converges
+locally uniformly to $c$ on $[0,T_w)$. For each fixed $i$, the
+linear integral equation then gives uniform convergence of
+$Y_i^{(M)}$ on $[0,t_*]\times B_i$ to a pair $Y_i$. All but
+finitely many labels are passive throughout this time interval.
+For them the node bounds and the uniform subtransfer estimate give
+$\abs{Y_i^{(M)}(t,\omega)}\le C(\ve_l+\mathfrak h_l)$ on every
+arc up to the chosen node. These majorants remain summable after
+multiplication by any fixed power of $\lambda_l$. Thus the
+coefficient and energy identities pass to the limit, including
+the integrated loss since $\gamma(\omega)\le\Up_l\le\lambda_l$ on
+$B_i$. We obtain \eqref{eq:cluster} for the limiting pairs.
+Every partial loss is nonnegative and at most the full arc loss,
+which is $O(\vr_j)$ on generation $j$. Summing before passage to
+the limit gives, as in \eqref{eq:retained},
+\[
+ E-C D_R\le\cT(t)=E-4\sqrt\beta\int_0^t
+  \sum_i\int\gamma(\omega)v_i(r,\omega)^2\dd\nu_i(\omega)\dd r
+ \le E \qquad(0\le t<T_w).
+\]
+
+Set $f_i(t,\omega)=x_i(t,\omega)/\omega$ on $B_i$. The series
+\[
+ w(t)=\sum_i f_i(t,A^{1/2})g_i,\qquad
+ w'(t)=\sum_i v_i(t,A^{1/2})g_i
+\]
+converge locally uniformly in every $D(A^q)$ with its graph norm.
+The same is true of the differentiated series by
+\eqref{eq:cluster} and $\omega+\gamma(\omega)\le C\lambda_l$
+on each $B_i$. In particular the projection onto the complement
+of $\bigcup_i B_i$ annihilates $w(t),A^{1/2}w(t)$ and $w'(t)$ at
+every time. Orthogonality gives
+$c=\beta+\norm{A^{1/2}w}^2$ and the equations give
+$w''=-2\sqrt\beta\,\gamma(A^{1/2})w'-cAw$.
+Repeated differentiation of these two identities, using arbitrarily
+high power domains at each preceding order, yields
+$w\in C^\infty([0,T_w);D(A^q))$ for every $q\ge0$.
+
+Each time in the interior of a limiting edge eventually belongs to
+that same edge in the finite systems. Hence the passive bound holds
+for all its passive labels, and extends to both endpoints by continuity.
+Put $P(t)=\sum_i\int\abs{Y_i(t,\omega)}^2\dd\nu_i$.
+For sufficiently large $R$ we have
+$E/2\le\cT(t)\le\max(1,\beta)P(t)+P(t)^2/2$.
+Thus $P(t)$ is bounded below
+by a fixed positive constant. The passive contribution is $o(1)$
+uniformly in the edge. Consequently for all sufficiently large $R$,
+\[
+ \sum_{i\in\act(m)}\int\abs{Y_i(t,\omega)}^2\dd\nu_i\ge c_0>0
+ \qquad(t(s_m)\le t\le t(s_{m+1})).
+\]
+These intervals cover $[0,T_w)$ and their indices tend to infinity
+as $t\uparrow T_w$. Every frequency in an active cluster is at least
+$c_1\lambda_{j(m)}$. Thus for every $\sigma>0$,
+\[
+ \begin{aligned}
+ \norm{A^{1/2+\sigma}w(t)}^2+\norm{A^\sigma w'(t)}^2
+ &=\sum_i\int\omega^{4\sigma}\abs{Y_i(t,\omega)}^2\dd\nu_i\\
+ &\ge c_0(c_1\lambda_{j(m)})^{4\sigma}\longrightarrow\infty .
+ \end{aligned}
+\]
+For each $N$ the projection $Q_N=\mathsf E((N,\infty))$ satisfies
+$\norm{Q_N A^{1/2}w(t)}^2+\norm{Q_N w'(t)}^2\ge c_0$ for all
+$t$ sufficiently close to $T_w$. A strong energy limit would satisfy
+this bound for every $N$, contrary to $Q_N\to0$ strongly by
+continuity from above of each finite vector spectral measure.
+
+Finally set $u(t)=\beta^{-1/2}w(\beta^{-1/2}t)$ and
+$T=\sqrt\beta\,T_w$. This gives \eqref{eq:abstract} and preserves
+both limiting assertions. The doubled energy of $u$ is
+$\beta^{-2}\cT(t/\sqrt\beta)$, so its decrease is at most
+$C\beta^{-2}D_R$ up to the endpoint. By \eqref{eq:cons} this
+is less than $\eta$ for large $R$. The earlier change from $A$
+to $B$ preserves the doubled energy, since it preserves both the
+velocity and the strain at corresponding times.
+
+To check the spectral solution convention
+in Section~\ref{sec:global}, choose representatives $\hat g_i$
+supported on $\{\lambda\in B_i\}$. On this set the representatives of
+$w,w'$ are $f_i(t,\lambda)\hat g_i$ and $v_i(t,\lambda)\hat g_i$.
+Set both to zero off the union. Disjointness and the pointwise
+equations \eqref{eq:cluster} give \eqref{d-eq:modal} after rescaling,
+outside a single null set for all times.
+
+The data belong to $\mathsf E([1,\infty))H$.
+Their combined spectral measure vanishes off the union of the
+clusters and on $B_i$ equals
+\[
+ \bigl(\beta^{-1}\omega^{-2}x_i(0)^2+
+             \beta^{-2}v_i(0)^2\bigr)\dd\nu_i(\omega).
+\]
+Return to the waits of Lemma~\ref{lem:adm} for the functions in
+Theorem~\ref{thm:ops}. For $l\ge1$ and every $\omega\in B_i$,
+\[
+ 1\le\omega\le\bar\omega_i+1\le C_a\lambda_l
+   \le\lambda_{l-1+j_1},\qquad
+ \varphi(\omega)\le\sqrt{I_\gamma(\lambda_l)}H_{l-1}.
+\]
+The estimate holds on the entire cluster even at jumps of the
+weight. For $\gamma=0$ we have $\mathcal I=J(\varphi)$, and
+we can also use the family of Lemma~\ref{lem:waits} throughout,
+with $I$ in place of $I_\gamma$ in this estimate.
+For any $\Theta,q>0$, \eqref{eq:absorb} gives
+$\Theta\varphi(\omega)+q\log\omega\le\mu H_{l-1}$ on all
+sufficiently late clusters. The central estimate
+\eqref{eq:initial} gives the summable majorant
+$C\ee^{-\mu H_{l-1}}$ for their contributions to \eqref{eq:dataops},
+since $H_{l-1}\ge(\log\lambda_{l-1})^2$.
+The remaining finitely many clusters, including the exception $F_1$,
+have bounded weights by monotonicity. The same pair and time work
+for every choice of exponents.
+This proves Theorem~\ref{thm:ops}. \qed

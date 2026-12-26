@@ -1,0 +1,1061 @@
+\section{The induction}\label{sec:induct}
+
+Fix an exponent $\theta\in(0,1)$ and a family
+$(\Up_j,S_j,H_j)_{j\ge0}$ satisfying \eqref{H1}--\eqref{H3}.
+We distinguish the full energy $\cT_s$ from the active energy
+$E'_s=\cT_s-V_s-M_\beta(X_s)$ in \eqref{eq:q}. At a middle the
+full energy is single valued. The active energy can change when
+labels change roles. For $\gamma=0$ every loss vanishes and
+$\cT_s=E$ along an orbit, while $E'_s$ can still vary. Write
+\[
+ r_s=\vr_{j(s)},\qquad \vr_j=\Up_j/\lambda_j,\qquad
+ D_R=\sum_{j\ge0}H_{j+1}\vr_j .
+\]
+Here $j(s_m)=j(m)$ even in the incoming reading of a middle. The two
+edge scales there differ by a factor of at most $a$. The scale $r_s$
+measures errors. The time unit of a step starting at $s$ is
+$1/\lambda_{j(s)}$. We use
+\[
+ \sum_s r_s\le C D_R=o(1),\qquad
+ \sum_{l\ge0}\lambda_l^b\ve_l^c=o(1)\qquad (b\ge0,\ c>0)
+\]
+by \eqref{eq:sumrho} and \eqref{eq:epssmall}. Indeed
+$S_l\ge(\log\lambda_l)^2$ gives a bound by $\lambda_l^{-2}$ for
+each summand of the second series once $R$ is large.
+
+\paragraph{Order of the constants.}
+We first fix the finite chain, the neighborhoods $\mathcal Q,\mathcal X$
+and $\mu$ in Lemma~\ref{lem:ref}, then $\alpha=\mu/4$ and $C_a$.
+Next come $r_0,C$ in Lemma~\ref{lem:arcs} and $C_1,K_0,\rho_*,C_2$
+in Lemmas~\ref{lem:far} and \ref{lem:old}. Using the exponent
+$\theta$ in \eqref{H1}, choose $K$, then $W=4K+6$, $p$ and the
+factors $\varpi,\chi_l$ of Lemma~\ref{lem:factors}. The resulting
+finite list of types fixes the bounds in Lemma~\ref{lem:half}.
+These give $c,c'$ in Step~2 and allow us to fix $\eta_0$. Only
+then do we use the constants of Lemmas~\ref{lem:lines} and
+\ref{lem:zeta}. Next choose $\kappa_1,C_{\mathrm{inv}}$ from
+Lemma~\ref{lem:inverse} and $C_*$ from Lemma~\ref{lem:apriori}.
+
+Step~5 fixes $C_5$, then $C_4$, then $\hat C$. The first two depend
+only on the finite chain and its fixed neighborhoods. We can now
+fix the remaining constants $C_K$, including the one for the loss
+of test level. For \eqref{eq:tame} take a common majorant $\kappa(R)$
+of the bounds in Step~3 and Lemma~\ref{lem:apriori}, using in that
+lemma the single enlargement $C'$ from Step~6. The lower bound for
+$R$ is chosen last. It may depend on the fixed family, in particular
+on the rate in \eqref{H3}, or in \eqref{W2} for the undamped choice
+of Section~\ref{sec:waits}. All estimates are uniform in the stage,
+the admissible integer choices and the labels.
+
+\subsection{Stage solutions}
+
+For $M\ge0$ put
+\[
+ \mathcal L_M=\{F_0,G_0\}\cup\{i=(l,d):l\ge1,\ m_i^\iin<M\}.
+\]
+For $M\ge1$ these are exactly the labels active on some edge $m<M$.
+
+\begin{definition}\label{def:stage}
+Given $M\ge1$ and $n_0^+,\ldots,n_{M-1}^+$, a \emph{stage-$M$ solution}
+is an orbit of \eqref{eq:full} up to $C_M$, with $\cT_0=E$ and support
+contained in $\mathcal L_M$, satisfying the following conditions.
+\begin{steps}{S\arabic{enumi}}
+\item At every node and in each reading,
+\[
+ \abs{y_s^\inn-P_s^\inn(\fq_s)}\le C_*r_s,\qquad
+ \abs{y_s^\ext-P_s^\ext(\fq_s)}\le C_*\ee^{-\alpha d_s}r_s .
+\]
+The external inequality applies on switches.
+\item All passive labels satisfy \eqref{eq:small}.
+\item The reduced transfers satisfy \eqref{eq:tests} at level $\eta_0$,
+including the tests for labels yet to be introduced.
+\item For $M>0$ take the internal errors at $C_0,C_M$ relative to the
+truncated reference nodes $P_{0,-n_0^+}(\fq^+_0)$ and
+$P_{M-1,1+n_M^-}(\fq^-_{s_M})$, respectively. They belong to
+$E^u_{0,\inn}$ and $E^s_{M,\inn}$, respectively. At every switch $m<M$,
+with introduced label $i$ and removed label $i'$,
+\[
+ Z_i(s_m)\in\ell_i^\iin,\qquad Z_{i'}(s_{m+1})\in\ell_{i'}^\oout .
+\]
+\end{steps}
+Here $C_*$ is fixed in Lemma~\ref{lem:apriori}. The lines are computed
+from the orbit itself as in Section~\ref{sec:lines}, truncating the
+bands at $C_M$. In particular $\ell_{i'}^\oout=E^s_{M,\ext}$ if
+$m=M-1$. Stage zero has no arcs. We retain $s_0=0$ and the energy
+$E$, and the tests are vacuous at every level.
+\end{definition}
+
+By \eqref{eq:refdecay} and (S1), on a switch we have
+\begin{equation}\label{eq:zsize}
+ \abs{y_s^\ext}\le C\ee^{-\mu d_s}
+       + C_*r_s\ee^{-\alpha d_s}\le C\ee^{-\alpha d_s}.
+\end{equation}
+A label $i=(l,d)$ introduced on $m$ and removed on $m'$ has
+$j(m)=l-1$ and $j(m'+1)=l$. By \eqref{H1}, \eqref{eq:hm} and $a<2$,
+\[
+ n_m^+\ge S_{l-1}\ge a^{-\theta}S_l\ge S_l/2,\qquad
+ n_{m'+1}^-\ge S_l .
+\]
+Hence
+\begin{equation}\label{eq:zends}
+ \abs{Z_i(s_m)}\le C\ve_l^2,\qquad
+ \abs{Z_i(s_{m'+1})}\le C\ve_l^4 .
+\end{equation}
+Each bound applies when the corresponding endpoint is present.
+The second also applies to $F_0,G_0$. For any fixed enlargement of
+$C_*$ in (S1) the same bounds hold once $R$ is large enough, since
+$\sup_s r_s=o(1)$.
+
+\begin{lemma}\label{lem:linearize}
+Consider a step from $s$ on an edge of generation $j$ and two states
+$\bZ,\tilde\bZ$ satisfying \eqref{eq:near} at $s$, with equal passive
+pairs and equal full energy $\cT$. For a small $\kappa'>0$ assume
+\[
+ \begin{aligned}
+ &\abs{y^\inn-P_s^\inn(\fq^0)}\le\kappa',\qquad
+   \abs{y^\ext-P_s^\ext(\fq^0)}\le\kappa'\ee^{-\alpha d_s},\\
+ &\vr_j+\abs{\cT-E}+
+    \sum_{i=(l,d)\ \mathrm{passive}}\lambda_l^2\abs{Z_i}^2\le\kappa',
+ \end{aligned}
+\]
+with the same coordinate bounds for $\tilde y$. The sum is
+$N_2(\bZ)\le R^{-2}N_4(\bZ)\le R^{-2}r_0^2$ by \eqref{eq:near},
+since $\lambda_l\ge R$. Set $\xi=y-\tilde y$ and
+$\mathsf r=G_s(\bZ)-G_s(\tilde\bZ)-A_s\xi$. Then
+\[
+ \abs{\mathsf r^\inn}\le C\kappa'\abs\xi,\qquad
+ \abs{\mathsf r^\ext}\le C\kappa'
+    \bigl(\abs{\xi^\ext}+\ee^{-\alpha d_s}\abs{\xi^\inn}\bigr).
+\]
+The same bounds hold for
+$F_s(y;\fq)-F_s(\tilde y;\fq)-A_s\xi$ under the coordinate bounds
+and $\abs{\fq-\fq^0}\le\kappa'$.
+\end{lemma}
+\begin{proof}
+Along the segment from $\tilde y$ to $y$ keep the passive pairs
+and $\cT$ fixed and reconstruct the low velocity as in
+Section~\ref{sec:arcs}. Thus $\fq$ is also fixed, and the segment
+in section coordinates stays in \eqref{eq:near}. By
+Lemma~\ref{lem:arcs}(c) and uniform smoothness of the ideal maps,
+$\partial_yG_s=A_s+O(\kappa')$. This proves the internal bound
+and both bounds on a flight, where $d_s=0$. On a switch return write
+$z=y^\ext$, $P=P_s(\fq^0)$ and let $T(y)$ be the physical external
+transfer for the fixed energy and passive pairs. With
+$\mathcal T_s=\mathcal T_s(\cdot;\fq^0)$ we have
+\[
+ \begin{aligned}
+ \mathsf r^\ext={}&(T(y)-\mathcal T_s(P))(z-\tilde z)\\
+ &+(T(y)-T(\tilde y)-\partial_y\mathcal T_s(P)\xi)\tilde z
+   +(\partial_y\mathcal T_s(P)\xi)(\tilde z-P^\ext).
+ \end{aligned}
+\]
+The first matrix difference is $O(\kappa')$ by
+Lemma~\ref{lem:arcs}(b) and $\abs{\fq(\bZ)-\fq^0}\le C\kappa'$.
+The second line is $O(\kappa'\ee^{-\alpha d_s}\abs\xi)$ by
+Lemma~\ref{lem:arcs}(c), $\abs{\tilde z}\le C\ee^{-\alpha d_s}$
+and the assumed bound on $\tilde z-P^\ext$. The ideal statement
+follows by the same calculation with the ideal transfers.
+\end{proof}
+
+\begin{lemma}[A priori bound]\label{lem:apriori}
+There is $C_*\ge1$, depending only on the finite chain and the
+chosen factors, such that for each fixed $C'\ge C_*$ there is a
+threshold $R(C')$ for the given family above which the following
+holds for every $M\ge1$.
+An orbit with the support and initial energy of Definition~\ref{def:stage}
+satisfying \textup{(S2)}--\textup{(S4)} and \textup{(S1)} with
+$C'$ in place of $C_*$ satisfies \textup{(S1)} with $C_*$.
+\end{lemma}
+\begin{proof}
+By \eqref{eq:qdrift}, $0\le E-\cT_s\le C D_R$. Hence (S2) and
+\eqref{eq:sigma} give $\fq_s-\fq^0=o(1)$ throughout.
+At a middle there is one energy, so the parameter jump is bounded
+by the sum of squares of the pairs changing roles, times a constant.
+Each label changes roles at most twice. By \eqref{eq:qdrift},
+\eqref{eq:sumrho} and \eqref{eq:zends}, the path is tame with a
+bound depending on $C'$.
+
+Set $w_s=y_s-P_s(\fq_s)$ in each reading. On the edge of a step
+$P_{s+1}(\fq)=F_s(P_s(\fq);\fq)$, so
+\[
+ \begin{aligned}
+ w_{s+1}-A_sw_s={}&G_s(\bZ_s)-F_s(y_s;\fq_s)\\
+ &+F_s(y_s;\fq_s)-F_s(P_s(\fq_s);\fq_s)-A_sw_s\\
+ &+P_{s+1}(\fq_s)-P_{s+1}(\fq_{s+1}).
+ \end{aligned}
+\]
+Use the norms of Section~\ref{sec:inverse} with the admissible weight
+$r_s$. The three lines have norms at most $C$, $o(1)C'$ and $C$,
+respectively. For the first use Lemma~\ref{lem:arcs}(b). On a switch
+return the external matrix difference acts on $y_s^\ext$, bounded
+by \eqref{eq:zsize}. On a flight $d_s=0$. For the second use
+Lemma~\ref{lem:linearize} with $\kappa'=o(1)$, using
+\eqref{eq:refdecay} also for the derivative in $\fq$. The third
+uses \eqref{eq:qdrift} and
+$\abs{\partial_\fq P_{s+1}^\ext}\le C\ee^{-\mu d_{s+1}}
+\le C\ee^{-\alpha d_s}$ on that edge.
+
+At an interior middle $C_m$ the internal jump of $w$ is
+\[
+ P^\inn_{m-1,1+n_m^-}(\fq^-_{s_m})-
+ P^\inn_{m,-n_m^+}(\fq^+_{s_m})
+ =O\bigl(\ee^{-\mu n_m^-}+\abs{\fq^+_{s_m}-\fq^-_{s_m}}\bigr)
+ =o(1)r_{s_m}.
+\]
+Indeed any pair changing roles there has size $O(\ee^{-\alpha n_m^-})$
+by \eqref{eq:zsize}, and $r_{s_m}\ge\lambda_{j(m)}^{-1}$.
+Since $w$ uses those same truncated nodes, (S4) says exactly that the
+two internal boundary values in \eqref{eq:lin2} vanish.
+For a unit covector $\nu$ annihilating the prescribed external line,
+the residual at either switch endpoint is
+\[
+ \nu\cdot w^\ext_s=-\nu\cdot P^\ext_s(\fq_s)
+ =O(\ee^{-\mu d_s})=o(1)\ee^{-\alpha d_s}r_s
+\]
+by \eqref{eq:epssmall}. The lines satisfy \eqref{eq:lineclose} by
+Lemma~\ref{lem:lines}(i). Lemma~\ref{lem:inverse} and
+Remark~\ref{rem:jump} now give
+$\abs w_r\le C_{\mathrm{inv}}(C+o(1)(1+C'))$.
+Here $C$ is independent of $C'$. We may take
+$C_*=1+C_{\mathrm{inv}}(C+1)$.
+\end{proof}
+
+\subsection{Weights}
+Write $x^+=\max(x,0)$. For $M\ge0$ and $0\le s\le s_{M+1}$ put
+\begin{equation}\label{eq:weight}
+ \delta_M=\exp\bigl(-\alpha S_{(j(M)-K-2)^+}/16\bigr),\qquad
+ \ww_s^M=r_s\ee^{-\alpha(s_M-s)^+}+\delta_M .
+\end{equation}
+
+\begin{lemma}\label{lem:weights}
+For the fixed family and all sufficiently large $R$, the following
+assertions hold for every $M\ge0$ and every admissible choice of
+the integers $n_m^+$.
+\begin{steps}{\roman{enumi}}
+\item The weight $\ww^M$ is admissible and
+$\delta_M\le\ww_s^M\le2r_s$ for $0\le s\le s_{M+1}$.
+\item For each $M$ take the maximum over the entire finite set
+of admissible prefixes $(n_0^+,\ldots,n_M^+)$, recomputing the
+node indices and weights for each prefix. Put
+\[
+ B_M=\max_{n_0^+,\ldots,n_M^+}
+       \sum_{s=0}^{s_{M+1}}\ww_s^M .
+\]
+Then $B_M\le C H_{j(M)+1}\vr_{j(M)}$ and
+$\sum_{M\ge0}B_M\le C D_R=o(1)$.
+\item For $u\le s\le s_{M+1}$,
+\[
+ \ww_u^M\le\min\{a^{j(s)-j(u)},a^2\}\ww_s^M,\qquad
+ \sum_{t<s}r_t\ww_t^M\le C D_R\ww_s^M .
+\]
+\item If $l\le j(M)-K-3$, then $\ww_s^M\le2\delta_M$ up to
+$C_{4(l+K+1)}$. If $l\ge j(M)-K-2$, then $\ve_l^{1/4}\le\delta_M$.
+\end{steps}
+\end{lemma}
+\begin{proof}
+Put $j=j(M)$, $q=(j-K-2)^+$ and $f_s=\ww_s^M-\delta_M$.
+Since $\log\lambda_{j+1}\le\log\lambda_q+(K+3)\log a$ and
+$S_q\ge(\log\lambda_q)^2$, we have
+$\delta_M\le\lambda_{j+1}^{-2}\le\vr_{j+1}^2$ for large $R$.
+In particular $\delta_M\le r_s$. Admissibility follows from
+$a^{-1}\vr_j\le\vr_{j+1}\le\vr_j$ as in Section~\ref{sec:inverse}.
+This proves (i).
+
+For (iii) the bound with $a^{j(s)-j(u)}$ holds for both terms of
+\eqref{eq:weight}. If $u\le v\le s_M$, every complete generation
+between them has at least $8S_0$ steps, so
+$j(v)-j(u)\le1+(v-u)/(8S_0)$. For large $R$ this gives
+\[
+ f_u\le a\exp\bigl(-(\alpha-(\log a)/(8S_0))(v-u)\bigr) f_v
+      \le a\ee^{-\alpha(v-u)/2}f_v .
+\]
+On the new edge the generation changes at most once, at its last
+node. Hence $f_u\le a^2f_s$ for all $u\le s$, and adding $\delta_M$
+gives the same bound for the weights. The sum in (iii) follows from
+\eqref{eq:sumrho}.
+
+For (ii) use the exponential bound with $v=s_M$ and sum the geometric
+series to bound $\sum_{u<s_M}f_u$ by $C\vr_j$. On the new edge
+$f_s\le\vr_j$ and there are at most $CH_{j+1}$ nodes. Since
+$\delta_M\le\vr_{j+1}^2\le\vr_j r_s$, the constant term contributes at
+most $C D_R\vr_j$ to the whole row. These bounds precede the maximum
+over prefixes. Since $D_R\le1\le H_{j+1}$ for large $R$, this gives
+the asserted bound on $B_M$. Each $j$ occurs four times, so summing
+over $M$ proves (ii).
+
+For the first case of (iv), $4(l+K+1)\le4(j-2)$, leaving at least
+$S_q$ steps before $C_M$. Thus $f_s\le\ee^{-\alpha S_q}\le\delta_M$.
+In the other case $S_l\ge S_q$ and
+$\ve_l^{1/4}=\ee^{-\alpha S_l/16}$.
+\end{proof}
+
+\subsection{One more edge}
+
+\begin{proposition}\label{prop:extend}
+Fix the chain, the factors and the choices preceding them as above.
+There are constants $C_4,\hat C,C_K\ge1$ independent of the family
+of waits, with $C_4$ depending only on the finite chain and its fixed
+neighborhoods. For each fixed family satisfying \eqref{H1}--\eqref{H3}
+there exists $R_0$ such that for every $R\ge R_0$, every $M\ge0$
+and every admissible prefix $(n_0^+,\ldots,n_{M-1}^+)$ the following
+holds.
+Let $\hat\bZ$ be a stage-$M$ solution with tests at level
+$\eta\in[\eta_0,2\eta_0]$. For the given prefix suppose
+\[
+ \eta'=\eta-C_K\max_{n_M^+}\sum_{s\le s_{M+1}}\ww_s^M
+          \ge\eta_0 ,
+\]
+where only the last integer varies over its $W+1$ admissible values.
+This maximum is bounded by $B_M$. There is a choice of $n_M^+$
+extending the given prefix and a stage-$(M+1)$ solution $\bZ$ with
+tests at level $\eta'$. For $s\le s_M$, in every common reading,
+\[
+ \begin{aligned}
+ &\abs{y_s-\hat y_s}\le2\hat C\ww_s^M,\qquad
+   \abs{\cT_s-\hat\cT_s}\le C_4\ww_s^M,\\
+ &\abs{Z_i(s)}\le\ve_l,\qquad
+   \abs{Z_i(s)-\hat Z_i(s)}\le\ve_l^{1/2}\ww_s^M
+      \quad (i=(l,d)\text{ passive}).
+ \end{aligned}
+\]
+Use $\hat Z_i=0$ for a newly added label. In the empty case the
+only comparison is with $\hat\cT_0=E$.
+\end{proposition}
+\begin{proof}
+Write $\ww_s=\ww_s^M$ and $j=j(M)$. Constants denoted by $C$ are
+independent of the box constants $C_4,\hat C$. Bounds denoted by
+$C'$ or $C_K$ may depend on both. Every $o(1)$ is taken with these
+constants fixed as $R\to\infty$.
+
+\medskip\noindent\textbf{Step 1. The model on the new edge.}
+Let $\mathcal O$ consist of the labels $i=(l,d)$ with $l\le j-K-3$.
+They are passive on edges $M-1,M$, and their future bands end by
+$C_{4(l+K+1)}$, with $4(l+K+1)\le M-8$. For $i\in\mathcal O$ set
+$s_i^\oout=s_{m_i^\oout+1}$. For $M\ge1$ the old orbit is tame by
+the first paragraph of the proof of Lemma~\ref{lem:apriori}. By (S4),
+\eqref{eq:zends} and Lemma~\ref{lem:zeta}(ii),
+\begin{equation}\label{eq:oldsize}
+ \abs{\hat Z_i(s)}
+  =\abs{e_i\cdot\hat Z_i(s_i^\oout)}\,\abs{\hat\zeta_i(s)}
+  \le C\ve_l^{7/2}\qquad (s_i^\oout\le s\le s_M).
+\end{equation}
+
+For $m=M,M+1$ take the ideal periodic orbit through $P_m(\fq)$.
+Its period $T_m(\fq)$ is measured in the time unit of edge $M$,
+also when $M+1$ changes generation. Denote its active labels by $\mathcal I_m^\circ$.
+For $i\in\mathcal O$ let $U^\circ_{m,i}(\fq)$ be the transfer over
+this period of the passive equation
+$x'=\rho_i v$, $v'=-\rho_i c x-2\dm_i v$, using the coefficient of
+the periodic orbit and the actual $\rho_i,\dm_i$ on edge $M$.
+For pairs $Z=(Z_i)_{i\in\mathcal O}$ put
+\[
+ \loss^\circ_m(\fq,Z)=4\int_0^{T_m(\fq)}
+   \left(\sum_{i\in \mathcal I_m^\circ}\dm_i v_i^2+
+         \sum_{i\in\mathcal O}\dm_i v_i^2\right)\dd\tau .
+\]
+The first velocities come from the ideal orbit, and the others from
+the damped passive equations with initial data $Z_i$.
+
+Start at $s_M$ with the old terminal energy $\hat\cT_{s_M}$
+and the pairs $\hat Z_i(s_M)$ for $i\in\mathcal O$. For $M=0$
+take $\hat\cT_0=E$ and $\mathcal O=\varnothing$. In the new
+reading use the parameter and update rule
+\[
+ \begin{aligned}
+ X&=\sum_{i\in\mathcal O}\hat x_i(s)^2,\qquad
+ V=\sum_{i\in\mathcal O}\hat v_i(s)^2,\qquad
+ \hat\fq_s=(\beta+X,\hat\cT_s-V-M_\beta(X)),\\
+ \hat Z_i(s+1)&=U^\circ_{m,i}(\hat\fq_s)\hat Z_i(s),\qquad
+ \hat\cT_{s+1}=\hat\cT_s-\loss^\circ_m(\hat\fq_s,\hat Z(s)).
+ \end{aligned}
+\]
+First compute a common prefix of $n_M^-+W$ steps with $m=M$,
+writing its parameters as $\fq^\natural(r)$ for $0\le r\le n_M^-+W$.
+For a candidate $n=n_M^+$ keep the first $n$ steps, so
+$\hat\fq_{(M,-n+r)}=\fq^\natural(r)$ for $0\le r\le n$.
+Use $m=M+1$ for the step at $k=0$ and the $n_{M+1}^-$ remaining
+steps. Thus the auxiliary update already uses the target period at
+the flight. Set all other passive pairs to zero and
+$\hat y_s=P_{M,k}(\hat\fq_s)$ at every node $s=(M,k)$ of the new
+edge. For $M\ge1$ we now have two models at $s_M$, one for each
+reading, with the same full energy. Their active parameters use
+different passive sums. At zero damping the update preserves
+$\hat\cT_s=E$ and $U^\circ_{m,i}(\fq)=U_m(\rho_i;\fq)$.
+
+Stop a calculation at the first violation of
+$\abs{\hat Z_i}\le\ve_l^2$ or $\hat\fq\in\mathcal Q$.
+Initially $\hat\fq-\fq^0=o(1)$ by the old energy estimate and
+\eqref{eq:oldsize}. While the bounds hold, a step costs at most
+$C\vr_j$ in energy by \eqref{eq:dm}. Since
+$\dm_i=\vk_i\rho_i$ with $\vk_i=o(1)$, the period transfers
+satisfy $\abs{U^\circ_{m,i}-I}\le C\rho_i$. Thus $X,V$ change by at
+most $C\sum_{i\in\mathcal O}\rho_i\ve_l^4=o(1)\vr_j$.
+Over at most $CH_{j+1}$ steps the variation of $\hat\fq$ is
+$O(H_{j+1}\vr_j)=o(1)$, including the step to a possible exit.
+
+For each $i\in\mathcal O$ we have $\rho_i\le\rho_*$ and
+\[
+ U^\circ_{m,i}(\fq)=
+    \ee^{-\dm_i T_m(\fq)} U_m(\rho_i;\fq)+O(\dm_i)
+\]
+by variation of constants for \eqref{eq:reduced}. For every old label the sum of these
+errors is at most $CH_{j+1}\vr_j=o(1)$.
+The initial parameter lies near $\fq^0$, so the variation bound
+excludes a parameter exit before or at a first pair violation.
+The invariant forms in \eqref{eq:forms} are uniformly equivalent to
+the squared Euclidean norm. As in Lemma~\ref{lem:old}(i), the
+multiplicative cost of each step is at most
+$1+C(\dm_i+\abs{\hat\fq_{s+1}-\hat\fq_s})$, with one bounded change
+of form at the change of mark. The products are therefore bounded,
+and \eqref{eq:oldsize} improves the size to
+$C\ve_l^{7/2}\le\ve_l^3$, including at a possible exit. This rules
+out a first exit and gives
+\begin{equation}\label{eq:modelsize}
+ \begin{aligned}
+ &\abs{\hat Z_i(s)}\le\ve_l^3\quad(i\in\mathcal O),\qquad
+   \abs{\hat\fq_{s+1}-\hat\fq_s}\le C\vr_j,\\
+ &\abs{\hat\fq_s-\fq^0}=o(1),\qquad
+   \abs{\hat\fq^+_{s_M}-\hat\fq^-_{s_M}}=o(1)\delta_M\quad(M\ge1).
+ \end{aligned}
+\end{equation}
+For the last estimate only the old passive pairs omitted in the
+new parameter matter. Their squares sum to at most
+$C\sum_{l\ge j-K-2}\ve_l^2\le C\delta_M\sum_l\ve_l^{7/4}$
+by Lemma~\ref{lem:weights}(iv).
+
+\medskip\noindent\textbf{Step 2. Selection of the integer wait.}
+Use the reduced transfers $\hat T_{i,s}$ of the old orbit for
+$s<s_M$. On the new edge set
+$\hat T_{i,s}=\Uu_{M,k}(\rho_i;\hat\fq_s)$ for every passive label,
+using the ideal flight at $k=0$. These determinant-one matrices
+are used for the tests. Step~1 uses the damped period transfers
+$U^\circ_{m,i}$ to update the old pairs. A new test \eqref{eq:test}
+concerns consecutive hyperbolic marks $h,M+1$ of a band. If $h=M$
+it consists of a single flight, and the limiting value is nonzero
+by (F3). Otherwise $M$ is elliptic for this label.
+
+To apply Lemma~\ref{lem:half}(ii) to the model, observe that for
+$s=(M,k)$ with $k<0$, \eqref{eq:Udecay} and \eqref{eq:rho} give
+\[
+ \hat T_{i,s}
+ =U_M(\rho_i^0;\hat\fq_s)+O_K(\ee^{-\mu d_s}+\vr_j).
+\]
+Indeed the period transfer is uniformly Lipschitz in the frequency
+on the compact range of the band, by its integral equation. By
+\eqref{eq:modelsize} and \eqref{eq:cons}, uniformly in the candidate,
+\[
+ \sum_{s_M\le s<s_{M+1}}
+    \bigl(\vr_j+\abs{\hat\fq_{s+1}-\hat\fq_s}\bigr)
+    \le C H_{j+1}\vr_j=o(1).
+\]
+For each fixed $k<0$ the matrix tends to its ideal value
+$\Uu_{M,k}(\rho_i^0;\fq^0)$, uniformly over the types. The same
+holds for the flight at $k=0$ by smooth dependence. Thus the
+outgoing half-stay calculation applies, with the rotation angle
+$\theta(\fq)$ of Lemma~\ref{lem:half}. We obtain
+\[
+ \begin{aligned}
+ \hat\fc_i(h,M+1)&=\mathbf a\Rot(\Theta_n)\mathbf b+o(1),\qquad
+  \Theta_n=\sum_{r=0}^{n-1}\theta(\fq^\natural(r)),\\
+ \mathbf a&=\beta_{M+1}^\iin\Uu_{M,0}(\rho_i^0;\fq^0)B^\oout\mathsf L,
+ \qquad \mathbf b=\mathsf L^{-1}\mathsf N\alpha_h^\oout .
+ \end{aligned}
+\]
+Here $\mathsf N$ is the old product from the cut $(h,0)$ to $C_M$.
+Both $\mathbf a$ and $\mathbf b$ are independent of $n$. Between
+the two hyperbolic cuts only flights and elliptic half stays occur.
+All their partial products and inverses are uniformly bounded by
+Lemma~\ref{lem:half}(ii), determinant one and the bounded number of
+pieces in a band. The limiting end vectors and covectors are nonzero
+for each type. Thus $\abs{\mathbf a},\abs{\mathbf b}\ge c>0$
+with $c$ depending only on these bounds and the types.
+
+By (F2) we can choose $c'>0$ with
+$\abs{\sin(r\theta(\fq^0))}\ge2c'$ for $1\le r\le W$ in all these
+types. Whenever $n,n+r$ are candidates, the common prefix gives
+$\Theta_{n+r}-\Theta_n=r\theta(\fq^0)+o(1)$, by comparison of at
+most $W$ terms. The principal term of the test is
+$\abs{\mathbf a}\abs{\mathbf b}\cos(\Theta_n+\vartheta)$ with a
+fixed phase $\vartheta$. Two cosines of modulus at most $c'/2$
+would imply $\abs{\sin(\Theta_{n+r}-\Theta_n)}\le c'$, a
+contradiction for large $R$. Each label thus excludes at most one
+integer. At most $W$ labels occur by Section~\ref{sec:bands}, so
+one of the $W+1$ choices works. As announced, take $\eta_0$ small
+enough in advance that
+\begin{equation}\label{eq:eta0}
+ 4\eta_0\le c^2c'/2
+\end{equation}
+and that the limiting single-flight tests have modulus at least
+$4\eta_0$ whenever present. Then all new model tests have modulus
+at least $3\eta_0$.
+
+\medskip\noindent\textbf{Step 3. A box of paths.}
+Use the single finite label set $\mathcal L_{M+1}$ throughout,
+setting all other pairs to zero. At each node take as independent
+coordinates the pairs other than the low pair, and the energy
+$\cT_s$. Identify pairs by label at each middle. In particular an
+external pair in one reading may be passive in the other. There
+is just one internal pair and one energy there. Impose in all
+readings
+\begin{align}
+ &\abs{y_s^\inn-\hat y_s^\inn}\le\hat C\ww_s,\qquad
+   \abs{y_s^\ext-\hat y_s^\ext}\le\hat C\ee^{-\alpha d_s}\ww_s,
+    \label{eq:box1}\\
+ &\abs{Z_i(s)}\le\ve_l,\qquad
+   \abs{Z_i(s)-\hat Z_i(s)}\le\ve_l^{1/2}\ww_s
+        \quad(i=(l,d)\text{ passive}),\label{eq:box2}\\
+ &\cT_0=E,\qquad \abs{\cT_s-\hat\cT_s}\le C_4\ww_s .
+    \label{eq:box3}
+\end{align}
+In the case $\gamma=0$ we may impose $\cT_s=E$ at every node,
+since the update \eqref{eq:Tsharp} below always has this value.
+These closed ball constraints and affine equalities on a finite
+product bound every independent coordinate and define
+a compact convex set $\mathfrak B$. For $i\notin\mathcal O$ the
+second bound in \eqref{eq:box2} follows from the first, because
+$\abs{\hat Z_i(s)}\le\ve_l$ when passive and
+$2\ve_l\le\ve_l^{1/2}\delta_M$ by Lemma~\ref{lem:weights}(iv).
+This observation matters at $C_M$. A recent label may be passive
+in both readings, with a nonzero old reference and zero new
+reference. There is a single trial pair. Its cutoff bound implies
+the comparison with \emph{each} reference separately. For a label
+in $\mathcal O$ the model starts with the old value, so the two
+comparisons agree.
+
+For $M=0$ the model on the whole first edge belongs to the box.
+For $M\ge1$ take the old orbit through $C_M$ and the new model
+strictly afterwards. Only the outgoing reading at $C_M$ needs
+checking. By (S1), \eqref{eq:refdecay}, \eqref{eq:modelsize} and
+$\delta_M\le r_{s_M}=\vr_j$,
+\begin{equation}\label{eq:modeljump}
+ \begin{aligned}
+ \abs{\hat y^{\inn,-}_{s_M}-\hat y^{\inn,+}_{s_M}}
+ &\le C_*\vr_j+C\bigl(\ee^{-\mu n_M^-}+
+     \abs{\hat\fq^+_{s_M}-\hat\fq^-_{s_M}}\bigr)\\
+ &\le(C_*+1)\vr_j\le(C_*+1)\ww_{s_M}.
+ \end{aligned}
+\end{equation}
+If $M$ is a switch the newly introduced pair is zero here, and its
+model value is $O(\ee^{-\mu n_M^+})=o(1)\ee^{-\alpha n_M^+}\ww_{s_M}$.
+If $M-1$ is a switch, the newly passive pair satisfies the removal
+bound \eqref{eq:zends}. The pairs in $\mathcal O$ and the energy
+match exactly. Thus $\mathfrak B$ is nonempty for $\hat C\ge C_*+1$.
+
+Recover $v_{\rm low}$ afterwards by its prescribed sign and the
+energy equation. Indeed, for fixed box constants and large $R$,
+\eqref{eq:box1}--\eqref{eq:box3}, (S1), \eqref{eq:modelsize} and the
+old energy bound give $\abs{y_s-P_s(\fq^0)}+\abs{\cT_s-E}=o(1)$.
+The passive sum $N_4$ in \eqref{eq:near} is bounded by
+$2\sum_l\lambda_l^4\ve_l^2=o(1)$. Hence the root is defined and
+smooth on the box, with the same value in both readings at a middle,
+as in Section~\ref{sec:arcs}.
+
+The passive sum in \eqref{eq:Delta} is bounded by
+$2\ww_s\sum_{i=(l,d)}\lambda_l\ve_l^{3/2}=o(1)\ww_s$. In each
+reading, comparing with that reading's model, we obtain
+\begin{equation}\label{eq:close}
+ \begin{aligned}
+ \Delta(\bZ_s,\hat\bZ_s)&\le(2\hat C+C_4+1)\ww_s,\\
+ \abs{\fq_s-\hat\fq_s}&\le(C_4+o(1))\ww_s .
+ \end{aligned}
+\end{equation}
+In the second bound the energy enters the second component with
+coefficient one. In each reading (S1) on the old prefix and the
+definition of $\hat y_s$ on the new edge give
+\[
+ \abs{y_s-P_s(\fq_s)}
+ \le C_*r_s+\bigl(2\hat C+C(C_4+1)\bigr)\ww_s .
+\]
+For a step on either edge of a middle, use both endpoints in the
+reading of that step. By \eqref{eq:qdrift} for the old orbit,
+\eqref{eq:modelsize} for the new model and \eqref{eq:close},
+\[
+ \abs{\fq_{s+1}-\fq_s}
+ \le Cr_s+(C_4+o(1))(\ww_s+\ww_{s+1})
+ \le C(1+C_4)r_s .
+\]
+The jumps in $\fq$ at middles sum to at most $C\sum_l\ve_l^2$
+by \eqref{eq:q} and \eqref{eq:box2}. Each label changes roles
+at most twice and has a passive reading at each change. Counting
+both readings at interior middles and using \eqref{eq:sumrho}
+and Lemma~\ref{lem:weights}(i) proves tameness. In this step and
+Lemma~\ref{lem:apriori} one may take
+$\kappa(R)=C_{\rm tame}(D_R+\sum_l\ve_l^2)$, with $C_{\rm tame}$
+chosen after the enlargement in Step~6. Its convergence to zero
+uses the rate for the fixed family of waits.
+
+For passive labels the reduced transfers of the input satisfy
+\begin{equation}\label{eq:That}
+ \begin{aligned}
+ \abs{T_{i,s}-\hat T_{i,s}}&\le C'\rho_i\ww_s
+          &&(s<s_M),\\
+ \abs{T_{i,s}-\hat T_{i,s}}&\le C_K\ww_s
+          &&(s_M\le s<s_{M+1},\ l\le j+K+1).
+ \end{aligned}
+\end{equation}
+The first line follows from Lemma~\ref{lem:arcs}(d) and
+\eqref{eq:close}. On the new edge use \eqref{eq:Tframe},
+$\vr_j\le\ww_s$ for its steps, and the ideal parameter estimate
+\[
+ \abs{\Uu_{M,k}(\rho_i;\fq_s)-\Uu_{M,k}(\rho_i;\hat\fq_s)}
+      \le C\rho_i\abs{\fq_s-\hat\fq_s}.
+\]
+For $l\le j+K+1$ we have $\rho_i\le C_K$ and $\dm_i\le C_K\vr_j$
+by \eqref{eq:dm}. This gives the second line. If a test uses a
+step of the new edge, its band contains mark $M$, so that
+$l\le j+K+1$. The frequencies in any test stay in the bounded
+range of its band. All partial products between its cuts are
+bounded for both sets of transfers by the elliptic half-stay bounds
+and the bounded number of flights. This uses no test lower bound.
+Telescoping the products therefore costs at most $C_K\sum_s\ww_s$.
+The model's old tests involve only steps $s<s_M$ and have modulus
+at least $\eta$. Its new tests have modulus at least $3\eta_0$.
+Choose $C_K$ in the proposition to dominate the telescoping bound.
+Since $\eta\le2\eta_0$, every input in
+$\mathfrak B$ passes all tests at level $\eta'$, including those
+for labels outside $\mathcal L_{M+1}$.
+
+\medskip\noindent\textbf{Step 4. The map.}
+For an input $\bZ\in\mathfrak B$, compute its arcs, losses,
+reduced passive transfers, prepared lines and physical solutions
+$\zeta_i$ of \eqref{eq:zetad} with bands truncated at $C_{M+1}$.
+Use a fixed unit vector $e_i$ for each inner end, kept unchanged
+under truncation and comparison. Define the new energy by
+\begin{equation}\label{eq:Tsharp}
+ \cT_0^\sharp=E,\qquad
+ \cT_{s+1}^\sharp=\cT_s^\sharp-\loss(\bZ_s)
+       \qquad(0\le s<s_{M+1}).
+\end{equation}
+Solve the linear system
+\begin{equation}\label{eq:mapxi}
+ \xi_{s+1}-A_s\xi_s=\mathsf r_s,\qquad
+ \mathsf r_s=G_s(\bZ_s)-\hat y_{s+1}-A_s(y_s-\hat y_s)
+\end{equation}
+reading both endpoints of a step on its own edge. Prescribe the jump
+$\xi^{\inn,+}_{s_M}-\xi^{\inn,-}_{s_M}
+=\hat y^{\inn,-}_{s_M}-\hat y^{\inn,+}_{s_M}$ for $M\ge1$ and
+zero jump elsewhere. Require $y^\sharp=\hat y+\xi$ to satisfy
+\[
+ \begin{aligned}
+ y_0^{\sharp\inn}-P_{0,-n_0^+}^\inn(\fq_0^+)&\in E^u_{0,\inn},&
+ y_{s_{M+1}}^{\sharp\inn}-P_{M,1+n_{M+1}^-}^\inn(\fq_{s_{M+1}}^-)
+      &\in E^s_{M+1,\inn},\\
+ y^{\sharp\ext}_{s_m}&\in\ell_i^\iin,&
+ y^{\sharp\ext}_{s_{m+1}}&\in\ell^\oout_{i'}
+ \end{aligned}
+\]
+for every switch $m\le M$ introducing $i$ and removing $i'$.
+All parameters and lines here come from the input.
+Lemma~\ref{lem:lines}(i) gives \eqref{eq:lineclose}, so
+Lemma~\ref{lem:inverse} and Remark~\ref{rem:jump} give a unique
+solution. The internal value of $y^\sharp$ agrees at each middle.
+
+On each passive past or future put
+\[
+ Z_i^\sharp(s)=(e_i\cdot y_b^{\sharp\ext})\zeta_i(s),
+\]
+where $b=s_{m_i^\iin}$ in the past and $b=s_{m_i^\oout+1}$
+in the future, using the switch reading at $b$. This agrees with
+the external pair at $b$ since $e_i\cdot\zeta_i(b)=1$.
+The formulas define a continuous map $\Phi$ to the ambient coordinate
+space. Indeed the arcs depend continuously on the input.
+In \eqref{eq:line} the matrix $P$ is invertible, and a continuous
+unit normal to the line is a fixed quarter turn of
+$\zeta_N/\abs{\zeta_N}$. Hence the coefficients and right sides of
+the finite linear systems are continuous and their matrices stay
+invertible.
+
+\medskip\noindent\textbf{Step 5. Invariance of the box.}
+\emph{Energy.}
+On the old prefix both energy recursions start at $E$. For $s\le s_M$,
+Lemma~\ref{lem:arcs}(e), \eqref{eq:close} and
+Lemma~\ref{lem:weights}(iii) give
+\begin{equation}\label{eq:lossold}
+ \begin{aligned}
+ \abs{\cT_s^\sharp-\hat\cT_s}
+ &\le \sum_{u<s}\abs{\loss(\bZ_u)-\loss(\hat\bZ_u)}\\
+ &\le C(2\hat C+C_4+1)\sum_{u<s}r_u\ww_u=o(1)\ww_s .
+ \end{aligned}
+\end{equation}
+
+For a new step $s=(M,k)$ let $m=M$ if $k<0$ and $m=M+1$ otherwise.
+Compare the input arc with the periodic orbit through
+$P_m(\hat\fq_s)$, padding the latter with zero in the missing
+active pair on a switch. On their common interval the differences
+of the active pairs and the coefficients, as well as the difference
+of the durations, are bounded by
+\[
+ \mathcal E_s=C\ee^{-\mu d_s}+C'\ww_s .
+\]
+On returns, compare first with the ideal arc through
+$P_{M,k}(\hat\fq_s)$. The cost is at most
+\[
+ C\bigl(\vr_j+\abs{y_s-P_{M,k}(\hat\fq_s)}
+            +\abs{\fq_s-\hat\fq_s}\bigr)\le C'\ww_s
+\]
+by the proof of Lemma~\ref{lem:arcs}(b), \eqref{eq:box1},
+\eqref{eq:close} and $\vr_j\le\ww_s$. Passage to the periodic
+orbit costs $C\ee^{-\mu d_s}$ by \eqref{eq:refdecay} and smooth
+dependence of the flow and return time. The only flight has
+$d_s=0$. There we compare directly with the target period using
+the uniform bounds on both arcs and their durations.
+Since $\dm_i\le C\vr_j$ for active labels, their loss difference is
+at most $C\vr_j\mathcal E_s$, including the extra part of the
+longer interval.
+
+For $i\in\mathcal O$ both passive velocities are $O(\ve_l)$.
+Variation of constants with the same $\rho_i,\dm_i$ bounds their
+difference by $C(\ve_l^{1/2}\ww_s+\rho_i\ve_l\mathcal E_s)$.
+Using $\dm_i\le\vr_j$, their combined loss difference, including
+the duration error, is bounded by
+\[
+ C\vr_j\sum_{i\in\mathcal O}
+      \bigl(\ve_l^{3/2}\ww_s+(1+\rho_i)\ve_l^2\mathcal E_s\bigr).
+\]
+The remaining passive labels have $l\ge j-K-2$ and contribute at
+most $C\lambda_j^{-1}\lambda_l\ve_l^2$ each, by \eqref{eq:dm} and
+$\Up_l\le\lambda_l$. Therefore
+\[
+ \begin{aligned}
+ &\abs{\loss(\bZ_s)-\loss^\circ_m(\hat\fq_s,\hat Z(s))}\\
+ &\qquad\le C_{\rm per}\vr_j\ee^{-\mu d_s}+C'\vr_j\ww_s
+     +C\lambda_j^{-1}\sum_{l\ge j-K-2}\lambda_l\ve_l^2 .
+ \end{aligned}
+\]
+Here $C_{\rm per}$ depends only on the finite chain and its fixed
+neighborhoods. Indeed the periodic estimates are uniform over the
+factor box, $\dm_i\le\vr_j$ for all labels in the periodic loss,
+and $\sum_{i\in\mathcal O}(1+\rho_i)\ve_l^2\le1$ for large $R$.
+On this edge $\sum_s\ee^{-\mu d_s}\le2/(1-\ee^{-\mu})$ and
+$C'\sum_s\ww_s=o(1)$ for each fixed choice of the box constants.
+For the last term use $H_{j+1}\le\lambda_{j+1}\le C_K\lambda_l$
+in this range. Its sum over at most $CH_{j+1}$ steps is bounded by
+$C_K\lambda_j^{-1}\sum_l\lambda_l^2\ve_l^2=o(1)\vr_j$.
+We may therefore take $C_5=1+2C_{\rm per}/(1-\ee^{-\mu})$, independent
+of the box constants. Combining this with \eqref{eq:lossold} gives
+for all sufficiently large $R$
+\[
+ \abs{\cT_s^\sharp-\hat\cT_s}
+ \le o(1)\ww_{s_M}+C_5\vr_j
+ \le (a+1)(C_5+1)\ww_s\qquad (s_M\le s\le s_{M+1}),
+\]
+using $\ww_{s_M}\le2\vr_j$ and $\vr_j\le a\ww_s$, also at the last
+node. Fix $C_4=(a+1)(C_5+1)$. This proves \eqref{eq:box3} for
+the output once $R$ is sufficiently large for the eventual $\hat C$.
+If $\gamma=0$, both losses vanish identically and the full energies
+agree at every node.
+
+\smallskip\noindent\emph{Active coordinates.}
+We estimate the data of \eqref{eq:mapxi} in the norms of
+Section~\ref{sec:inverse}, dividing a step source by $\ww_s$
+internally and by $\ee^{-\alpha d_s}\ww_s$ externally, both
+at the source node. Throughout the box
+$\abs{y_s^\ext}\le C\ee^{-\alpha d_s}$ by \eqref{eq:zsize},
+\eqref{eq:box1} and $\hat C\sup_s\ww_s=o(1)$.
+For $s<s_M$ form $\bZ'_s$ using $y_s$ with the passive pairs and
+energy of $\hat\bZ_s$. By Lemma~\ref{lem:arcs}(d) the difference
+$G_s(\bZ_s)-G_s(\bZ'_s)$ is at most $C(C_4+o(1))\ww_s$.
+On a return its external part has the additional factor
+$C\ee^{-\alpha d_s}$, since the changed matrix acts on $y_s^\ext$.
+The flight has $d_s=0$. As $\hat y_{s+1}=G_s(\hat\bZ_s)$, the
+remaining source is
+\[
+ G_s(\bZ'_s)-G_s(\hat\bZ_s)-A_s(y_s-\hat y_s).
+\]
+Its weighted size is $o(1)\hat C$ by Lemma~\ref{lem:linearize}.
+Indeed the two states $\bZ'_s,\hat\bZ_s$ agree in full energy
+and passive pairs, hence in both entries of $\fq$. They satisfy
+\eqref{eq:near} and
+\[
+ \vr_{j(s)}+\abs{\hat\cT_s-E}+N_2(\hat\bZ_s)
+       \le C D_R+R^{-2}r_0^2=o(1).
+\]
+For both states, (S1), \eqref{eq:box1} and \eqref{eq:refdecay}
+bound the coordinate errors relative to $P_s(\fq^0)$, including
+the external error multiplied by $\ee^{\alpha d_s}$, by
+$C(C_*r_s+\hat C\ww_s+\abs{\hat\fq_s-\fq^0})=o(1)$.
+Thus one $\kappa'=o(1)$ suffices for all the hypotheses.
+
+On the new edge $\hat y_{s+1}=P_{s+1}(\hat\fq_{s+1})$ and
+$F_s(\hat y_s;\hat\fq_s)=P_{s+1}(\hat\fq_s)$. Thus
+\[
+ \begin{aligned}
+ \mathsf r_s={}&G_s(\bZ_s)-F_s(y_s;\fq_s)\\
+ &+F_s(y_s;\fq_s)-F_s(y_s;\hat\fq_s)\\
+ &+F_s(y_s;\hat\fq_s)-F_s(\hat y_s;\hat\fq_s)-A_s(y_s-\hat y_s)\\
+ &+P_{s+1}(\hat\fq_s)-P_{s+1}(\hat\fq_{s+1}).
+ \end{aligned}
+\]
+The four lines have weighted sizes bounded by $C$, $C(C_4+o(1))$,
+$o(1)\hat C$ and $C$, respectively. For the first two use
+Lemma~\ref{lem:arcs}(b), $\vr_j\le\ww_s$, smoothness in $\fq$
+and \eqref{eq:close}. On returns each external matrix difference
+acts on $y_s^\ext$. In the third line both ideal maps use the
+same $\hat\fq_s$. Here \eqref{eq:modelsize}, \eqref{eq:refdecay}
+and \eqref{eq:box1} give the coordinate and parameter bounds
+with $\kappa'=o(1)$, and we use both terms of the external
+estimate in Lemma~\ref{lem:linearize}. The last bound follows
+from \eqref{eq:modelsize} and the derivative in \eqref{eq:refdecay},
+since $d_{s+1}\ge d_s-1$ on the same edge.
+
+The jump at $C_M$ is bounded by $(C_*+1)\ww_{s_M}$ by
+\eqref{eq:modeljump}. At $C_0,C_{M+1}$ the internal boundary data
+have size at most $C(C_4+1)\ww_s$ by \eqref{eq:close}, since the
+model satisfies the required line conditions with $\hat\fq_s$.
+In particular the old first boundary condition cancels exactly for
+$M\ge1$. Replacing the first reference node by the limiting periodic
+mark would leave an error independent of $M$, whereas $\ww_0^M$
+tends to zero at fixed $R$.
+At the endpoints of a new switch the external data are
+$O(\ee^{-\mu d_s})=o(1)\ee^{-\alpha d_s}\ww_s$.
+At an endpoint $s$ of an old switch $m<M$ use the two normalized
+inner vectors $\zeta,\hat\zeta$ for the corresponding label $i$.
+The unit normal $\nu$ to the input line satisfies
+$\nu\cdot\zeta=0$, and
+$\hat y_s^\ext=(e_i\cdot\hat y_s^\ext)\hat\zeta$ by (S4). Thus
+\begin{equation}\label{eq:bdry}
+ \abs{\nu\cdot\xi_s^\ext}=\abs{\nu\cdot\hat y_s^\ext}
+ \le \abs{\hat y_s^\ext}\abs{\zeta-\hat\zeta}
+ \le C C_* r_s\ee^{-\alpha d_s}\abs{\zeta-\hat\zeta}.
+\end{equation}
+The last estimate uses \eqref{eq:zsize} and
+$\ee^{-(\mu-\alpha)d_s}\le r_s$ at these endpoints.
+
+We show that $r_s\abs{\zeta-\hat\zeta}=o(1)\ww_s$ in all four
+cases below. At the inner endpoint the physical scalar factor is
+one. We compare reduced matrices only, using \eqref{eq:adj} for
+inverse transfers. To apply Lemmas~\ref{lem:lines}(iii) and
+\ref{lem:zeta}(iii) on identical node sets, compare
+$\hat\bZ$ with the restriction of the input $\bZ$ through $C_M$,
+keeping only the incoming reading there. This is a tame path with
+tests at level $\eta_0$, since it drops terms from \eqref{eq:tame}
+and preserves every test with $h'\le M$. The restriction keeps the
+input pairs, even those absent from the old orbit. It leaves
+$\zeta_i$ unchanged on the common nodes of a passive interval
+whenever the defining band ends by $C_M$. Indeed both the
+normalization \eqref{eq:line} and the factors in \eqref{eq:zetad}
+then use only retained steps. This applies to the past bands at
+all introductions on $m<M$ and to the future bands of every
+$i\in\mathcal O$.
+\begin{steps}{\roman{enumi}}
+\item At introduction the past band is unchanged. Applying
+Lemma~\ref{lem:lines}(iii), \eqref{eq:That}, monotonicity of $r_s$
+and Lemma~\ref{lem:weights}(iii) gives
+\[
+ r_s\abs{\zeta-\hat\zeta}\le C_K r_s\sum_{u<s}\ww_u
+     \le C_K\sum_{u<s}r_u\ww_u\le C_K D_R\ww_s .
+\]
+\item At removal of $i\in\mathcal O$ both future bands are complete.
+For every step $u$ there, $j(u)\le l+K$ and
+$r_s=\vr_l\le a^{K+1}r_u$. By Lemma~\ref{lem:weights}(iv),
+$\ww_u\le2\delta_M\le2\ww_s$. The same comparison of transfers
+therefore gives
+\[
+ r_s\abs{\zeta-\hat\zeta}
+   \le C_K\sum_{u\text{ in the band}}r_u\ww_u
+   \le C_K D_R\ww_s .
+\]
+\item At any other removal on $m\le M-2$ keep both bands with
+their original lengths. They contain the same first
+$n=n_{m+1}^+\ge S_l$ outgoing returns, although they may end at
+different nodes. By Lemma~\ref{lem:lines}(iv) and \eqref{eq:That},
+\[
+ \abs{\zeta-\hat\zeta}\le C_K\left(\ee^{-4\mu n}+
+     \sum_{r=1}^n\ee^{-4\mu r}\ww_{s+r-1}\right)\le C_K\ww_s .
+\]
+Indeed $\ee^{-4\mu n}\le\ve_l^{1/4}\le\delta_M$ and
+$\ww_{s+r-1}\le\ee^{\alpha r}\ww_s$ by \eqref{eq:weight}.
+Here $r_s=o(1)$.
+\item At removal on $m=M-1$ the old band is empty. Thus
+$\hat\zeta=e_i$ and $\abs{\zeta-\hat\zeta}=o(1)$ by
+Lemma~\ref{lem:lines}(i). Here $s=s_M$ and $r_s\le\ww_s$.
+\end{steps}
+
+It follows from Lemma~\ref{lem:inverse} and Remark~\ref{rem:jump}
+that
+\[
+ \abs{\xi}_\ww\le C_{\rm inv}
+   \bigl(C(1+C_4)+C_J(C_*+1)+o(1)(1+\hat C)\bigr)+C_*+1 .
+\]
+Here $C_J$ is the bound for inserting the jump in the recursion,
+and the last term accounts for restoring the second reading.
+Choose
+\[
+ \hat C=C_{\rm inv}\bigl(C(1+C_4)+C_J(C_*+1)+1\bigr)+C_*+1 .
+\]
+All vanishing errors in the parentheses then sum to at most one
+for sufficiently large $R$. This proves \eqref{eq:box1}.
+
+\smallskip\noindent\emph{Passive pairs.}
+The output external coordinates obey
+$\abs{y_s^{\sharp\ext}}\le C\ee^{-\alpha d_s}$ by \eqref{eq:box1}
+and the corresponding model bounds. Thus \eqref{eq:zends} holds
+for the output. By Lemma~\ref{lem:zeta}(i),(ii) applied to the input,
+$\abs{Z_i^\sharp(s)}$ is at most $C_K\ve_l^2$ in the past and
+$C\ve_l^{7/2}$ in the future. For $F_0,G_0$ only the future estimate
+is needed. These bounds imply the first inequality of \eqref{eq:box2}.
+As observed in Step~3, only $i\in\mathcal O$ remain for the second.
+
+For such a label restrict the input to $C_M$ as in the boundary
+estimates. Its complete bands are unchanged. At all nodes up to
+the end of its future band, $\ww_u\le2\delta_M$ and
+$\Delta(\bZ_u,\hat\bZ_u)\le C'\delta_M$ by \eqref{eq:close}.
+There are at most $C_K\lambda_l$ such nodes by the count following
+\eqref{eq:sumrho}. For $s\le s_M$ we also have
+\[
+ \sum_{u<s}r_u\Delta(\bZ_u,\hat\bZ_u)
+ \le C' D_R\ww_s
+\]
+by Lemma~\ref{lem:weights}(iii), using the larger difference at a
+middle. In a passive interval with inner end $b$, subtracting the
+two amplitude formulas gives
+\[
+ Z_i^\sharp(s)-\hat Z_i(s)=
+   (e_i\cdot y_b^{\sharp\ext})(\zeta_i(s)-\hat\zeta_i(s))
+   +(e_i\cdot\xi_b^\ext)\hat\zeta_i(s).
+\]
+The endpoint correction is bounded by
+$\hat C\ee^{-\alpha d_b}\ww_b$, hence by $C'\ve_l^2\delta_M$
+at introduction and $C'\ve_l^4\delta_M$ at removal.
+Lemma~\ref{lem:zeta}(iii) now gives in the past
+\[
+ \abs{Z_i^\sharp(s)-\hat Z_i(s)}
+   \le C_K\ve_l^2(\lambda_l^3+1)\delta_M
+   \le \ve_l^{1/2}\ww_s .
+\]
+In the future up to $C_M$ we get the stronger estimate
+\[
+ \abs{Z_i^\sharp(s)-\hat Z_i(s)}
+ \le C_K\ve_l^3\lambda_l^2(\lambda_l\delta_M+\ww_s)
+        +C_K\ve_l^{7/2}\delta_M
+ \le\ve_l^2\ww_s .
+\]
+Both absorptions use \eqref{eq:epssmall} and $\delta_M\le\ww_s$.
+
+On $s_M\le s<s_{M+1}$ the output pair propagates by the physical
+transfer $\ee^{-\dm_iD_s}T_{i,s}$ of the input. The model uses
+$U^\circ_{m,i}(\hat\fq_s)$ with the same $\rho_i,\dm_i$. By the
+coefficient and duration comparison in the energy estimate and
+variation of constants,
+\[
+ \abs{\ee^{-\dm_iD_s}T_{i,s}-U^\circ_{m,i}(\hat\fq_s)}
+ \le C\rho_i\mathcal E_s .
+\]
+For the flight at $k=0$, Lemma~\ref{lem:arcs}(a) and
+$\dm_i=\vk_i\rho_i$ give $\ee^{-\dm_iD_s}T_{i,s}=I+O(\rho_i)$.
+The period transfer is also $I+O(\rho_i)$ by Step~1, and $d_s=0$,
+so the same bound holds without a return comparison. We have
+$\sum_s\mathcal E_s\le C$ on this edge and
+$\rho_i\le C\lambda_l\vr_j$. Every forward product
+of the physical transfers here is bounded by $\ve_l^{-1/4}$ by
+Corollary~\ref{cor:cost}, since the scalar damping factors are at
+most one. Using \eqref{eq:modelsize} and summing the transported
+differences gives, for $s_M\le s\le s_{M+1}$,
+\[
+ \abs{Z_i^\sharp(s)-\hat Z_i(s)}
+ \le\ve_l^{-1/4}\bigl(\ve_l^2\ww_{s_M}+C\lambda_l\ve_l^3\vr_j\bigr)
+ \le\ve_l^{1/2}\ww_s .
+\]
+Indeed $\ww_{s_M}+\vr_j\le3a\ww_s$. This proves
+$\Phi(\mathfrak B)\subset\mathfrak B$.
+
+\smallskip\noindent\emph{Rounded frequencies in the auxiliary orbits.}
+The same construction allows the following convention. In Step~1
+compute the periodic orbits for $U^\circ_{m,i}$ and $\loss^\circ_m$
+with the rounded active frequencies and zero active damping. In Step~2
+one can likewise evaluate the complete ideal connection for the
+new test matrices at these frequencies. Use the original factors for
+$P_{M,k}$ in the active center $\hat y_s$, for the inverse and
+for the limiting tests. This convention applies throughout the
+common prefix of all candidates. At zero damping the update
+now uses the undamped transfer for the rounded orbit. We retain
+the invariant forms of the original orbit for comparison.
+
+Indeed, choose the factors in the interior of $\mathcal X$ with
+a fixed margin. By \eqref{eq:rho} rounding changes each active
+factor by $O(\lambda_j^{-1})$, also at the incoming mark in the
+clock of the source edge. This changes the points, times and
+coefficients pulled back to $[0,1]$ by $O(\lambda_j^{-1})$
+uniformly in $k$. For the two tails, differentiation in a factor
+in the contraction argument for \eqref{eq:refdecay} gives the
+same bound on the derivative of the deviation from the mark as
+differentiation in $\fq$. The remaining arcs lie in finitely many
+smooth charts. Reflections are applied when comparing the active
+pairs. They leave both the coefficient and each squared velocity
+unchanged, so they may be omitted when computing the transfers
+and losses.
+
+At a fixed parameter the extra transfer error is
+$O(\rho_i/\lambda_j)$ in Step~1 and $O_K(\rho_i/\lambda_j)$
+on a test band, by the integral equation as in \eqref{eq:Udecay}.
+The first error adds at most $CH_{j+1}/\lambda_j$ to the sum of
+the costs of the invariant forms. The second fits in
+\eqref{eq:That} and its sum is $O_K(H_{j+1}/\lambda_j)$.
+Both bounds are summable over generations, uniformly in the label,
+since
+\[
+ \sum_{j\ge0}\frac{H_{j+1}}{\lambda_j}
+ =a\sum_{j\ge1}\frac{H_j}{\lambda_j}
+ \le a\sum_{j\ge1}\frac{H_j\Up_j}{\lambda_j}=o(1)
+\]
+by \eqref{H3}. The one-step bounds for the loss and the changes
+in $X,V$ still follow from bounded periods and velocities and
+$\abs{U^\circ_{m,i}-I}\le C\rho_i$. This gives
+\eqref{eq:modelsize} for the new recursion, and Step~2 applies
+to its own common prefix.
+
+In Step~5 the additional $C/\lambda_j$ in the comparison
+with a period is absorbed by $C'\ww_s$. Equivalently, for a fixed
+small threshold on $\ee^{-\mu d_s}$, compare returns below the
+threshold in the same transverse time window, using
+\eqref{eq:refdecay} and the uniform rounding bound. Above or at
+the threshold the compact bounds on both arcs suffice, as on the
+flight. The threshold and the coefficient of $\ee^{-\mu d_s}$
+can be fixed before the box radii. Only the coefficient of
+$\ww_s$ may depend on those radii.
+
+\medskip\noindent\textbf{Step 6. Recovery of the orbit.}
+By Brouwer's fixed point theorem there is a fixed point
+$\bZ\in\mathfrak B$. In each reading $\xi_s=y_s-\hat y_s$, so
+the linear terms in \eqref{eq:mapxi} cancel and
+$y_{s+1}=G_s(\bZ_s)$. Every passive pair obeys
+\eqref{eq:zetad}, and the endpoint normalization makes it agree
+with the external pair when its role changes. By \eqref{eq:Tsharp}
+the arc endpoint and the next state have the same energy. Both
+use the prescribed sign of the low velocity, so the missing
+coordinate agrees as well. This gives an orbit with initial energy
+$E$, satisfying (S2), (S4) and the tests at level $\eta'$.
+
+In each reading \eqref{eq:box1}, \eqref{eq:close},
+\eqref{eq:refdecay} and (S1) on the old prefix imply
+\[
+ \begin{aligned}
+ &\max\bigl\{\abs{y_s^\inn-P_s^\inn(\fq_s)},
+      \ee^{\alpha d_s}\abs{y_s^\ext-P_s^\ext(\fq_s)}\bigr\}\\
+ &\qquad\le C_*r_s+\bigl(\hat C+C(C_4+1)\bigr)\ww_s
+       \le C' r_s ,
+ \end{aligned}
+\]
+omitting the external term on planar edges. We may use the fixed
+value $C'=C_*+2\hat C+2C(C_4+1)$. Lemma~\ref{lem:apriori}
+restores (S1) with $C_*$. The comparisons in the proposition are
+the box bounds on the old prefix.
+\end{proof}
+
+\begin{corollary}\label{cor:stages}
+For each fixed admissible family there exists $R_0$ such that
+for every $R\ge R_0$ there are admissible choices $n_M^+$ for all
+$M\ge0$ and stage-$M$ solutions $\bZ^{(M)}$ for all $M\ge1$,
+with successive stages related as in Proposition~\ref{prop:extend}.
+\end{corollary}
+\begin{proof}
+Increase $R_0$ for this family so that
+$C_K\sum_{m\ge0}B_m\le\eta_0$ for $R\ge R_0$, using
+Lemma~\ref{lem:weights}(ii). Each summand has its own maximum
+over prefixes.
+Set $\eta_M=2\eta_0-C_K\sum_{m<M}B_m$ and start with the empty stage.
+Given a stage with tests at level $\eta_M$, the next level guaranteed
+by the proposition is at least
+$\eta_M-C_K B_M=\eta_{M+1}\ge\eta_0$, regardless of the prefix
+already chosen. This permits every subsequent extension.
+\end{proof}

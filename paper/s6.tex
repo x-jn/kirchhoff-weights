@@ -1,0 +1,250 @@
+\section{The localized linear inverse}\label{sec:inverse}
+
+Fix $M\ge1$ and the half stays up to $C_M$. Each half has at
+least $S_0$ returns. For a step $s\to s+1$ on edge $m$, with
+$s=(m,k)$, put
+\[
+ A_s=\partial_y F_{m,k}\bigl(P_{m,k}(\fq^0);\fq^0\bigr).
+\]
+For every $\gamma\ge0$ we use the same derivative of the
+\emph{undamped} ideal map, at the unrounded frequencies with the
+chosen factors and with $\fq^0$ fixed. In the application the
+energy $\cT_s$ and passive pairs are given by the input path.
+Their effects and those of damping enter the data and boundary
+lines of the linear problem. The update of the energy is separate.
+The sequences of matrices indexed by $k\in\ZZ$ form a finite list
+by periodicity of the factors and the finitely many reflections.
+On a planar edge $A_s$ is a $2\times2$ matrix. On a switch we have
+\[
+ A_s=\begin{pmatrix}
+ A_s^{\inn\inn}&A_s^{\inn\ext}\\
+ A_s^{\ext\inn}&A_s^{\ext\ext}
+ \end{pmatrix},\qquad
+ \abs{A_s^{\inn\ext}}+\abs{A_s^{\ext\inn}}\le C\ee^{-\mu d_s}.
+\]
+Indeed, on either tail the return derivative differs from the
+block diagonal derivative at the corresponding mark by
+$O(\ee^{-\mu d_s})$, by smoothness and
+Lemma~\ref{lem:ref}(iii), (iv). The flight has $d_s=0$.
+At mark $m$ denote the expanding and contracting lines of the
+internal return block by $E^u_{m,\inn},E^s_{m,\inn}$. The internal
+block agrees on the two incident edges, including at a change of
+time unit. Write $E^u_{m,\ext},E^s_{m,\ext}$ for the corresponding
+lines of the external block of the switch incident to the mark.
+
+We seek vectors $\xi_s$ on the nodes of each edge $m<M$, with
+one internal pair and, on a switch, one external pair. At a common
+middle $C_m$, $0<m<M$, the two internal pairs must agree.
+Each step uses both endpoints in the coordinates of its own edge.
+The equations are
+\begin{align}
+ &\xi_{s+1}-A_s\xi_s=\mathsf r_s\qquad(0\le s<s_M),\label{eq:lin1}\\
+ &\nu_0\cdot\xi_0^\inn=\mathsf b_0,\qquad \nu_M\cdot\xi_{s_M}^\inn=\mathsf b_M,\label{eq:lin2}\\
+ &\nu_m^+\cdot\xi^\ext_{(m,-n_m^+)}=\mathsf b_m^+,\qquad
+   \nu_m^-\cdot\xi^\ext_{(m,1+n_{m+1}^-)}=\mathsf b_m^-\qquad\text{for each switch }m<M.\label{eq:lin3}
+\end{align}
+The unit covectors $\nu_0,\nu_M$ annihilate $E^u_{0,\inn}$ and
+$E^s_{M,\inn}$, respectively. The unit covectors $\nu_m^+,\nu_m^-$
+annihilate given lines $\ell_m^+,\ell_m^-$. In the application
+these are the prepared lines at introduction and removal.
+The physical passive transfer is $\ee^{-\dm_i D_s}$ times the
+reduced one on the edge of step $s$. Thus in either direction of
+propagation the product $P$ in \eqref{eq:line} changes only by a
+positive scalar, which cancels in the inner endpoint vector
+$\zeta_N=PP^t e_i/\abs{P^t e_i}^2$.
+
+The system is square. For the $s_M+1$ internal pairs we have
+$s_M$ vector recursions and two scalar conditions. Each switch
+with $N+1$ nodes adds $N+1$ external pairs, $N$ vector recursions
+and two scalar conditions.
+
+A positive weight $\ww_s$, $0\le s\le s_M$, is \emph{admissible}
+if $\ww_{s+1}/\ww_s$ lies in $[\ee^{-\alpha},\ee^\alpha]$
+when $j(s+1)=j(s)$ and in
+$[a^{-1}\ee^{-\alpha},a\ee^\alpha]$ otherwise. For example,
+$\ww_s=\vr_{j(s)}$ is admissible, since
+$a^{-1}\vr_j\le\vr_{j+1}\le\vr_j$ by \eqref{H1} and
+$\vr_j=\Up_j/\lambda_j$. More generally, so is
+\[
+ \ww_s=\vr_{j(s)}\ee^{-\alpha\max(b-s,0)}+\delta_0
+ \qquad (b\in\RR,\ \delta_0\ge0).
+\]
+Indeed the exponential changes by a factor in $[1,\ee^\alpha]$
+in one step, and adding the same nonnegative constant to both
+weights moves their ratio towards one. The scale $\vr_j$ measures
+errors, while the unit of time on the edge is $1/\lambda_j$.
+
+Put
+\[
+ \abs{\xi}_\ww=\sup_s\max\Bigl(
+ \frac{\abs{\xi_s^\inn}}{\ww_s},\,
+ \frac{\abs{\xi_s^\ext}}{\ee^{-\alpha d_s}\ww_s}\Bigr).
+\]
+The second quotient is included only on switches. At a middle
+use the switch reading for this quotient and its distance $d_s$.
+For $\mathsf r$ use the same formula on steps, with both weights
+evaluated at the \emph{source} $s$. Finally set
+\[
+ \abs{\mathsf b}_\ww=\max\Bigl(
+ \frac{\abs{\mathsf b_0}}{\ww_0},
+ \frac{\abs{\mathsf b_M}}{\ww_{s_M}},
+ \sup_m\frac{\abs{\mathsf b_m^+}}{\ee^{-\alpha n_m^+}\ww_{s_m}},
+ \sup_m\frac{\abs{\mathsf b_m^-}}{\ee^{-\alpha n_{m+1}^-}\ww_{s_{m+1}}}\Bigr),
+\]
+where the suprema run over switches. We measure distance between
+lines by the norm of the difference of their orthogonal projections.
+
+\begin{lemma}\label{lem:inverse}
+There are constants $\kappa_1>0$, $R_1$ and $C_{\mathrm{inv}}$,
+depending only on the finite chain and the chosen factors, with
+the following property. For $R\ge R_1$, any $M\ge1$, any
+admissible weight and lines satisfying
+\begin{equation}\label{eq:lineclose}
+ \abs{\ell_m^+-E^u_{m,\ext}}\le\kappa_1,\qquad
+ \abs{\ell_m^--E^s_{m+1,\ext}}\le\kappa_1,
+\end{equation}
+the system \eqref{eq:lin1}--\eqref{eq:lin3} has a unique solution
+for all $\mathsf r,\mathsf b$, and
+\[
+ \abs{\xi}_\ww\le
+ C_{\mathrm{inv}}(\abs{\mathsf r}_\ww+\abs{\mathsf b}_\ww).
+\]
+\end{lemma}
+
+\begin{proof}
+At each mark choose a basis of unit expanding and contracting
+eigenvectors in each pair. Use the same internal basis on both
+edges at a common middle. The changes of basis and their inverses
+are uniformly bounded since the list is finite. Fix $\kappa_1$
+so small that in \eqref{eq:lin3} the absolute value of $\nu_m^+$
+on the contracting unit vector at the left end and that of $\nu_m^-$
+on the expanding unit vector at the right end are bounded below
+by a common positive constant. This is possible by separation of the
+two eigenlines in each block.
+
+\emph{Scales on a single edge.}
+Write $s(k)$ for its chronological node index, with
+$k_-=-n_m^+\le k\le k_+=1+n_{m+1}^-$.
+Only the step into $k_+$ can change generation. Set
+\[
+ v_k=\ww_{s(k)}\quad(k<k_+),\qquad v_{k_+}=v_{k_+-1}.
+\]
+The ratios of successive $v_k$ in either direction are at most
+$\ee^\alpha$. The ratio of $v_{k_+}$ to $\ww_{s(k_+)}$ and its
+reciprocal are at most $a\ee^\alpha$, also at $C_M$. This bounds
+the ratio of the two scales at each common middle in both directions.
+For $k\le0$ use the block basis $Q_k$ at mark $m$, and for
+$k\ge1$ the one at mark $m+1$. Put
+\[
+ \xi_{s(k)}=v_k Q_k \mathsf D_k X_k,\qquad
+ \mathsf D_k=\diag(I_2,\ee^{-\alpha d_{s(k)}}I_2)
+\]
+on a switch, with $\mathsf D_k=I_2$ on a planar edge.
+The maximum of the absolute coordinates of all $X_k$ on all
+edges is uniformly equivalent to $\abs{\xi}_\ww$.
+In these coordinates the step matrix and forcing become
+\[
+ \frac{v_k}{v_{k+1}}\mathsf D_{k+1}^{-1}Q_{k+1}^{-1}A_{s(k)}Q_k \mathsf D_k,
+ \qquad
+ v_{k+1}^{-1}\mathsf D_{k+1}^{-1}Q_{k+1}^{-1}\mathsf r_{s(k)} .
+\]
+The forcing is bounded by $C\ee^{2\alpha}\abs{\mathsf r}_\ww$,
+since $v_k$ equals the source weight and the two distances in a
+step on the same edge differ by at most one.
+
+Suppose the estimate fails. Taking $R\to\infty$, normalize the
+maximum of the absolute coordinates of $X$ to one and arrange
+$\delta:=\abs{\mathsf r}_\ww+\abs{\mathsf b}_\ww\to0$.
+All half stays tend to infinity uniformly, since
+$S_0\ge(\log R)^2$ by \eqref{H2}. This lower bound suffices here,
+independently of the rate at which $D_R$ tends to zero.
+
+\emph{Control at the cuts.}
+For every fixed integer $L\ge1$, the maximum of $\abs{X_k}$
+over $-L\le k\le 1+L$ and over all edges tends to zero. Otherwise
+there are edges on which $\abs{X_k}$ stays bounded away from zero
+at some index in this window. Pass to a subsequence with a single
+edge type and a fixed such index. The physical vectors
+$\xi_{s(k)}/v_0$ on these edges are bounded by $C\ee^{\alpha\abs k}$
+and have norms bounded away from zero at the chosen index, since
+$v_k/v_0\ge\ee^{-\alpha\abs k}$ and $\mathsf D_k^{-1}$ is bounded there.
+Each fixed step is eventually interior, with $\abs{\mathsf r_{s(k)}}/v_0\le C\delta\ee^{\alpha\abs k}$.
+A diagonal subsequence thus gives a nonzero homogeneous solution on
+$\ZZ$ along one complete ideal connection. Its growth bound
+contradicts Lemma~\ref{lem:ref}(v), since $\alpha=\mu/4$.
+
+\emph{Propagation to the ends.}
+Let $U_k,V_k$ be the maximum absolute expanding and contracting
+coordinates of $X_k$, respectively, over the pairs at that node.
+Put $q=\ee^{-2\mu+2\alpha}<1$ and
+$\eta_L=C\ee^{-(\mu-\alpha)L}$. For steps on either tail with
+$d=d_{s(k)}\ge L\ge1$ we have
+\[
+ V_{k+1}\le q V_k+\eta_L+C\delta,\qquad
+ U_k\le q U_{k+1}+\eta_L+C\delta.
+\]
+Indeed, replacing $A_{s(k)}$ by the mark derivative gives a
+diagonal matrix in the scaled coordinates. The contracting
+multipliers and the reciprocals of the expanding ones have
+modulus at most $q$ by Lemma~\ref{lem:ref}(iv) and the two scale
+ratios. The error in this matrix is at most
+$C\ee^{-\mu d}\ee^{\alpha(d+1)}$ because the inverse external
+scale occurs at the receiving node. Acting on $X_k$ it gives the
+stated additive error. The second inequality follows by solving
+each expanding scalar equation for its input.
+
+Propagate $U$ backward from $-L$ to $k_-$ and $V$ forward from
+$1+L$ to $k_+$. At every intermediate node the accumulated error
+is at most $(\eta_L+C\delta)/(1-q)$. Taking the limit superior first
+along the sequence of systems and then letting $L\to\infty$
+shows that $U_{k_-}$ and $V_{k_+}$ tend to zero uniformly over the
+edges.
+
+\emph{Matching and the reverse estimates.}
+The remaining endpoint coordinates tend to zero as well. At a
+common middle, let $v^-,v^+$ and $X^-,X^+$ denote the scales
+and vectors on the preceding and following edges. Equality of
+the physical internal pairs gives
+$v^-(X^-)^\inn=v^+(X^+)^\inn$. Thus the contracting coordinate
+passes from the preceding edge to the following one with factor
+$v^-/v^+$, and the expanding coordinate passes in the reverse
+direction with factor $v^+/v^-$. Both factors are at most
+$a\ee^\alpha$.
+At $C_0,C_M$ the missing internal coordinates are bounded by
+$C\delta$ by \eqref{eq:lin2}. On each switch the normalized right
+sides of \eqref{eq:lin3} are at most $a\ee^\alpha\delta$ in
+absolute value. By the choice of $\kappa_1$, the external contracting
+coordinate at $k_-$ is therefore bounded by $C(U_{k_-}+\delta)$,
+and the external expanding coordinate at $k_+$ by
+$C(V_{k_+}+\delta)$.
+
+Now propagate $V$ forward from $k_-$ and $U$ backward from $k_+$
+to the window $[-L,1+L]$. Together the two passes bound the limit
+superior of the maximum over all coordinates by $\eta_L/(1-q)$,
+since the values in the window and at the ends tend uniformly to
+zero for each fixed $L$. Letting $L\to\infty$ contradicts the
+normalization. This proves the uniform estimate.
+Injectivity and hence bijectivity follow since the system is square.
+For a fixed finite itinerary the solution depends continuously on
+the covectors and data by continuity of matrix inversion.
+\end{proof}
+
+\begin{remark}\label{rem:jump}
+One may prescribe jumps
+$\mathsf j_m=\xi^{\inn,+}_{s_m}-\xi^{\inn,-}_{s_m}$ at the
+interior middles, where the two readings belong to edges $m$ and
+$m-1$, respectively. Keep the minus reading as the common unknown.
+In \eqref{eq:lin1} at $s=s_m$ add $A_s(\mathsf j_m,0)$ to the
+right side, omitting the zero slot on a planar edge. On a switch
+the added external term is at most
+$C\ee^{-\mu n_m^+}\abs{\mathsf j_m}$, so its contribution after
+division by the external scale is at most
+$C\ee^{-(\mu-\alpha)n_m^+}\abs{\mathsf j_m}/\ww_{s_m}$.
+Thus for $J_{\rm mid}=\max_{0<m<M}\abs{\mathsf j_m}/\ww_{s_m}$, taken
+as zero if there is no jump, the estimate including both readings is
+\[
+ \abs{\xi}_\ww\le
+ C_{\mathrm{inv}}(\abs{\mathsf r}_\ww+\abs{\mathsf b}_\ww+C J_{\rm mid})+J_{\rm mid} .
+\]
+The last $J_{\rm mid}$ accounts for restoring the plus readings.
+\end{remark}

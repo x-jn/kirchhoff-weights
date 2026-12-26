@@ -1,0 +1,193 @@
+module
+
+public import Kirchhoff.Certificate.Flights.Node00
+public import Kirchhoff.Certificate.Flights.Node01
+public import Kirchhoff.Certificate.Flights.Node02
+public import Kirchhoff.Certificate.Flights.Node03
+public import Kirchhoff.Certificate.Flights.Node04
+public import Kirchhoff.Certificate.Flights.Node05
+public import Kirchhoff.Certificate.Flights.Node06
+public import Kirchhoff.Certificate.Flights.Node07
+public import Kirchhoff.Certificate.Flights.Node08
+public import Kirchhoff.Certificate.Flights.Node09
+public import Kirchhoff.Certificate.Flights.Node10
+public import Kirchhoff.Certificate.Flights.Node11
+public import Kirchhoff.Certificate.Flights.Node12
+public import Kirchhoff.Certificate.Flights.Node13
+public import Kirchhoff.Certificate.Flights.Node14
+public import Kirchhoff.Certificate.Flights.Node15
+public import Kirchhoff.Certificate.Flights.Node16
+public import Kirchhoff.Certificate.Flights.Node17
+public import Kirchhoff.Certificate.Flights.Node18
+public import Kirchhoff.Certificate.Flights.Node19
+public import Kirchhoff.Certificate.Flights.Node20
+public import Kirchhoff.Certificate.Flights.Node21
+public import Kirchhoff.Certificate.Flights.Node22
+public import Kirchhoff.Certificate.Flights.Node23
+public import Kirchhoff.Certificate.Flights.Node24
+public import Kirchhoff.Certificate.Flights.Node25
+public import Kirchhoff.Certificate.Flights.Node26
+public import Kirchhoff.Certificate.Flights.Node27
+public import Kirchhoff.Certificate.Flights.Node28
+public import Kirchhoff.Certificate.Flights.Node29
+public import Kirchhoff.Certificate.Flights.Node30
+public import Kirchhoff.Certificate.Flights.Node31
+public import Kirchhoff.Certificate.Flights.Node32
+public import Kirchhoff.Certificate.Flights.Node33
+public import Kirchhoff.Certificate.Flights.Node34
+public import Kirchhoff.Certificate.Flights.Node35
+public import Kirchhoff.Certificate.Flights.Node36
+public import Kirchhoff.Certificate.Flights.Node37
+public import Kirchhoff.Certificate.Flights.Node38
+public import Kirchhoff.Certificate.Flights.Node39
+public import Kirchhoff.Certificate.Flights.Node40
+public import Kirchhoff.Certificate.Flights.Node41
+public import Kirchhoff.Certificate.Flights.Node42
+public import Kirchhoff.Certificate.Flights.Node43
+public import Kirchhoff.Certificate.Flights.Node44
+public import Kirchhoff.Certificate.Flights.Node45
+public import Kirchhoff.Certificate.Flights.Node46
+public import Kirchhoff.Certificate.Flights.Node47
+public import Kirchhoff.Certificate.Flights.Node48
+public import Kirchhoff.Certificate.Flights.Node49
+public import Kirchhoff.Certificate.Flights.Node50
+public import Kirchhoff.Certificate.Flights.Node51
+public import Kirchhoff.Certificate.Flights.Node52
+public import Kirchhoff.Certificate.Flights.Node53
+public import Kirchhoff.Certificate.Flights.Node54
+public import Kirchhoff.Certificate.Flights.Node55
+public import Kirchhoff.Certificate.Flights.Node56
+public import Kirchhoff.Certificate.Flights.Node57
+public import Kirchhoff.Certificate.Flights.Node58
+public import Kirchhoff.Certificate.Flights.Node59
+public import Kirchhoff.Certificate.Flights.Node60
+public import Kirchhoff.Certificate.Flights.Node61
+public import Kirchhoff.Certificate.Flights.Node62
+public import Kirchhoff.Certificate.Flights.Node63
+public import Kirchhoff.Certificate.Flights.Node64
+public import Kirchhoff.Certificate.Flights.Node65
+public import Kirchhoff.Certificate.Flights.Node66
+public import Kirchhoff.Certificate.Flights.Node67
+public import Kirchhoff.Certificate.Flights.Node68
+public import Kirchhoff.Certificate.Flights.Node69
+public import Kirchhoff.Certificate.Flights.Node70
+public import Kirchhoff.Certificate.Flights.Node71
+public import Kirchhoff.Certificate.Flights.Node72
+public import Kirchhoff.Certificate.Flights.Node73
+public import Kirchhoff.Certificate.Flights.Node74
+public import Kirchhoff.Certificate.Flights.Node75
+public import Kirchhoff.Certificate.Flights.Node76
+public import Kirchhoff.Certificate.Flights.Node77
+public import Kirchhoff.Certificate.Flights.Node78
+public import Kirchhoff.Certificate.Flights.Node79
+public import Kirchhoff.Certificate.Flights.Node80
+public import Kirchhoff.Certificate.Flights.Node81
+public import Kirchhoff.Certificate.Flights.Node82
+public import Kirchhoff.Certificate.Flights.Node83
+public import Kirchhoff.Certificate.Flights.Node84
+public import Kirchhoff.Certificate.Flights.Node85
+public import Kirchhoff.Certificate.Flights.Node86
+public import Kirchhoff.Certificate.Flights.Node87
+public import Kirchhoff.Certificate.Flights.Node88
+public import Kirchhoff.Certificate.Flights.Node89
+public import Kirchhoff.Certificate.Flights.Node90
+
+@[expose] public section
+
+namespace Kirchhoff.Certificate.Flights
+
+theorem all (i : Fin 91) : Timeline.Encloses i := by
+  fin_cases i
+  · exact N00.row00
+  · exact N01.row01
+  · exact N02.row02
+  · exact N03.row03
+  · exact N04.row04
+  · exact N05.row05
+  · exact N06.row06
+  · exact N07.row07
+  · exact N08.row08
+  · exact N09.row09
+  · exact N10.row10
+  · exact N11.row11
+  · exact N12.row12
+  · exact N13.row13
+  · exact N14.row14
+  · exact N15.row15
+  · exact N16.row16
+  · exact N17.row17
+  · exact N18.row18
+  · exact N19.row19
+  · exact N20.row20
+  · exact N21.row21
+  · exact N22.row22
+  · exact N23.row23
+  · exact N24.row24
+  · exact N25.row25
+  · exact N26.row26
+  · exact N27.row27
+  · exact N28.row28
+  · exact N29.row29
+  · exact N30.row30
+  · exact N31.row31
+  · exact N32.row32
+  · exact N33.row33
+  · exact N34.row34
+  · exact N35.row35
+  · exact N36.row36
+  · exact N37.row37
+  · exact N38.row38
+  · exact N39.row39
+  · exact N40.row40
+  · exact N41.row41
+  · exact N42.row42
+  · exact N43.row43
+  · exact N44.row44
+  · exact N45.row45
+  · exact N46.row46
+  · exact N47.row47
+  · exact N48.row48
+  · exact N49.row49
+  · exact N50.row50
+  · exact N51.row51
+  · exact N52.row52
+  · exact N53.row53
+  · exact N54.row54
+  · exact N55.row55
+  · exact N56.row56
+  · exact N57.row57
+  · exact N58.row58
+  · exact N59.row59
+  · exact N60.row60
+  · exact N61.row61
+  · exact N62.row62
+  · exact N63.row63
+  · exact N64.row64
+  · exact N65.row65
+  · exact N66.row66
+  · exact N67.row67
+  · exact N68.row68
+  · exact N69.row69
+  · exact N70.row70
+  · exact N71.row71
+  · exact N72.row72
+  · exact N73.row73
+  · exact N74.row74
+  · exact N75.row75
+  · exact N76.row76
+  · exact N77.row77
+  · exact N78.row78
+  · exact N79.row79
+  · exact N80.row80
+  · exact N81.row81
+  · exact N82.row82
+  · exact N83.row83
+  · exact N84.row84
+  · exact N85.row85
+  · exact N86.row86
+  · exact N87.row87
+  · exact N88.row88
+  · exact N89.row89
+  · exact N90.row90
+
+end Kirchhoff.Certificate.Flights
