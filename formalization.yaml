@@ -169,6 +169,21 @@ fidelity:
     hypothesis in the earlier development is replaced by a spectral cover.
     Nonextension concerns the specified graph or strong solution class.
     The results leave weaker continuation open.
+    The undamped graph solution uses powers 3/4 and 1/4 and a dual
+    equation. The constant-friction counterexample uses the stronger
+    class in Ghisi and Gobbino (4.3). The smooth global conclusion
+    for Roumieu data concerns initial regularity and does not assert
+    preservation of the same derivative bounds at positive times.
+    The finite-stage induction in Lean retains signed histories and
+    constructs successive extensions from the empty stage. The compared
+    statements do not include a separate extension theorem for arbitrary
+    prefixes specified solely by conditions S1 through S4 in the article.
+    The arbitrarily short lifetime is asserted for the string. The general
+    operator result prescribes the loss of doubled energy. It assumes
+    a nondecreasing damping profile with the stated ratio condition.
+    The article also discusses a Borel partition for a prescribed
+    waiting family. That observation is outside the compared operator
+    threshold. The positive Stieltjes theorem does allow Borel damping.
 
 status:
   scope: >-
@@ -355,7 +370,7 @@ alignment:
       lean: Kirchhoff.Registration.globalStieltjes
       module: Unified.Record
       status: proved
-      note: "For nonnegative Borel damping of at most linear growth, a continuous nondecreasing minorant and a continuous data weight give a sufficient Stieltjes test. With spectrum in [1, ∞) and a uniformly positive minorant, the bound on modal energy contains exp(−κγ(λ)t). The constant κ > 0 depends only on the positive lower bound for the law and the growth bound G for the damping. The prefactor may depend on the solution."
+      note: "For nonnegative Borel damping of at most linear growth, the Stieltjes test gives global solvability. It uses a minorant of the damping and a data weight, both continuous, nonnegative and nondecreasing on [1, ∞). With spectrum in [1, ∞) and a uniformly positive minorant, the bound on modal energy contains exp(−κγ(λ)t). The constant κ > 0 depends only on the positive lower bound for the law and the growth bound G for the damping. The prefactor may depend on the solution."
     - source: "thm:dich"
       lean: Kirchhoff.Registration.shortStringBlowup
       module: Unified.Record
@@ -375,7 +390,7 @@ alignment:
       lean: Kirchhoff.Registration.globalStringThreshold
       module: Unified.Record
       status: proved
-      note: "Divergence of the undamped integral is equivalent to global strong solvability for every physical pair satisfying the single-radius condition with powers three and one."
+      note: "The undamped integral diverges exactly when every physical pair satisfying the single-radius condition with powers three and one gives a global solution. The solution pair is continuous in D(A^(3/4)) × D(A^(1/4)) and the equation holds in the dual of D(A^(1/4))."
     - source: "cor:DC"
       lean: Kirchhoff.Registration.carlemanCriteria
       module: Unified.Record
@@ -385,7 +400,7 @@ alignment:
       lean: Kirchhoff.Registration.roumieuGlobalThreshold
       module: Unified.Record
       status: proved
-      note: "Quasi-analyticity is equivalent to global strong solvability for every undamped Roumieu pair."
+      note: "Quasi-analyticity is equivalent to global solvability in the undamped graph spaces for every pair of Roumieu initial data."
     - source: "cor:DC"
       lean: Kirchhoff.Registration.roumieuGlobalSmooth
       module: Unified.Record
@@ -395,7 +410,7 @@ alignment:
       lean: Kirchhoff.Registration.beurlingBlowup
       module: Unified.Record
       status: proved
-      note: "Failure of quasi-analyticity is equivalent to a singular Beurling pair with no global strong evolution. One nondecreasing weight φ with ∫₁^∞ φ(λ)λ⁻² dλ < ∞ dominates all positive integer dilations of the associated logarithm up to one additive constant per dilation."
+      note: "Quasi-analyticity fails exactly when some pair of Beurling initial data gives a singular solution with no global evolution in those graph spaces. One nondecreasing weight φ with ∫₁^∞ φ(λ)λ⁻² dλ < ∞ dominates all positive integer dilations of the associated logarithm up to one additive constant per dilation."
     - source: "thm:dich"
       lean: Kirchhoff.Registration.dampedStringThreshold
       module: Unified.Record
@@ -405,7 +420,7 @@ alignment:
       lean: Kirchhoff.Registration.boundedCarleman
       module: Unified.Record
       status: proved
-      note: "Bounded admissible damping preserves the dichotomy. Quasi-analytic classes give global Roumieu solutions. Otherwise a Beurling counterexample can have arbitrarily short lifetime."
+      note: "Bounded admissible damping preserves the dichotomy. In the quasi-analytic case every pair of Roumieu initial data gives a global smooth solution. Otherwise a Beurling counterexample can have arbitrarily short lifetime."
     - source: "cor:thr, cor:gevrey"
       lean: Kirchhoff.Registration.globalPowerDamping
       module: Unified.Record
@@ -445,7 +460,7 @@ alignment:
       lean: Kirchhoff.Registration.operator_threshold
       module: Unified.Record
       status: proved
-      note: "Assume a real Hilbert space with relatively dense high frequencies. For each positive loss budget, finiteness is equivalent to existence of a smooth singular solution with all weighted moments within that budget. Its initial spectral support lies in [1, ∞). The same trajectory in the original space works in every spectral model."
+      note: "Assume a real Hilbert space with relatively dense high frequencies. For each positive loss budget, finiteness is equivalent to existence of a smooth singular solution whose data have all weighted moments and whose loss of doubled energy is at most that budget. Taking half the requested budget gives strict inequality. Its initial spectral support lies in [1, ∞). The same trajectory in the original space works in every spectral model."
     - source: "thm:ops"
       lean: Kirchhoff.Registration.undamped_operator_threshold
       module: Unified.Record

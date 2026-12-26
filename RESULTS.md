@@ -42,7 +42,14 @@ Every such operator admits a multiplication model. The two weighted moments can 
 
 ### [`globalStieltjes`](Challenge.lean#L204)
 
-For nonnegative Borel damping of at most linear growth, a continuous nondecreasing minorant and a continuous data weight give a sufficient Stieltjes test. With spectrum in $[1,\infty)$ and a uniformly positive minorant, the bound on modal energy contains $\exp(-\kappa\gamma(\lambda)t)$. The constant $\kappa>0$ depends only on the positive lower bound for the law and the growth bound G for the damping. The prefactor may depend on the solution.
+For nonnegative Borel damping of at most linear growth, the Stieltjes test gives global solvability. It uses a minorant of the damping and a data weight, both continuous, nonnegative and nondecreasing on $[1,\infty)$. With spectrum in $[1,\infty)$ and a uniformly positive minorant, the bound on modal energy contains $\exp(-\kappa\gamma(\lambda)t)$. The constant $\kappa>0$ depends only on the positive lower bound for the law and the growth bound G for the damping. The prefactor may depend on the solution.
+
+The data enter this theorem with $r=1$. Write $\rho$ for the minorant and put $W=\varphi+\rho$. The condition on the two functions is
+$$
+\int_{(1,\infty)}\frac{dW(\lambda)}{n(\lambda)}=\infty,\qquad
+n(\lambda)=\max_{1\le y\le\lambda}\frac{y}{1+\rho(y)}.
+$$
+In particular $\rho$ need only bound the damping from below at high frequencies. The decay estimate requires the gap and positivity hypotheses above.
 
 [thm:global](paper/dg.tex#L41) · [Proof](Unified/Record.lean#L327) · [Application](checks/Registration.lean#L65) · [Related tests](checks/Stieltjes.lean)
 
@@ -68,7 +75,7 @@ Finiteness of the undamped integral is equivalent to existence of one energy-con
 
 ### [`globalStringThreshold`](Challenge.lean#L381)
 
-Divergence of the undamped integral is equivalent to global strong solvability for every physical pair satisfying the single-radius condition with powers three and one.
+The undamped integral diverges exactly when every physical pair satisfying the single-radius condition with powers three and one gives a global solution. The solution pair is continuous in $D(A^{3/4})\times D(A^{1/4})$ and the equation holds in the dual of $D(A^{1/4})$.
 
 [thm:main](paper/s1.tex#L109) · [Proof](Unified/Record.lean#L656) · [Application](checks/Registration.lean#L121) · [Related tests](checks/Global.lean)
 
@@ -84,7 +91,7 @@ Quasi-analyticity in the odd periodic class is equivalent to the full-line uniqu
 
 ### [`roumieuGlobalThreshold`](Challenge.lean#L437)
 
-Quasi-analyticity is equivalent to global strong solvability for every undamped Roumieu pair.
+Quasi-analyticity is equivalent to global solvability in the undamped graph spaces for every pair of Roumieu initial data.
 
 [cor:DC](paper/s1.tex#L291) · [Proof](Unified/Record.lean#L726) · [Application](checks/Registration.lean#L142) · [Related tests](checks/DenjoyCarleman.lean)
 
@@ -96,7 +103,7 @@ In the quasi-analytic case one undamped classical solution realizes the given pa
 
 ### [`beurlingBlowup`](Challenge.lean#L448)
 
-Failure of quasi-analyticity is equivalent to a singular Beurling pair with no global strong evolution. One nondecreasing weight $\varphi$ with $\int_1^\infty\varphi(\lambda)\lambda^{-2}\,d\lambda<\infty$ dominates all positive integer dilations of the associated logarithm up to one additive constant per dilation.
+Quasi-analyticity fails exactly when some pair of Beurling initial data gives a singular solution with no global evolution in those graph spaces. One nondecreasing weight $\varphi$ with $\int_1^\infty\varphi(\lambda)\lambda^{-2}\,d\lambda<\infty$ dominates all positive integer dilations of the associated logarithm up to one additive constant per dilation.
 
 [cor:DC](paper/s1.tex#L291) · [Proof](Unified/Record.lean#L738) · [Application](checks/Registration.lean#L159) · [Related tests](checks/DenjoyCarleman.lean)
 
@@ -112,7 +119,7 @@ For the damped string, divergence is equivalent to global modal solvability of e
 
 ### [`boundedCarleman`](Challenge.lean#L488)
 
-Bounded admissible damping preserves the dichotomy. Quasi-analytic classes give global Roumieu solutions. Otherwise a Beurling counterexample can have arbitrarily short lifetime.
+Bounded admissible damping preserves the dichotomy. In the quasi-analytic case every pair of Roumieu initial data gives a global smooth solution. Otherwise a Beurling counterexample can have arbitrarily short lifetime.
 
 [cor:DC](paper/s1.tex#L291) · [Proof](Unified/Record.lean#L845) · [Application](checks/Registration.lean#L179) · [Related tests](checks/BoundedDC.lean)
 
@@ -168,7 +175,7 @@ Every sufficiently large real frequency lies within a fixed distance of the spec
 
 ### [`operator_threshold`](Challenge.lean#L706)
 
-Assume a real Hilbert space with relatively dense high frequencies. For each positive loss budget, finiteness is equivalent to existence of a smooth singular solution with all weighted moments within that budget. Its initial spectral support lies in $[1,\infty)$. The same trajectory in the original space works in every spectral model.
+Assume a real Hilbert space with relatively dense high frequencies. For each positive loss budget, finiteness is equivalent to existence of a smooth singular solution whose data have all weighted moments and whose loss of doubled energy is at most that budget. Taking half the requested budget gives strict inequality. Its initial spectral support lies in $[1,\infty)$. The same trajectory in the original space works in every spectral model.
 
 [thm:ops](paper/s1.tex#L325) · [thm:opsd](paper/s1.tex#L325) · [Proof](Unified/Record.lean#L1288) · [Application](checks/Registration.lean#L293) · [Related tests](checks/Operators.lean)
 
@@ -206,6 +213,14 @@ For a nonempty positive-dimensional smooth Riemannian manifold without boundary,
 
 The shared construction has its own tests for the [certified chain](checks/Chain.lean), [waiting times](checks/FamilyWaiting.lean), [trial curves](checks/Trials.lean) and [energy at intermediate times](checks/EdgeFloor.lean). The threshold can depend on the fixed waiting family. Once this family is fixed, a single lower bound on the starting scale works for every subsequent stage. See [the construction statement](paper/s3.tex) and [its proof](Unified/WaitTheorem.lean).
 
+The [extension step](paper/s7.tex#L294) in the article applies to a finite stage satisfying its listed tests. The [Lean induction](Unified/WaitHistory.lean#L63) starts at the empty stage and retains information about signs and the preceding transfers. It constructs the sequence needed for the [fixed-family theorem](Unified/TerminalFamilyWaiting.lean#L118). The 26 compared statements do not include a separate theorem extending every prefix given only the article's stage conditions.
+
 The [sparse staircase](paper/s1.tex) has jumps $N_k/2^k$ at $N_k=2^{2^k}$ for $k\ge0$. Its undamped integral is exactly two. No constant multiple of a positive weight satisfying [the earlier phase condition (2.9)](https://hexagonmath.org/pdf/2612.08138v1#page=7) dominates it eventually, even on the integers. The [application](checks/SparseJumps.lean) verifies the integral, the comparison and a classical solution with a full left blow-up limit for this very weight.
 
 The [logarithmic tests](checks/DampingLogWeights.lean), [undamped logarithmic classes](checks/LogSubclass.lean) and [eigenfrequency version](checks/Eigenfrequencies.lean) are supporting results in the proof library. The [verification procedure](VERIFICATION.md) covers these additional declarations separately from the 26 compared theorems.
+
+## Reading the estimates
+
+* In the [induction](paper/s7.tex#L563), take the maximum of the two Euclidean pair norms on a switch section, as in the [weighted inverse](paper/s6.tex#L79). Then (S1) bounds the entire error by $C_*r_s$. With the Euclidean norm on all four coordinates, $2C_*r_s$ suffices in that intermediate estimate. The summation still tends to zero, and the [final bound](paper/s7.tex#L1029) is componentwise.
+* For the [logarithmic damping example](paper/powers.tex#L58) with $\varphi=0$, the power integral in the logarithmic variable tests convergence. The linear term $\gamma(\lambda)/\lambda^2$ is integrable for every fixed exponent $p$. The quadratic term gives the cutoff at $p=1/2$.
+* In the [spectral construction](Damping/SpectralWindows.lean#L42), reducing each frequency window by the factor $1/(2(1+\gamma(1)))$ bounds both oscillations without changing the nonzero projection argument. The operator threshold uses the stated damping profile. The [additional observation](paper/s9.tex#L203) on selecting Borel sets for a prescribed waiting family is outside that statement.
